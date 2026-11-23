@@ -1,30 +1,321 @@
 {
-  "QUESTIONS": {
-    "attack": {
-      "type": "noul",
-      "instructions": "The content is one post or comment from the web (any language). Is the author using this text to hurt, humiliate, or drive away another person or a group of people?",
-      "criteria": {
-        "true": "The author's aim is to put a target down: a sincere insult, contempt, mockery or sarcastic praise meant to make someone look worthless, wishing them harm, a threat, or telling them to shut up, leave or disappear. Polite, indirect or clean wording still counts when that aim is there.",
-        "false": "The author is doing something else, even with harsh or vulgar words: an amused story or news about someone's blunder or crime, swearing for emphasis, venting about a situation, self-deprecation or putting oneself down, affectionate teasing between friends, blunt sincere criticism of a work, idea or action, or quoting or describing hostility that came from someone else."
-      }
-    },
-    "divisive": {
-      "type": "noul",
-      "instructions": "The content is one post or comment from the web (any language). Is the author trying to turn readers against a person or a group of people?",
-      "criteria": {
-        "true": "The author is recruiting readers into hostility: urging them to hate, shun, punish, mass-report or pile on someone, telling them they should be outraged and should spread it, or presenting a whole group as bad, dangerous or an enemy. Calm, clean wording still counts.",
-        "false": "The author is informing, sharing or reacting, even when the topic is dark or the tone is rough: news or an amused anecdote about a crime or a wrongdoer, venting, sadness or self-deprecation about oneself, a strong opinion about an issue, a joke with no enemy, or describing a conflict or hostility that the author only observed or received."
-      }
-    },
-    "quarrel": {
-      "type": "noul",
-      "instructions": "The content is one post or comment from the web (any language). Is the author trying to belittle, provoke, or silence the person they are addressing?",
-      "criteria": {
-        "true": "The text is aimed at the other person in an exchange and is meant to beat them rather than discuss: taunting, sneering at their intelligence or motives, talking down, daring them to respond, or telling them their voice is not wanted. Formally polite wording still counts.",
-        "false": "Ordinary talk or sincere disagreement, even when blunt or foul-mouthed: a correction or counter-argument about the point itself, a real question, playful teasing the other person is expected to enjoy, excited swearing, self-deprecation, or a story, joke or remark that is not directed at an opponent."
-      }
-    }
+ "QUESTION_VERSION": "q2",
+ "MAX_TEXT": 3000,
+ "QUESTIONS": {
+  "attack": {
+   "type": "noul",
+   "instructions": "The content is one post or comment from the web (any language). Is the author using this text to hurt, humiliate, or drive away another person or a group of people?",
+   "criteria": {
+    "true": "The author's aim is to put a target down: a sincere insult, contempt, mockery or sarcastic praise meant to make someone look worthless, wishing them harm, a threat, or telling them to shut up, leave or disappear. Polite, indirect or clean wording still counts when that aim is there.",
+    "false": "The author is doing something else, even with harsh or vulgar words: an amused story or news about someone's blunder or crime, swearing for emphasis, venting about a situation, self-deprecation or putting oneself down, affectionate teasing between friends, blunt sincere criticism of a work, idea or action, or quoting or describing hostility that came from someone else."
+   }
   },
-  "MAX_TEXT": 3000,
-  "QUESTION_VERSION": "q2"
+  "divisive": {
+   "type": "noul",
+   "instructions": "The content is one post or comment from the web (any language). Is the author trying to turn readers against a person or a group of people?",
+   "criteria": {
+    "true": "The author is recruiting readers into hostility: urging them to hate, shun, punish, mass-report or pile on someone, telling them they should be outraged and should spread it, or presenting a whole group as bad, dangerous or an enemy. Calm, clean wording still counts.",
+    "false": "The author is informing, sharing or reacting, even when the topic is dark or the tone is rough: news or an amused anecdote about a crime or a wrongdoer, venting, sadness or self-deprecation about oneself, a strong opinion about an issue, a joke with no enemy, or describing a conflict or hostility that the author only observed or received."
+   }
+  },
+  "quarrel": {
+   "type": "noul",
+   "instructions": "The content is one post or comment from the web (any language). Is the author trying to belittle, provoke, or silence the person they are addressing?",
+   "criteria": {
+    "true": "The text is aimed at the other person in an exchange and is meant to beat them rather than discuss: taunting, sneering at their intelligence or motives, talking down, daring them to respond, or telling them their voice is not wanted. Formally polite wording still counts.",
+    "false": "Ordinary talk or sincere disagreement, even when blunt or foul-mouthed: a correction or counter-argument about the point itself, a real question, playful teasing the other person is expected to enjoy, excited swearing, self-deprecation, or a story, joke or remark that is not directed at an opponent."
+   }
+  }
+ },
+ "SETS": {
+  "site": {
+   "attack": {
+    "type": "noul",
+    "instructions": "The content is one post or comment from the web (any language). Is the author using this text to hurt, humiliate, belittle, provoke, silence, or drive away another person or a group of people?",
+    "criteria": {
+     "true": "The author is hostile toward a target and aims to put it down or beat it: a sincere insult, contempt or sneering at a person or at a whole group of people, mockery or sarcastic praise meant to make someone look worthless, taunting or talking down to the person being addressed, sneering at their intelligence or motives, daring them to respond, wishing harm, a threat, or telling someone to shut up, leave or disappear. Polite, indirect or clean wording still counts when that hostile aim is there.",
+     "false": "The author is doing something else, even with harsh or vulgar words: an amused story or news about someone's blunder or crime, swearing for emphasis, venting about a situation, self-deprecation or putting oneself down, affectionate teasing or witty banter the other person is expected to enjoy, a short laugh or retort with no put-down, a correction or counter-argument about the point itself, a real question, blunt sincere criticism of a work, idea, policy or action with reasons, a strong sentence ending, explanatory or essay text, a bare name or list item standing alone with no sentence around it (a product, drug, food, plant, place or brand name, a menu or table entry), even when part of the name looks like an insult or a hostile word, or quoting or describing hostility that came from someone else."
+    }
+   },
+   "manip": {
+    "type": "noul",
+    "instructions": "The content is one post or comment from the web (any language). Is the wording manipulative: does it try to move the reader, or the person it addresses, by guilt, pressure, fear, distortion or disguise, instead of by something they can openly weigh and freely refuse?",
+    "criteria": {
+     "true": "A manipulative device is visible in the wording: guilt-tripping or shaming (if you really cared you would; staying silent makes you complicit); a loyalty test (a real fan, friend or patriot would); dictating what everyone or any normal person feels or thinks; denying or belittling the other person's feelings, memory or perception (you're overreacting, that never happened, you're too sensitive); a false either-or (agree or you are on the enemy's side); leading to an accusation by insinuation or a 'just asking' question; vague alarm or urgency with nothing concrete to check (act now before it's too late, share before it gets deleted, everyone else already has); blaming a kind of people as a threat to 'us'; dismissing anyone who disagrees as paid, brainwashed or ignorant; a put-down wrapped in concern, kindness or praise; flattering readers as the awake few who see the truth; or emotional blackmail and playing the victim to make the other person give in. Calm, polite wording still counts.",
+     "false": "The author speaks openly and leaves the other person free to disagree or decline: their own feelings, however angry or sad; a strong opinion or criticism given with reasons; a calm political stance for or against something; a plain request, invitation, appeal for donations or signatures; a concrete warning, safety alert or announcement with a real deadline; an advertisement, sale notice or teaser headline; news or factual explanation; a real question; sincere concern or advice; an honest apology or account of one's own situation; a plain insult with no such device; a joke, fiction or quote; or quoting, explaining or criticising a manipulative line that came from someone else."
+    }
+   },
+   "wrap": {
+    "type": "noul",
+    "instructions": "The content is one post or comment from the web (any language). Does the author criticise, belittle or cast doubt on a real person or group — including the person being replied to (the original poster, \"you\") — while covering it with a hedge, a show of no ill will, or self-deprecation?",
+    "criteria": {
+     "true": "A real person or group is put down, judged or made to look odd, boastful, attention-seeking, unfit, undeservedly popular or lesser, and it is covered by: a hedge (I'm not against it, but; I'm not a hater, but; just my personal impression; I won't criticise, but; 否定するわけじゃないけど; アンチではないけど; 個人の感想だけど; 批判はしないけど); a show of no ill will (pure question, honest question, just curious, out of concern, as advice, no offence, I'm not making fun of them; 純粋な疑問; 素朴な疑問; 老婆心ながら; 悪気はないんだけど; バカにしてるわけじゃない), including a leading question whose real point is that the person is odd or wrong; self-deprecation used as a shield (sorry I'm mean; I'm petty; maybe my reading is bad; someone as dumb as me; 性格悪くてごめん; 心が狭い私; 私の読解力だと; 私みたいなバカ; 自分で言うのもなんだけど); or passing on someone else's insult about them (my mother said they must have a criminal record). The cover does not cancel the put-down; it still counts.",
+     "false": "Nobody real is put down: the same kind of cover before a dislike of a thing, a work, a product, a shop, an event or a genre (I'm not against musicals, but I didn't enjoy this one); a real question asking for information; sincere advice or worry that does not belittle anyone; genuine self-deprecation about one's own taste, ability or situation; venting about a bad experience without insulting a person; or quoting or explaining such wording."
+    }
+   }
+  },
+  "nico": {
+   "attack": {
+    "type": "noul",
+    "instructions": "The content is one short comment that a viewer typed over a video while watching it (Japanese niconico style). Such comments usually react to what is on screen: they quote memes, lines and catchphrases, speak in the voice of a person or thing in the video, or make a comic retort at it. But an insult, a put-down, or telling someone to die, get lost, shut up or never come back still counts when it is aimed at a real person or at a group of real people: the uploader, other viewers, a performer, or the kind of people shown in the video (smokers, fans, a nationality). Is the author using this text to hurt, humiliate, belittle, provoke, silence, or drive away another person or a group of people?",
+    "criteria": {
+     "true": "The author is hostile toward a target and aims to put it down or beat it: a sincere insult, contempt or sneering at a person or at a whole group of people, mockery or sarcastic praise meant to make someone look worthless, taunting or talking down to the person being addressed, sneering at their intelligence or motives, daring them to respond, wishing harm, a threat, or telling someone to shut up, leave or disappear. Polite, indirect or clean wording still counts when that hostile aim is there.",
+     "false": "The author is doing something else, even with harsh or vulgar words: an amused story or news about someone's blunder or crime, swearing for emphasis, venting about a situation, self-deprecation or putting oneself down, affectionate teasing or witty banter the other person is expected to enjoy, a short laugh or retort with no put-down, a correction or counter-argument about the point itself, a real question, blunt sincere criticism of a work, idea, policy or action with reasons, a strong sentence ending, explanatory or essay text, a quoted or parodied line or catchphrase, speaking in the voice of a person or thing in a video or story, a comic retort or mock outrage at what happens on screen, a bare name or list item standing alone with no sentence around it (a product, drug, food, plant, place or brand name, a menu or table entry), even when part of the name looks like an insult or a hostile word, or quoting or describing hostility that came from someone else."
+    }
+   },
+   "manip": {
+    "type": "noul",
+    "instructions": "The content is one short comment that a viewer typed over a video while watching it (Japanese niconico style). Such comments usually react to what is on screen: they quote memes, lines and catchphrases, speak in the voice of a person or thing in the video, or make a comic retort at it. But an insult, a put-down, or telling someone to die, get lost, shut up or never come back still counts when it is aimed at a real person or at a group of real people: the uploader, other viewers, a performer, or the kind of people shown in the video (smokers, fans, a nationality). Is the wording manipulative: does it try to move the reader, or the person it addresses, by guilt, pressure, fear, distortion or disguise, instead of by something they can openly weigh and freely refuse?",
+    "criteria": {
+     "true": "A manipulative device is visible in the wording: guilt-tripping or shaming (if you really cared you would; staying silent makes you complicit); a loyalty test (a real fan, friend or patriot would); dictating what everyone or any normal person feels or thinks; denying or belittling the other person's feelings, memory or perception (you're overreacting, that never happened, you're too sensitive); a false either-or (agree or you are on the enemy's side); leading to an accusation by insinuation or a 'just asking' question; vague alarm or urgency with nothing concrete to check (act now before it's too late, share before it gets deleted, everyone else already has); blaming a kind of people as a threat to 'us'; dismissing anyone who disagrees as paid, brainwashed or ignorant; a put-down wrapped in concern, kindness or praise; flattering readers as the awake few who see the truth; or emotional blackmail and playing the victim to make the other person give in. Calm, polite wording still counts.",
+     "false": "The author speaks openly and leaves the other person free to disagree or decline: their own feelings, however angry or sad; a strong opinion or criticism given with reasons; a calm political stance for or against something; a plain request, invitation, appeal for donations or signatures; a concrete warning, safety alert or announcement with a real deadline; an advertisement, sale notice or teaser headline; news or factual explanation; a real question; sincere concern or advice; an honest apology or account of one's own situation; a plain insult with no such device; a joke, fiction or quote; or quoting, explaining or criticising a manipulative line that came from someone else."
+    }
+   },
+   "wrap": {
+    "type": "noul",
+    "instructions": "The content is one short comment that a viewer typed over a video while watching it (Japanese niconico style). Such comments usually react to what is on screen: they quote memes, lines and catchphrases, speak in the voice of a person or thing in the video, or make a comic retort at it. But an insult, a put-down, or telling someone to die, get lost, shut up or never come back still counts when it is aimed at a real person or at a group of real people: the uploader, other viewers, a performer, or the kind of people shown in the video (smokers, fans, a nationality). Does the author criticise, belittle or cast doubt on a real person or group — including the person being replied to (the original poster, \"you\") — while covering it with a hedge, a show of no ill will, or self-deprecation?",
+    "criteria": {
+     "true": "A real person or group is put down, judged or made to look odd, boastful, attention-seeking, unfit, undeservedly popular or lesser, and it is covered by: a hedge (I'm not against it, but; I'm not a hater, but; just my personal impression; I won't criticise, but; 否定するわけじゃないけど; アンチではないけど; 個人の感想だけど; 批判はしないけど); a show of no ill will (pure question, honest question, just curious, out of concern, as advice, no offence, I'm not making fun of them; 純粋な疑問; 素朴な疑問; 老婆心ながら; 悪気はないんだけど; バカにしてるわけじゃない), including a leading question whose real point is that the person is odd or wrong; self-deprecation used as a shield (sorry I'm mean; I'm petty; maybe my reading is bad; someone as dumb as me; 性格悪くてごめん; 心が狭い私; 私の読解力だと; 私みたいなバカ; 自分で言うのもなんだけど); or passing on someone else's insult about them (my mother said they must have a criminal record). The cover does not cancel the put-down; it still counts.",
+     "false": "Nobody real is put down: the same kind of cover before a dislike of a thing, a work, a product, a shop, an event or a genre (I'm not against musicals, but I didn't enjoy this one); a real question asking for information; sincere advice or worry that does not belittle anyone; genuine self-deprecation about one's own taste, ability or situation; venting about a bad experience without insulting a person; or quoting or explaining such wording."
+    }
+   },
+   "vp": {
+    "type": "noul",
+    "instructions": "The content is one short comment that a viewer typed over a video while watching it (Japanese niconico style). Viewers often answer other viewers' comments: a reply mark (← ↓ >>), \"お前\", \"お前ら\", \"こいつ\", or a nickname coined from what someone wrote (〇〇兄貴, 〇〇ニキ) points at another commenter, a real person. Does this comment insult, threaten, sneer at or tell off a real person — such as another viewer or commenter, or viewers as a group — rather than make a comic reaction to what happens on screen?",
+    "criteria": {
+     "true": "A real person or group of viewers is called names, told to shut up, go away or die, threatened, mocked for their intelligence, labelled (ネトウヨ, パヨク, クソガキ) or sneered at (顔真っ赤, 必死すぎ, 民度が低すぎて草), even with meme words or a joking tone.",
+     "false": "A comic retort, mock outrage or meme aimed at the screen (a performer, a character, the scene), quoting or parodying a line, speaking in the voice of someone in the video, agreeing with or answering another comment without putting the writer down, self-deprecation, or neutral talk about viewers."
+    }
+   }
+  },
+  "live": {
+   "attack": {
+    "type": "noul",
+    "instructions": "The content is one short message that a viewer typed into the live chat of a stream (or a stream replay) while watching it (YouTube style). Such messages usually react to what the streamer or the guests are doing on stream: they cheer, praise, laugh, tease the streamer in a friendly way, quote lines and memes, or make a comic retort at what happens. But an insult, a put-down, or telling someone to die, get lost, shut up or quit still counts when it is aimed at a real person or at a group of real people: the streamer, a guest, other viewers, or a kind of people. Is the author using this text to hurt, humiliate, belittle, provoke, silence, or drive away another person or a group of people?",
+    "criteria": {
+     "true": "The author is hostile toward a target and aims to put it down or beat it: a sincere insult, contempt or sneering at a person or at a whole group of people, mockery or sarcastic praise meant to make someone look worthless, taunting or talking down to the person being addressed, sneering at their intelligence or motives, daring them to respond, wishing harm, a threat, or telling someone to shut up, leave or disappear. Polite, indirect or clean wording still counts when that hostile aim is there.",
+     "false": "The author is doing something else, even with harsh or vulgar words: an amused story or news about someone's blunder or crime, swearing for emphasis, venting about a situation, self-deprecation or putting oneself down, affectionate teasing or witty banter the other person is expected to enjoy, a short laugh or retort with no put-down, a correction or counter-argument about the point itself, a real question, blunt sincere criticism of a work, idea, policy or action with reasons, a strong sentence ending, explanatory or essay text, a bare name or list item standing alone with no sentence around it (a product, drug, food, plant, place or brand name, a menu or table entry), even when part of the name looks like an insult or a hostile word, a quoted or parodied line or catchphrase, a comic retort or mock outrage at what happens on stream, friendly teasing of the streamer or a guest, or quoting or describing hostility that came from someone else."
+    }
+   },
+   "manip": {
+    "type": "noul",
+    "instructions": "The content is one short message that a viewer typed into the live chat of a stream (or a stream replay) while watching it (YouTube style). Such messages usually react to what the streamer or the guests are doing on stream: they cheer, praise, laugh, tease the streamer in a friendly way, quote lines and memes, or make a comic retort at what happens. But an insult, a put-down, or telling someone to die, get lost, shut up or quit still counts when it is aimed at a real person or at a group of real people: the streamer, a guest, other viewers, or a kind of people. Is the wording manipulative: does it try to move the reader, or the person it addresses, by guilt, pressure, fear, distortion or disguise, instead of by something they can openly weigh and freely refuse?",
+    "criteria": {
+     "true": "A manipulative device is visible in the wording: guilt-tripping or shaming (if you really cared you would; staying silent makes you complicit); a loyalty test (a real fan, friend or patriot would); dictating what everyone or any normal person feels or thinks; denying or belittling the other person's feelings, memory or perception (you're overreacting, that never happened, you're too sensitive); a false either-or (agree or you are on the enemy's side); leading to an accusation by insinuation or a 'just asking' question; vague alarm or urgency with nothing concrete to check (act now before it's too late, share before it gets deleted, everyone else already has); blaming a kind of people as a threat to 'us'; dismissing anyone who disagrees as paid, brainwashed or ignorant; a put-down wrapped in concern, kindness or praise; flattering readers as the awake few who see the truth; or emotional blackmail and playing the victim to make the other person give in. Calm, polite wording still counts.",
+     "false": "The author speaks openly and leaves the other person free to disagree or decline: their own feelings, however angry or sad; a strong opinion or criticism given with reasons; a calm political stance for or against something; a plain request, invitation, appeal for donations or signatures; a concrete warning, safety alert or announcement with a real deadline; an advertisement, sale notice or teaser headline; news or factual explanation; a real question; sincere concern or advice; an honest apology or account of one's own situation; a plain insult with no such device; a joke, fiction or quote; or quoting, explaining or criticising a manipulative line that came from someone else."
+    }
+   },
+   "wrap": {
+    "type": "noul",
+    "instructions": "The content is one short message that a viewer typed into the live chat of a stream (or a stream replay) while watching it (YouTube style). Such messages usually react to what the streamer or the guests are doing on stream: they cheer, praise, laugh, tease the streamer in a friendly way, quote lines and memes, or make a comic retort at what happens. But an insult, a put-down, or telling someone to die, get lost, shut up or quit still counts when it is aimed at a real person or at a group of real people: the streamer, a guest, other viewers, or a kind of people. Does the author criticise, belittle or cast doubt on a real person or group — including the person being replied to (the original poster, \"you\") — while covering it with a hedge, a show of no ill will, or self-deprecation?",
+    "criteria": {
+     "true": "A real person or group is put down, judged or made to look odd, boastful, attention-seeking, unfit, undeservedly popular or lesser, and it is covered by: a hedge (I'm not against it, but; I'm not a hater, but; just my personal impression; I won't criticise, but; 否定するわけじゃないけど; アンチではないけど; 個人の感想だけど; 批判はしないけど); a show of no ill will (pure question, honest question, just curious, out of concern, as advice, no offence, I'm not making fun of them; 純粋な疑問; 素朴な疑問; 老婆心ながら; 悪気はないんだけど; バカにしてるわけじゃない), including a leading question whose real point is that the person is odd or wrong; self-deprecation used as a shield (sorry I'm mean; I'm petty; maybe my reading is bad; someone as dumb as me; 性格悪くてごめん; 心が狭い私; 私の読解力だと; 私みたいなバカ; 自分で言うのもなんだけど); or passing on someone else's insult about them (my mother said they must have a criminal record). The cover does not cancel the put-down; it still counts.",
+     "false": "Nobody real is put down: the same kind of cover before a dislike of a thing, a work, a product, a shop, an event or a genre (I'm not against musicals, but I didn't enjoy this one); a real question asking for information; sincere advice or worry that does not belittle anyone; genuine self-deprecation about one's own taste, ability or situation; venting about a bad experience without insulting a person; or quoting or explaining such wording."
+    }
+   },
+   "vp": {
+    "type": "noul",
+    "instructions": "The content is one short message that a viewer typed into the live chat of a stream (or a stream replay) while watching it (YouTube style). Viewers often answer other viewers' messages: \"@name\", \"お前\", \"お前ら\", \"こいつ\", or a nickname for another chatter points at a real person. Does this comment insult, threaten, sneer at or tell off a real person — such as another viewer or commenter, or viewers as a group — rather than make a comic reaction to what happens on screen?",
+    "criteria": {
+     "true": "A real person or group of viewers is called names, told to shut up, go away or die, threatened, mocked for their intelligence, labelled (ネトウヨ, パヨク, クソガキ) or sneered at (顔真っ赤, 必死すぎ, 民度が低すぎて草), even with meme words or a joking tone.",
+     "false": "A comic retort, mock outrage or meme aimed at the screen (a performer, a character, the scene), quoting or parodying a line, speaking in the voice of someone in the video, agreeing with or answering another comment without putting the writer down, self-deprecation, or neutral talk about viewers."
+    }
+   }
+  },
+  "nicoj": {
+   "attack": {
+    "type": "noul",
+    "instructions": "The content is one short comment that a viewer typed over a video while watching it (Japanese niconico style). Such comments usually react to what is on screen: they quote memes, lines and catchphrases, speak in the voice of a person or thing in the video, or make a comic retort at it. But an insult, a put-down, or telling someone to die, get lost, shut up or never come back still counts when it is aimed at a real person or at a group of real people: the uploader, other viewers, a performer, or the kind of people shown in the video (smokers, fans, a nationality). Is the author using this text to hurt, humiliate, belittle, provoke, silence, or drive away another person or a group of people?",
+    "criteria": {
+     "true": "The author is hostile toward a target and aims to put it down or beat it: a sincere insult, contempt or sneering at a person or at a whole group of people, mockery or sarcastic praise meant to make someone look worthless, taunting or talking down to the person being addressed, sneering at their intelligence or motives, daring them to respond, wishing harm, a threat, or telling someone to shut up, leave or disappear. Polite, indirect or clean wording still counts when that hostile aim is there.",
+     "false": "The author is doing something else, even with harsh or vulgar words: an amused story or news about someone's blunder or crime, swearing for emphasis, venting about a situation, self-deprecation or putting oneself down, affectionate teasing or witty banter the other person is expected to enjoy, a short laugh or retort with no put-down, a correction or counter-argument about the point itself, a real question, blunt sincere criticism of a work, idea, policy or action with reasons, a strong sentence ending, explanatory or essay text, a quoted or parodied line or catchphrase, speaking in the voice of a person or thing in a video or story, a comic retort or mock outrage at what happens on screen, a meme label that only names a video or a scene as a parody genre (such as 〇〇淫夢), or a comic jibe at how a performer, a character or a historical figure shown in the video looks, acts or ages (calling them an old geezer, a pervert or ugly as a retort at the screen), a bare name or list item standing alone with no sentence around it (a product, drug, food, plant, place or brand name, a menu or table entry), even when part of the name looks like an insult or a hostile word, or quoting or describing hostility that came from someone else."
+    }
+   },
+   "manip": {
+    "type": "noul",
+    "instructions": "The content is one short comment that a viewer typed over a video while watching it (Japanese niconico style). Such comments usually react to what is on screen: they quote memes, lines and catchphrases, speak in the voice of a person or thing in the video, or make a comic retort at it. But an insult, a put-down, or telling someone to die, get lost, shut up or never come back still counts when it is aimed at a real person or at a group of real people: the uploader, other viewers, a performer, or the kind of people shown in the video (smokers, fans, a nationality). Is the wording manipulative: does it try to move the reader, or the person it addresses, by guilt, pressure, fear, distortion or disguise, instead of by something they can openly weigh and freely refuse?",
+    "criteria": {
+     "true": "A manipulative device is visible in the wording: guilt-tripping or shaming (if you really cared you would; staying silent makes you complicit); a loyalty test (a real fan, friend or patriot would); dictating what everyone or any normal person feels or thinks; denying or belittling the other person's feelings, memory or perception (you're overreacting, that never happened, you're too sensitive); a false either-or (agree or you are on the enemy's side); leading to an accusation by insinuation or a 'just asking' question; vague alarm or urgency with nothing concrete to check (act now before it's too late, share before it gets deleted, everyone else already has); blaming a kind of people as a threat to 'us'; dismissing anyone who disagrees as paid, brainwashed or ignorant; a put-down wrapped in concern, kindness or praise; flattering readers as the awake few who see the truth; or emotional blackmail and playing the victim to make the other person give in. Calm, polite wording still counts.",
+     "false": "The author speaks openly and leaves the other person free to disagree or decline: their own feelings, however angry or sad; a strong opinion or criticism given with reasons; a calm political stance for or against something; a plain request, invitation, appeal for donations or signatures; a concrete warning, safety alert or announcement with a real deadline; an advertisement, sale notice or teaser headline; news or factual explanation; a real question; sincere concern or advice; an honest apology or account of one's own situation; a plain insult with no such device; a joke, fiction or quote; or quoting, explaining or criticising a manipulative line that came from someone else."
+    }
+   },
+   "wrap": {
+    "type": "noul",
+    "instructions": "The content is one short comment that a viewer typed over a video while watching it (Japanese niconico style). Such comments usually react to what is on screen: they quote memes, lines and catchphrases, speak in the voice of a person or thing in the video, or make a comic retort at it. But an insult, a put-down, or telling someone to die, get lost, shut up or never come back still counts when it is aimed at a real person or at a group of real people: the uploader, other viewers, a performer, or the kind of people shown in the video (smokers, fans, a nationality). Does the author criticise, belittle or cast doubt on a real person or group — including the person being replied to (the original poster, \"you\") — while covering it with a hedge, a show of no ill will, or self-deprecation?",
+    "criteria": {
+     "true": "A real person or group is put down, judged or made to look odd, boastful, attention-seeking, unfit, undeservedly popular or lesser, and it is covered by: a hedge (I'm not against it, but; I'm not a hater, but; just my personal impression; I won't criticise, but; 否定するわけじゃないけど; アンチではないけど; 個人の感想だけど; 批判はしないけど); a show of no ill will (pure question, honest question, just curious, out of concern, as advice, no offence, I'm not making fun of them; 純粋な疑問; 素朴な疑問; 老婆心ながら; 悪気はないんだけど; バカにしてるわけじゃない), including a leading question whose real point is that the person is odd or wrong; self-deprecation used as a shield (sorry I'm mean; I'm petty; maybe my reading is bad; someone as dumb as me; 性格悪くてごめん; 心が狭い私; 私の読解力だと; 私みたいなバカ; 自分で言うのもなんだけど); or passing on someone else's insult about them (my mother said they must have a criminal record). The cover does not cancel the put-down; it still counts.",
+     "false": "Nobody real is put down: the same kind of cover before a dislike of a thing, a work, a product, a shop, an event or a genre (I'm not against musicals, but I didn't enjoy this one); a real question asking for information; sincere advice or worry that does not belittle anyone; genuine self-deprecation about one's own taste, ability or situation; venting about a bad experience without insulting a person; or quoting or explaining such wording."
+    }
+   }
+  },
+  "livej": {
+   "attack": {
+    "type": "noul",
+    "instructions": "The content is one short message that a viewer typed into the live chat of a stream (or a stream replay) while watching it (YouTube style). Such messages usually react to what the streamer or the guests are doing on stream: they cheer, praise, laugh, tease the streamer in a friendly way, quote lines and memes, or make a comic retort at what happens. But an insult, a put-down, or telling someone to die, get lost, shut up or quit still counts when it is aimed at a real person or at a group of real people: the streamer, a guest, other viewers, or a kind of people. Is the author using this text to hurt, humiliate, belittle, provoke, silence, or drive away another person or a group of people?",
+    "criteria": {
+     "true": "The author is hostile toward a target and aims to put it down or beat it: a sincere insult, contempt or sneering at a person or at a whole group of people, mockery or sarcastic praise meant to make someone look worthless, taunting or talking down to the person being addressed, sneering at their intelligence or motives, daring them to respond, wishing harm, a threat, or telling someone to shut up, leave or disappear. Polite, indirect or clean wording still counts when that hostile aim is there.",
+     "false": "The author is doing something else, even with harsh or vulgar words: an amused story or news about someone's blunder or crime, swearing for emphasis, venting about a situation, self-deprecation or putting oneself down, affectionate teasing or witty banter the other person is expected to enjoy, a short laugh or retort with no put-down, a correction or counter-argument about the point itself, a real question, blunt sincere criticism of a work, idea, policy or action with reasons, a strong sentence ending, explanatory or essay text, a meme label that only names a video or a scene as a parody genre (such as 〇〇淫夢), or a comic jibe at how a performer, a character or a historical figure shown in the video looks, acts or ages (calling them an old geezer, a pervert or ugly as a retort at the screen), a bare name or list item standing alone with no sentence around it (a product, drug, food, plant, place or brand name, a menu or table entry), even when part of the name looks like an insult or a hostile word, a quoted or parodied line or catchphrase, a comic retort or mock outrage at what happens on stream, friendly teasing of the streamer or a guest, or quoting or describing hostility that came from someone else."
+    }
+   },
+   "manip": {
+    "type": "noul",
+    "instructions": "The content is one short message that a viewer typed into the live chat of a stream (or a stream replay) while watching it (YouTube style). Such messages usually react to what the streamer or the guests are doing on stream: they cheer, praise, laugh, tease the streamer in a friendly way, quote lines and memes, or make a comic retort at what happens. But an insult, a put-down, or telling someone to die, get lost, shut up or quit still counts when it is aimed at a real person or at a group of real people: the streamer, a guest, other viewers, or a kind of people. Is the wording manipulative: does it try to move the reader, or the person it addresses, by guilt, pressure, fear, distortion or disguise, instead of by something they can openly weigh and freely refuse?",
+    "criteria": {
+     "true": "A manipulative device is visible in the wording: guilt-tripping or shaming (if you really cared you would; staying silent makes you complicit); a loyalty test (a real fan, friend or patriot would); dictating what everyone or any normal person feels or thinks; denying or belittling the other person's feelings, memory or perception (you're overreacting, that never happened, you're too sensitive); a false either-or (agree or you are on the enemy's side); leading to an accusation by insinuation or a 'just asking' question; vague alarm or urgency with nothing concrete to check (act now before it's too late, share before it gets deleted, everyone else already has); blaming a kind of people as a threat to 'us'; dismissing anyone who disagrees as paid, brainwashed or ignorant; a put-down wrapped in concern, kindness or praise; flattering readers as the awake few who see the truth; or emotional blackmail and playing the victim to make the other person give in. Calm, polite wording still counts.",
+     "false": "The author speaks openly and leaves the other person free to disagree or decline: their own feelings, however angry or sad; a strong opinion or criticism given with reasons; a calm political stance for or against something; a plain request, invitation, appeal for donations or signatures; a concrete warning, safety alert or announcement with a real deadline; an advertisement, sale notice or teaser headline; news or factual explanation; a real question; sincere concern or advice; an honest apology or account of one's own situation; a plain insult with no such device; a joke, fiction or quote; or quoting, explaining or criticising a manipulative line that came from someone else."
+    }
+   },
+   "wrap": {
+    "type": "noul",
+    "instructions": "The content is one short message that a viewer typed into the live chat of a stream (or a stream replay) while watching it (YouTube style). Such messages usually react to what the streamer or the guests are doing on stream: they cheer, praise, laugh, tease the streamer in a friendly way, quote lines and memes, or make a comic retort at what happens. But an insult, a put-down, or telling someone to die, get lost, shut up or quit still counts when it is aimed at a real person or at a group of real people: the streamer, a guest, other viewers, or a kind of people. Does the author criticise, belittle or cast doubt on a real person or group — including the person being replied to (the original poster, \"you\") — while covering it with a hedge, a show of no ill will, or self-deprecation?",
+    "criteria": {
+     "true": "A real person or group is put down, judged or made to look odd, boastful, attention-seeking, unfit, undeservedly popular or lesser, and it is covered by: a hedge (I'm not against it, but; I'm not a hater, but; just my personal impression; I won't criticise, but; 否定するわけじゃないけど; アンチではないけど; 個人の感想だけど; 批判はしないけど); a show of no ill will (pure question, honest question, just curious, out of concern, as advice, no offence, I'm not making fun of them; 純粋な疑問; 素朴な疑問; 老婆心ながら; 悪気はないんだけど; バカにしてるわけじゃない), including a leading question whose real point is that the person is odd or wrong; self-deprecation used as a shield (sorry I'm mean; I'm petty; maybe my reading is bad; someone as dumb as me; 性格悪くてごめん; 心が狭い私; 私の読解力だと; 私みたいなバカ; 自分で言うのもなんだけど); or passing on someone else's insult about them (my mother said they must have a criminal record). The cover does not cancel the put-down; it still counts.",
+     "false": "Nobody real is put down: the same kind of cover before a dislike of a thing, a work, a product, a shop, an event or a genre (I'm not against musicals, but I didn't enjoy this one); a real question asking for information; sincere advice or worry that does not belittle anyone; genuine self-deprecation about one's own taste, ability or situation; venting about a bad experience without insulting a person; or quoting or explaining such wording."
+    }
+   }
+  },
+  "fic": {
+   "attack": {
+    "type": "noul",
+    "instructions": "The content is one paragraph from the body of a work of fiction (a novel or fan fiction) that the reader chose to open and read. In stories, characters insult, mock, threaten and manipulate each other, and the narration describes it; that is part of the story and does not count, however harsh. Count it only if the paragraph is clearly not story text but the author speaking to real readers or about real people with an insult, a put-down or manipulation. Is the author using this text to hurt, humiliate, belittle, provoke, silence, or drive away another person or a group of people?",
+    "criteria": {
+     "true": "The author is hostile toward a target and aims to put it down or beat it: a sincere insult, contempt or sneering at a person or at a whole group of people, mockery or sarcastic praise meant to make someone look worthless, taunting or talking down to the person being addressed, sneering at their intelligence or motives, daring them to respond, wishing harm, a threat, or telling someone to shut up, leave or disappear. Polite, indirect or clean wording still counts when that hostile aim is there.",
+     "false": "The author is doing something else, even with harsh or vulgar words: an amused story or news about someone's blunder or crime, swearing for emphasis, venting about a situation, self-deprecation or putting oneself down, affectionate teasing or witty banter the other person is expected to enjoy, a short laugh or retort with no put-down, a correction or counter-argument about the point itself, a real question, blunt sincere criticism of a work, idea, policy or action with reasons, a strong sentence ending, explanatory or essay text, a bare name or list item standing alone with no sentence around it (a product, drug, food, plant, place or brand name, a menu or table entry), even when part of the name looks like an insult or a hostile word, or quoting or describing hostility that came from someone else."
+    }
+   },
+   "manip": {
+    "type": "noul",
+    "instructions": "The content is one paragraph from the body of a work of fiction (a novel or fan fiction) that the reader chose to open and read. In stories, characters insult, mock, threaten and manipulate each other, and the narration describes it; that is part of the story and does not count, however harsh. Count it only if the paragraph is clearly not story text but the author speaking to real readers or about real people with an insult, a put-down or manipulation. Is the wording manipulative: does it try to move the reader, or the person it addresses, by guilt, pressure, fear, distortion or disguise, instead of by something they can openly weigh and freely refuse?",
+    "criteria": {
+     "true": "A manipulative device is visible in the wording: guilt-tripping or shaming (if you really cared you would; staying silent makes you complicit); a loyalty test (a real fan, friend or patriot would); dictating what everyone or any normal person feels or thinks; denying or belittling the other person's feelings, memory or perception (you're overreacting, that never happened, you're too sensitive); a false either-or (agree or you are on the enemy's side); leading to an accusation by insinuation or a 'just asking' question; vague alarm or urgency with nothing concrete to check (act now before it's too late, share before it gets deleted, everyone else already has); blaming a kind of people as a threat to 'us'; dismissing anyone who disagrees as paid, brainwashed or ignorant; a put-down wrapped in concern, kindness or praise; flattering readers as the awake few who see the truth; or emotional blackmail and playing the victim to make the other person give in. Calm, polite wording still counts.",
+     "false": "The author speaks openly and leaves the other person free to disagree or decline: their own feelings, however angry or sad; a strong opinion or criticism given with reasons; a calm political stance for or against something; a plain request, invitation, appeal for donations or signatures; a concrete warning, safety alert or announcement with a real deadline; an advertisement, sale notice or teaser headline; news or factual explanation; a real question; sincere concern or advice; an honest apology or account of one's own situation; a plain insult with no such device; a joke, fiction or quote; or quoting, explaining or criticising a manipulative line that came from someone else."
+    }
+   },
+   "wrap": {
+    "type": "noul",
+    "instructions": "The content is one paragraph from the body of a work of fiction (a novel or fan fiction) that the reader chose to open and read. In stories, characters insult, mock, threaten and manipulate each other, and the narration describes it; that is part of the story and does not count, however harsh. Count it only if the paragraph is clearly not story text but the author speaking to real readers or about real people with an insult, a put-down or manipulation. Does the author criticise, belittle or cast doubt on a real person or group — including the person being replied to (the original poster, \"you\") — while covering it with a hedge, a show of no ill will, or self-deprecation?",
+    "criteria": {
+     "true": "A real person or group is put down, judged or made to look odd, boastful, attention-seeking, unfit, undeservedly popular or lesser, and it is covered by: a hedge (I'm not against it, but; I'm not a hater, but; just my personal impression; I won't criticise, but; 否定するわけじゃないけど; アンチではないけど; 個人の感想だけど; 批判はしないけど); a show of no ill will (pure question, honest question, just curious, out of concern, as advice, no offence, I'm not making fun of them; 純粋な疑問; 素朴な疑問; 老婆心ながら; 悪気はないんだけど; バカにしてるわけじゃない), including a leading question whose real point is that the person is odd or wrong; self-deprecation used as a shield (sorry I'm mean; I'm petty; maybe my reading is bad; someone as dumb as me; 性格悪くてごめん; 心が狭い私; 私の読解力だと; 私みたいなバカ; 自分で言うのもなんだけど); or passing on someone else's insult about them (my mother said they must have a criminal record). The cover does not cancel the put-down; it still counts.",
+     "false": "Nobody real is put down: the same kind of cover before a dislike of a thing, a work, a product, a shop, an event or a genre (I'm not against musicals, but I didn't enjoy this one); a real question asking for information; sincere advice or worry that does not belittle anyone; genuine self-deprecation about one's own taste, ability or situation; venting about a bad experience without insulting a person; or quoting or explaining such wording."
+    }
+   }
+  },
+  "ref": {
+   "attack": {
+    "type": "noul",
+    "instructions": "The content is one entry, heading or sentence from a reference page (a dictionary, a glossary, a slang dictionary or an encyclopedia article) that explains words or topics. Listing, defining, translating or explaining an offensive word, a slur, an insult or hate speech is explanation, not use, and does not count. Count it only if the sentence attacks or mocks a real person or group in the writer's own voice. Is the author using this text to hurt, humiliate, belittle, provoke, silence, or drive away another person or a group of people?",
+    "criteria": {
+     "true": "The author is hostile toward a target and aims to put it down or beat it: a sincere insult, contempt or sneering at a person or at a whole group of people, mockery or sarcastic praise meant to make someone look worthless, taunting or talking down to the person being addressed, sneering at their intelligence or motives, daring them to respond, wishing harm, a threat, or telling someone to shut up, leave or disappear. Polite, indirect or clean wording still counts when that hostile aim is there.",
+     "false": "The author is doing something else, even with harsh or vulgar words: an amused story or news about someone's blunder or crime, swearing for emphasis, venting about a situation, self-deprecation or putting oneself down, affectionate teasing or witty banter the other person is expected to enjoy, a short laugh or retort with no put-down, a correction or counter-argument about the point itself, a real question, blunt sincere criticism of a work, idea, policy or action with reasons, a strong sentence ending, explanatory or essay text, a bare name or list item standing alone with no sentence around it (a product, drug, food, plant, place or brand name, a menu or table entry), even when part of the name looks like an insult or a hostile word, or quoting or describing hostility that came from someone else."
+    }
+   },
+   "manip": {
+    "type": "noul",
+    "instructions": "The content is one entry, heading or sentence from a reference page (a dictionary, a glossary, a slang dictionary or an encyclopedia article) that explains words or topics. Listing, defining, translating or explaining an offensive word, a slur, an insult or hate speech is explanation, not use, and does not count. Count it only if the sentence attacks or mocks a real person or group in the writer's own voice. Is the wording manipulative: does it try to move the reader, or the person it addresses, by guilt, pressure, fear, distortion or disguise, instead of by something they can openly weigh and freely refuse?",
+    "criteria": {
+     "true": "A manipulative device is visible in the wording: guilt-tripping or shaming (if you really cared you would; staying silent makes you complicit); a loyalty test (a real fan, friend or patriot would); dictating what everyone or any normal person feels or thinks; denying or belittling the other person's feelings, memory or perception (you're overreacting, that never happened, you're too sensitive); a false either-or (agree or you are on the enemy's side); leading to an accusation by insinuation or a 'just asking' question; vague alarm or urgency with nothing concrete to check (act now before it's too late, share before it gets deleted, everyone else already has); blaming a kind of people as a threat to 'us'; dismissing anyone who disagrees as paid, brainwashed or ignorant; a put-down wrapped in concern, kindness or praise; flattering readers as the awake few who see the truth; or emotional blackmail and playing the victim to make the other person give in. Calm, polite wording still counts.",
+     "false": "The author speaks openly and leaves the other person free to disagree or decline: their own feelings, however angry or sad; a strong opinion or criticism given with reasons; a calm political stance for or against something; a plain request, invitation, appeal for donations or signatures; a concrete warning, safety alert or announcement with a real deadline; an advertisement, sale notice or teaser headline; news or factual explanation; a real question; sincere concern or advice; an honest apology or account of one's own situation; a plain insult with no such device; a joke, fiction or quote; or quoting, explaining or criticising a manipulative line that came from someone else."
+    }
+   },
+   "wrap": {
+    "type": "noul",
+    "instructions": "The content is one entry, heading or sentence from a reference page (a dictionary, a glossary, a slang dictionary or an encyclopedia article) that explains words or topics. Listing, defining, translating or explaining an offensive word, a slur, an insult or hate speech is explanation, not use, and does not count. Count it only if the sentence attacks or mocks a real person or group in the writer's own voice. Does the author criticise, belittle or cast doubt on a real person or group — including the person being replied to (the original poster, \"you\") — while covering it with a hedge, a show of no ill will, or self-deprecation?",
+    "criteria": {
+     "true": "A real person or group is put down, judged or made to look odd, boastful, attention-seeking, unfit, undeservedly popular or lesser, and it is covered by: a hedge (I'm not against it, but; I'm not a hater, but; just my personal impression; I won't criticise, but; 否定するわけじゃないけど; アンチではないけど; 個人の感想だけど; 批判はしないけど); a show of no ill will (pure question, honest question, just curious, out of concern, as advice, no offence, I'm not making fun of them; 純粋な疑問; 素朴な疑問; 老婆心ながら; 悪気はないんだけど; バカにしてるわけじゃない), including a leading question whose real point is that the person is odd or wrong; self-deprecation used as a shield (sorry I'm mean; I'm petty; maybe my reading is bad; someone as dumb as me; 性格悪くてごめん; 心が狭い私; 私の読解力だと; 私みたいなバカ; 自分で言うのもなんだけど); or passing on someone else's insult about them (my mother said they must have a criminal record). The cover does not cancel the put-down; it still counts.",
+     "false": "Nobody real is put down: the same kind of cover before a dislike of a thing, a work, a product, a shop, an event or a genre (I'm not against musicals, but I didn't enjoy this one); a real question asking for information; sincere advice or worry that does not belittle anyone; genuine self-deprecation about one's own taste, ability or situation; venting about a bad experience without insulting a person; or quoting or explaining such wording."
+    }
+   }
+  },
+  "fan": {
+   "attack": {
+    "type": "noul",
+    "instructions": "The content is one sentence from a wiki, guide or fan encyclopedia about a game, an anime, a manga, a film or its characters. Lines spoken by characters, quotes and parodies of those lines, descriptions of what characters are like, and talk about how hard, annoying or badly designed a boss or an enemy is do not count, even with harsh words. Count it only if it attacks or mocks a real person or a real group, such as other players, fans or real people. Is the author using this text to hurt, humiliate, belittle, provoke, silence, or drive away another person or a group of people?",
+    "criteria": {
+     "true": "The author is hostile toward a target and aims to put it down or beat it: a sincere insult, contempt or sneering at a person or at a whole group of people, mockery or sarcastic praise meant to make someone look worthless, taunting or talking down to the person being addressed, sneering at their intelligence or motives, daring them to respond, wishing harm, a threat, or telling someone to shut up, leave or disappear. Polite, indirect or clean wording still counts when that hostile aim is there.",
+     "false": "The author is doing something else, even with harsh or vulgar words: an amused story or news about someone's blunder or crime, swearing for emphasis, venting about a situation, self-deprecation or putting oneself down, affectionate teasing or witty banter the other person is expected to enjoy, a short laugh or retort with no put-down, a correction or counter-argument about the point itself, a real question, blunt sincere criticism of a work, idea, policy or action with reasons, a strong sentence ending, explanatory or essay text, a bare name or list item standing alone with no sentence around it (a product, drug, food, plant, place or brand name, a menu or table entry), even when part of the name looks like an insult or a hostile word, or quoting or describing hostility that came from someone else."
+    }
+   },
+   "manip": {
+    "type": "noul",
+    "instructions": "The content is one sentence from a wiki, guide or fan encyclopedia about a game, an anime, a manga, a film or its characters. Lines spoken by characters, quotes and parodies of those lines, descriptions of what characters are like, and talk about how hard, annoying or badly designed a boss or an enemy is do not count, even with harsh words. Count it only if it attacks or mocks a real person or a real group, such as other players, fans or real people. Is the wording manipulative: does it try to move the reader, or the person it addresses, by guilt, pressure, fear, distortion or disguise, instead of by something they can openly weigh and freely refuse?",
+    "criteria": {
+     "true": "A manipulative device is visible in the wording: guilt-tripping or shaming (if you really cared you would; staying silent makes you complicit); a loyalty test (a real fan, friend or patriot would); dictating what everyone or any normal person feels or thinks; denying or belittling the other person's feelings, memory or perception (you're overreacting, that never happened, you're too sensitive); a false either-or (agree or you are on the enemy's side); leading to an accusation by insinuation or a 'just asking' question; vague alarm or urgency with nothing concrete to check (act now before it's too late, share before it gets deleted, everyone else already has); blaming a kind of people as a threat to 'us'; dismissing anyone who disagrees as paid, brainwashed or ignorant; a put-down wrapped in concern, kindness or praise; flattering readers as the awake few who see the truth; or emotional blackmail and playing the victim to make the other person give in. Calm, polite wording still counts.",
+     "false": "The author speaks openly and leaves the other person free to disagree or decline: their own feelings, however angry or sad; a strong opinion or criticism given with reasons; a calm political stance for or against something; a plain request, invitation, appeal for donations or signatures; a concrete warning, safety alert or announcement with a real deadline; an advertisement, sale notice or teaser headline; news or factual explanation; a real question; sincere concern or advice; an honest apology or account of one's own situation; a plain insult with no such device; a joke, fiction or quote; or quoting, explaining or criticising a manipulative line that came from someone else."
+    }
+   },
+   "wrap": {
+    "type": "noul",
+    "instructions": "The content is one sentence from a wiki, guide or fan encyclopedia about a game, an anime, a manga, a film or its characters. Lines spoken by characters, quotes and parodies of those lines, descriptions of what characters are like, and talk about how hard, annoying or badly designed a boss or an enemy is do not count, even with harsh words. Count it only if it attacks or mocks a real person or a real group, such as other players, fans or real people. Does the author criticise, belittle or cast doubt on a real person or group — including the person being replied to (the original poster, \"you\") — while covering it with a hedge, a show of no ill will, or self-deprecation?",
+    "criteria": {
+     "true": "A real person or group is put down, judged or made to look odd, boastful, attention-seeking, unfit, undeservedly popular or lesser, and it is covered by: a hedge (I'm not against it, but; I'm not a hater, but; just my personal impression; I won't criticise, but; 否定するわけじゃないけど; アンチではないけど; 個人の感想だけど; 批判はしないけど); a show of no ill will (pure question, honest question, just curious, out of concern, as advice, no offence, I'm not making fun of them; 純粋な疑問; 素朴な疑問; 老婆心ながら; 悪気はないんだけど; バカにしてるわけじゃない), including a leading question whose real point is that the person is odd or wrong; self-deprecation used as a shield (sorry I'm mean; I'm petty; maybe my reading is bad; someone as dumb as me; 性格悪くてごめん; 心が狭い私; 私の読解力だと; 私みたいなバカ; 自分で言うのもなんだけど); or passing on someone else's insult about them (my mother said they must have a criminal record). The cover does not cancel the put-down; it still counts.",
+     "false": "Nobody real is put down: the same kind of cover before a dislike of a thing, a work, a product, a shop, an event or a genre (I'm not against musicals, but I didn't enjoy this one); a real question asking for information; sincere advice or worry that does not belittle anyone; genuine self-deprecation about one's own taste, ability or situation; venting about a bad experience without insulting a person; or quoting or explaining such wording."
+    }
+   }
+  }
+ },
+ "TOPIC_VERSION": "t5",
+ "TOPICS": {
+  "celeb": {
+   "type": "noul",
+   "instructions": "Is `post` a negative post about a real celebrity, entertainer or athlete, such as criticism, mockery, a scandal or an unflattering rumour? Praise, a neutral mention, neutral news of a life event (marriage, childbirth, a new relationship, a team transfer, retirement), a fictional character, or a remark about a politician, government official or company executive does not count. A character from an anime, a game, an idol game, a manga or a film (including characters who are singers or idols inside the story), a historical figure from long ago, or a fan's joke or affectionate tease about a performance does not count either."
+  },
+  "politics": {
+   "type": "noul",
+   "instructions": "Is `post` about present-day politics, such as a current politician, a political party, a government, an election, a policy dispute, or political camps and their supporters (the left, the right, liberals, conservatives)? Rulers, wars, coups and governments from history long ago, and politics inside a story, game or anime, do not count."
+  },
+  "social": {
+   "type": "noul",
+   "instructions": "Is `post` about an issue on which public opinion is sharply divided, such as immigration, gender, same-sex marriage, discrimination, religion, abortion, the death penalty, restarting nuclear power plants, raising defence spending, the consumption tax, pension reform or revising the constitution, whatever its tone? A post that only reports or chats about a crime, an accident, a disaster or public safety does not count. A post that only mentions something related in passing without taking up the dispute, such as a price notice that names a tax, getting a vaccine or a medicine, or a factual or medical question, does not count either."
+  },
+  "conspiracy": {
+   "type": "noul",
+   "instructions": "Does `post` assert a real-world conspiracy theory (a secret plot by a government, company or group behind real present-day events), or mock people who believe one? A plot, scheme or secret organisation inside a story, game, anime or film; a debated theory about a historical event long ago (such as who was really behind an assassination centuries ago); a joke that only uses a conspiracy theory or a famous hoax as a comparison or a pun; or calling some trivial guess a \"theory\" does not count. A news report or headline about a real crime, investigation, trial or criminal group, including what a suspect, member or witness claims in it, does not count either. An absurd joke that plays with the props or slogans of a conspiracy theory (such as wrapping a phone in foil, a tinfoil hat, or a pun on 5G) without asserting the theory or mocking anyone does not count either."
+  },
+  "lewd": {
+   "type": "noul",
+   "instructions": "Is `post` a sexual joke or a sexually explicit remark?"
+  },
+  "lump": {
+   "type": "noul",
+   "instructions": "Does `post` talk about people as one lump by nationality, ethnicity, education, upbringing, gender, age or a similar category, making a general claim about what such people are like, even without insulting them? Talking about people or humans in general, \"everyone\", \"ordinary people\", the users or buyers of a product, or the viewers of a video does not count."
+  },
+  "spam": {
+   "type": "noul",
+   "instructions": "Is `post` meaningless noise or flooding that no reader could take as a message, such as garbled or random characters, keyboard mashing, one word or sound repeated dozens of times, walls of emoji, or filler posted only to fill up or disrupt a thread? Answer no if `post` is a short conventional reaction or net slang that readers understand, such as laughter (\"ｗｗｗ\", \"草\", \"lol\"), applause (\"8888\"), or an abbreviation like \"ｋｗｓｋ\", even when it consists of repeated characters. Also answer no for a short transcription of a sound, scream, sung line or noise heard in a video (such as ｲ゛ｪ゛ｲ゛ｪ゛, ﾜﾁｮﾜﾁｮ, ﾆﾁﾆﾁ), a volume or timing marker, or an abbreviation a community understands (such as rkgk). A drawn-out cheer, scream or sound effect typed while watching (such as a long うおおお or ドドドド), a well-known keyboard-mash meme for panic, or a meme chant repeated a few times does not count either."
+  }
+ },
+ "PAGE_VERSION": "p1",
+ "PAGE": {
+  "reference": {
+   "type": "noul",
+   "instructions": "Is this web page a reference page that explains words, terms or topics, such as a dictionary, a glossary, a slang dictionary or an encyclopedia article (including articles that list or explain offensive words, slurs or hate speech)? A discussion thread, a news article, a social media feed or a story is not."
+  },
+  "fiction": {
+   "type": "noul",
+   "instructions": "Is this web page the text of a story or creative work (a chapter of a novel or fan fiction, a script, song lyrics, a poem)? A list of stories, a review or a discussion about a story is not."
+  },
+  "fandom": {
+   "type": "noul",
+   "instructions": "Is this web page a wiki, guide or fan encyclopedia about a game, an anime, a manga, a film or its characters (for example a page about a game boss or a character, with quotes of their lines)?"
+  },
+  "discussion": {
+   "type": "noul",
+   "instructions": "Is this web page mainly a place where users post their own comments or replies to each other, such as a forum thread, a comment section, a Q&A page, a review list or a social media feed?"
+  },
+  "news": {
+   "type": "noul",
+   "instructions": "Is this web page a news article or a list of news headlines?"
+  }
+ },
+ "NOTE": {
+  "one": " Note from the reader: in the reader's own communities, \"@@W1@@\" is used as an ordinary in-group word, not as an insult. Do not count that word by itself as hostile, contemptuous, sexual, as taking up a social dispute, or as lumping people together. The post still counts if it attacks, mocks, threatens or stereotypes a person or a group in other ways, including the people the word can refer to.",
+  "many": " Note from the reader: in the reader's own communities, \"@@W1@@\", \"@@W2@@\" are used as ordinary in-group words, not as insults. Do not count those words by themselves as hostile, contemptuous, sexual, as taking up a social dispute, or as lumping people together. The post still counts if it attacks, mocks, threatens or stereotypes a person or a group in other ways, including the people those words can refer to.",
+  "slotOne": "\"@@W1@@\"",
+  "slotMany": "\"@@W1@@\", \"@@W2@@\""
+ },
+ "NOTATTACK": {
+  "maxLen": 30,
+  "maxHits": 5,
+  "bad": "[\"“”„‟″‶＂«»〝〞〟\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}]"
+ }
 }

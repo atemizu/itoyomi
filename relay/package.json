@@ -5,7 +5,8 @@
   "scripts": {
     "sync": "node scripts/sync-questions.mjs",
     "dev": "wrangler dev --port 8787",
-    "deploy": "npm run sync && wrangler deploy",
+    "test": "node --test test/relay.test.mjs",
+    "deploy": "npm run sync && npm test && wrangler deploy",
     "mock": "node test/mock-upstream.mjs",
     "smoke": "node test/smoke.mjs"
   },
