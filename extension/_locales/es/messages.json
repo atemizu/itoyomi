@@ -4,7 +4,7 @@
   "description": "Extension name. Keep \"itoyomi\". Max 75 chars."
  },
  "extDesc": {
-  "message": "La IA oculta ataques, provocaciones y discusiones según su intención. Usa jev de TypeSafe. Gratis en prueba; puede acabar sin aviso.",
+  "message": "La IA oculta ataques, provocaciones y discusiones según su intención (TypeSafe). Lo paga el desarrollador y puede acabar sin aviso.",
   "description": "Store description. Max 132 chars."
  },
  "pluralLocale": {

@@ -4,7 +4,7 @@
   "description": "Extension name. Keep \"itoyomi\". Max 75 chars."
  },
  "extDesc": {
-  "message": "KI blendet Angriffe, Provokation und Streit im Netz nach Absicht aus (jev von TypeSafe). Der Entwickler zahlt vorerst (kann enden).",
+  "message": "KI blendet Angriffe, Provokation und Streit nach Absicht aus (TypeSafe-jev). Vom Entwickler bezahlt; Ende ohne Vorwarnung möglich.",
   "description": "Store description. Max 132 chars."
  },
  "pluralLocale": {
