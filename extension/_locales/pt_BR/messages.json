@@ -621,16 +621,20 @@
   "message": "Antes de começar"
  },
  "p_consentLead": {
-  "message": "O itoyomi envia os textos exibidos na página que você está vendo (incluindo partes um pouco acima e abaixo da tela, ainda não visíveis) a um serviço externo, para avaliar se são ataques, provocações ou bate-bocas. Se você definir sua própria chave de API, também envia uma vez por página a URL da página (sem a parte após # e os parâmetros de rastreamento) e o título, para identificar o tipo de página (fórum, ficção, dicionário etc.)."
+  "message": "O itoyomi envia os textos exibidos na página que você está vendo (incluindo partes um pouco acima e abaixo da tela, ainda não visíveis) a um serviço externo, para avaliar se são ataques, provocações ou bate-bocas. Também envia uma vez por página a URL da página (sem a parte após # e os parâmetros de rastreamento), o título e os 6 primeiros textos, para identificar o tipo de página (fórum, ficção, dicionário etc.)."
  },
  "p_consentLi1": {
   "message": "Destino: a TypeSafe (uma empresa de IA), que faz a avaliação. No plano gratuito, os textos passam por um servidor intermediário, que existe para o desenvolvedor pagar o custo de uso (se você inserir sua própria chave de API, eles vão direto para a TypeSafe)."
  },
  "p_consentLi2": {
-  "message": "Os textos são usados só para a avaliação. O intermediário foi feito para não guardá-los"
+  "message": "Os textos são usados só para a avaliação. O intermediário foi feito para não guardar nem registrar o que é enviado. As palavras de “Palavras que não contam como ataque” só são enviadas quando o texto as contém"
  },
  "p_consentLi3": {
   "message": "E-mail, bancos, chats de IA etc. ficam de fora por padrão (dá para adicioná-los nas configurações)"
+ },
+ "p_consentLi4": {
+  "message": "O plano gratuito tem um limite diário por pessoa (cerca de 3.000–4.000 consultas; com assuntos ativados cada texto usa 2, e cada página usa 1 para o tipo de página) e um limite diário total; ao atingi-lo, para naquele dia",
+  "description": "Consent screen: limits of the free tier (3.2.0). The count is a rough estimate."
  },
  "p_consentNote": {
   "message": "Observação: o código-fonte é público, mas, no caso do intermediário, hoje não há como você confirmar que o código publicado é o mesmo que está rodando de fato. Já o código da extensão roda no seu navegador, então dá para compará-lo com o código publicado. Esse código também mostra que nenhum texto é enviado enquanto a extensão está desligada. Se o intermediário preocupa você, desligue a extensão ou configure sua própria chave de API da TypeSafe (assim os textos não passam mais pelo intermediário)."
@@ -753,7 +757,7 @@
   "message": "Palavras que não contam como ataque (1 por linha)"
  },
  "p_notAttackHelp": {
-  "message": "Os textos com essas palavras continuam sendo enviados à verificação da IA, mas uma nota é adicionada às perguntas para que a palavra sozinha não conte como insulto (para apelidos que sua comunidade usa normalmente). Textos que atacam, menosprezam ou ameaçam pessoas de outras formas continuam sendo ocultados. As palavras funcionam como as palavras silenciadas."
+  "message": "Os textos com essas palavras continuam sendo enviados à verificação da IA, mas uma nota é adicionada às perguntas para que a palavra sozinha não conte como insulto (para apelidos que sua comunidade usa normalmente). Textos que atacam, menosprezam ou ameaçam pessoas de outras formas continuam sendo ocultados. As palavras funcionam como as palavras silenciadas. Até 30 caracteres por palavra e apenas as 5 primeiras palavras por texto. Palavras com aspas duplas (\" “ ” etc.), quebras de linha ou caracteres invisíveis não podem ser usadas."
  },
  "p_testCap": {
   "message": "Testar um texto",
@@ -797,19 +801,19 @@
   "description": "$1 = threshold percent. Appended (keep the leading space). \"攻撃的な文を隠す\" = topicModeShort_strict."
  },
  "p_limitCapped_one": {
-  "message": "O limite do plano gratuito é de $1 solicitação por dia (você pode reduzi-lo; com sua própria chave, passa a $2).",
+  "message": "No nível gratuito, a extensão para em $1 solicitação por dia (você pode definir menos; o relay conta o limite pelo custo, então pode parar antes; com sua própria chave passa a $2).",
   "description": "$1 = free-tier daily cap, $2 = the user's own limit."
  },
  "p_limitCapped_other": {
-  "message": "O limite do plano gratuito é de $1 solicitações por dia (você pode reduzi-lo; com sua própria chave, passa a $2).",
+  "message": "No nível gratuito, a extensão para em $1 solicitações por dia (você pode definir menos; o relay conta o limite pelo custo, então pode parar antes; com sua própria chave passa a $2).",
   "description": "$1 = free-tier daily cap, $2 = the user's own limit."
  },
  "p_limitFree_one": {
-  "message": "O limite do plano gratuito é de $1 solicitação por dia.",
+  "message": "No nível gratuito, a extensão para em $1 solicitação por dia (o relay conta o limite pelo custo, então com muitos textos longos pode parar antes).",
   "description": "$1 = free-tier daily cap."
  },
  "p_limitFree_other": {
-  "message": "O limite do plano gratuito é de $1 solicitações por dia.",
+  "message": "No nível gratuito, a extensão para em $1 solicitações por dia (o relay conta o limite pelo custo, então com muitos textos longos pode parar antes).",
   "description": "$1 = free-tier daily cap."
  },
  "p_topicHelp": {

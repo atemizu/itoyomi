@@ -621,16 +621,20 @@
   "message": "Avant de commencer"
  },
  "p_consentLead": {
-  "message": "itoyomi envoie à un service externe les textes affichés sur la page que vous consultez (y compris les parties juste au-dessus et en dessous de l'écran, pas encore visibles) pour détecter attaques, provocations et disputes. Si vous avez défini votre propre clé API, il envoie aussi, une fois par page, l'URL de la page (sans la partie après # ni les paramètres de suivi) et son titre, pour reconnaître le type de page (forum, fiction, dictionnaire, etc.)."
+  "message": "itoyomi envoie à un service externe les textes affichés sur la page que vous consultez (y compris les parties juste au-dessus et en dessous de l'écran, pas encore visibles) pour détecter attaques, provocations et disputes. Il envoie aussi, une fois par page, l'URL de la page (sans la partie après # ni les paramètres de suivi), son titre et les 6 premiers textes, pour reconnaître le type de page (forum, fiction, dictionnaire, etc.)."
  },
  "p_consentLi1": {
   "message": "Destinataire : TypeSafe (une entreprise d'IA), qui fait l'évaluation. Avec l'offre gratuite, les textes passent par un serveur relais qui permet au développeur de payer l'utilisation (avec votre propre clé API, ils sont envoyés directement à TypeSafe)."
  },
  "p_consentLi2": {
-  "message": "Ils ne servent qu'à l'évaluation. Le relais est conçu pour ne pas conserver les textes"
+  "message": "Ils ne servent qu'à l'évaluation. Le relais est conçu pour ne pas conserver ni journaliser ce qui est envoyé. Les mots de « Mots à ne pas compter comme des attaques » ne sont envoyés que si le texte les contient"
  },
  "p_consentLi3": {
   "message": "Les e-mails, banques, chats d'IA, etc. sont exclus par défaut (vous pouvez les ajouter dans les réglages)"
+ },
+ "p_consentLi4": {
+  "message": "L'offre gratuite a une limite quotidienne par personne (environ 3 000 à 4 000 requêtes ; avec les sujets activés, chaque texte en utilise 2, et chaque page 1 pour son type) et une limite quotidienne globale ; une fois atteinte, elle s'arrête pour la journée",
+  "description": "Consent screen: limits of the free tier (3.2.0). The count is a rough estimate."
  },
  "p_consentNote": {
   "message": "À noter : le code source est public, mais pour le relais, le système actuel ne permet pas aux utilisateurs de vérifier que le code publié est bien celui qui tourne réellement. En revanche, le code de l'extension s'exécute dans votre navigateur : vous pouvez le comparer au code publié. Ce code montre aussi qu'aucun texte n'est envoyé tant que l'extension est désactivée. Si le relais vous inquiète, désactivez l'extension ou saisissez votre propre clé API TypeSafe (le relais n'est alors plus utilisé)."
@@ -753,7 +757,7 @@
   "message": "Mots à ne pas compter comme des attaques (un par ligne)"
  },
  "p_notAttackHelp": {
-  "message": "Les textes contenant ces mots sont toujours envoyés à la vérification par l'IA, mais une note est ajoutée aux questions pour que le mot seul ne compte pas comme une insulte (pour les surnoms que votre communauté utilise normalement). Les textes qui attaquent, rabaissent ou menacent quelqu'un autrement restent masqués. Les mots fonctionnent comme les mots masqués."
+  "message": "Les textes contenant ces mots sont toujours envoyés à la vérification par l'IA, mais une note est ajoutée aux questions pour que le mot seul ne compte pas comme une insulte (pour les surnoms que votre communauté utilise normalement). Les textes qui attaquent, rabaissent ou menacent quelqu'un autrement restent masqués. Les mots fonctionnent comme les mots masqués. Jusqu’à 30 caractères par mot, et seulement les 5 premiers mots par texte. Les mots contenant des guillemets doubles (\" “ ” « » etc.), des retours à la ligne ou des caractères invisibles ne peuvent pas être utilisés."
  },
  "p_testCap": {
   "message": "Tester un texte",
@@ -797,19 +801,19 @@
   "description": "$1 = threshold percent. Appended (keep the leading space). \"攻撃的な文を隠す\" = topicModeShort_strict."
  },
  "p_limitCapped_one": {
-  "message": "La limite de l'offre gratuite est de $1 requête par jour (vous pouvez la réduire ; avec votre propre clé, elle passe à $2).",
+  "message": "Avec l’offre gratuite, l’extension s’arrête à $1 requête par jour (vous pouvez mettre moins ; le relais compte sa limite en coût et peut s’arrêter plus tôt ; avec votre propre clé, la limite passe à $2).",
   "description": "$1 = free-tier daily cap, $2 = the user's own limit."
  },
  "p_limitCapped_other": {
-  "message": "La limite de l'offre gratuite est de $1 requêtes par jour (vous pouvez la réduire ; avec votre propre clé, elle passe à $2).",
+  "message": "Avec l’offre gratuite, l’extension s’arrête à $1 requêtes par jour (vous pouvez mettre moins ; le relais compte sa limite en coût et peut s’arrêter plus tôt ; avec votre propre clé, la limite passe à $2).",
   "description": "$1 = free-tier daily cap, $2 = the user's own limit."
  },
  "p_limitFree_one": {
-  "message": "La limite de l'offre gratuite est de $1 requête par jour.",
+  "message": "Avec l’offre gratuite, l’extension s’arrête à $1 requête par jour (le relais compte sa limite en coût ; avec beaucoup de textes longs, il peut s’arrêter plus tôt).",
   "description": "$1 = free-tier daily cap."
  },
  "p_limitFree_other": {
-  "message": "La limite de l'offre gratuite est de $1 requêtes par jour.",
+  "message": "Avec l’offre gratuite, l’extension s’arrête à $1 requêtes par jour (le relais compte sa limite en coût ; avec beaucoup de textes longs, il peut s’arrêter plus tôt).",
   "description": "$1 = free-tier daily cap."
  },
  "p_topicHelp": {

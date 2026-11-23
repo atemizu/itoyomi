@@ -621,16 +621,20 @@
   "message": "Zu Beginn"
  },
  "p_consentLead": {
-  "message": "itoyomi sendet die Texte der Seite, die Sie gerade ansehen (auch Teile knapp ober- und unterhalb des sichtbaren Bereichs), nach außen, um Angriffe, Provokation und Streit zu erkennen. Wenn Sie Ihren eigenen API-Schlüssel eingetragen haben, werden außerdem einmal pro Seite die URL der Seite (ohne den Teil nach # und ohne Tracking-Parameter) und der Titel gesendet, um die Art der Seite zu erkennen (Forum, Fiktion, Wörterbuch usw.)."
+  "message": "itoyomi sendet die Texte der Seite, die Sie gerade ansehen (auch Teile knapp ober- und unterhalb des sichtbaren Bereichs), nach außen, um Angriffe, Provokation und Streit zu erkennen. Außerdem werden einmal pro Seite die URL der Seite (ohne den Teil nach # und ohne Tracking-Parameter), der Titel und die ersten 6 Texte gesendet, um die Art der Seite zu erkennen (Forum, Fiktion, Wörterbuch usw.)."
  },
  "p_consentLi1": {
   "message": "Empfänger: TypeSafe (ein KI-Unternehmen), das die Bewertung vornimmt. Im Gratiskontingent laufen die Texte über einen Relay-Server, über den der Entwickler die Kosten bezahlt (mit eigenem API-Schlüssel gehen sie direkt an TypeSafe)."
  },
  "p_consentLi2": {
-  "message": "Die Texte werden nur zur Bewertung verwendet. Der Relay-Server ist so gebaut, dass er keine Texte speichert"
+  "message": "Die Texte werden nur zur Bewertung verwendet. Der Relay-Server ist so gebaut, dass er Gesendetes weder speichert noch protokolliert. Wörter aus „Wörter, die nicht als Angriff zählen“ werden nur gesendet, wenn der Text sie enthält"
  },
  "p_consentLi3": {
   "message": "E-Mail, Banking, KI-Chats usw. sind standardmäßig ausgenommen (in den Einstellungen hinzufügbar)"
+ },
+ "p_consentLi4": {
+  "message": "Das Gratiskontingent hat ein Tageslimit pro Person (etwa 3.000–4.000 Anfragen; mit Themen verbraucht jeder Text 2, jede Seite 1 für die Seitenart) und ein Gesamt-Tageslimit; wird es erreicht, ist für den Tag Schluss",
+  "description": "Consent screen: limits of the free tier (3.2.0). The count is a rough estimate."
  },
  "p_consentNote": {
   "message": "Hinweis: Der Quellcode ist öffentlich. Beim Relay-Server können Sie derzeit aber nicht prüfen, ob der veröffentlichte Code mit dem tatsächlich laufenden übereinstimmt. Der Code der Erweiterung läuft dagegen in Ihrem Browser, sodass Sie ihn mit dem veröffentlichten Code vergleichen können. Daraus geht auch hervor, dass im ausgeschalteten Zustand keinerlei Texte gesendet werden. Wenn Ihnen der Relay-Server Sorgen macht, schalten Sie die Erweiterung aus oder richten Sie einen eigenen TypeSafe-API-Schlüssel ein (dann wird der Relay-Server nicht mehr genutzt)."
@@ -753,7 +757,7 @@
   "message": "Wörter, die nicht als Angriff zählen (ein Wort pro Zeile)"
  },
  "p_notAttackHelp": {
-  "message": "Texte mit diesen Wörtern werden weiterhin zur KI-Prüfung gesendet, aber den Fragen wird ein Hinweis hinzugefügt, damit das Wort allein nicht als Beleidigung zählt (für Spitznamen, die Ihre Community ganz normal verwendet). Texte, die Menschen auf andere Weise angreifen, herabsetzen oder bedrohen, werden weiterhin ausgeblendet. Die Wörter funktionieren wie stummgeschaltete Wörter."
+  "message": "Texte mit diesen Wörtern werden weiterhin zur KI-Prüfung gesendet, aber den Fragen wird ein Hinweis hinzugefügt, damit das Wort allein nicht als Beleidigung zählt (für Spitznamen, die Ihre Community ganz normal verwendet). Texte, die Menschen auf andere Weise angreifen, herabsetzen oder bedrohen, werden weiterhin ausgeblendet. Die Wörter funktionieren wie stummgeschaltete Wörter. Bis zu 30 Zeichen pro Wort und nur die ersten 5 Wörter pro Text. Wörter mit doppelten Anführungszeichen (\" “ ” „ etc.), Zeilenumbrüchen oder unsichtbaren Zeichen können nicht verwendet werden."
  },
  "p_testCap": {
   "message": "Text testen",
@@ -797,19 +801,19 @@
   "description": "$1 = threshold percent. Appended (keep the leading space). \"攻撃的な文を隠す\" = topicModeShort_strict."
  },
  "p_limitCapped_one": {
-  "message": "Das Limit im Gratiskontingent ist $1 Anfrage pro Tag (Sie können es niedriger einstellen; mit eigenem Schlüssel sind es $2).",
+  "message": "Im kostenlosen Kontingent stoppt die Erweiterung bei $1 Anfrage pro Tag (du kannst weniger einstellen; das Relay zählt sein Limit nach Kosten und kann früher stoppen; mit deinem eigenen Schlüssel sind es $2).",
   "description": "$1 = free-tier daily cap, $2 = the user's own limit."
  },
  "p_limitCapped_other": {
-  "message": "Das Limit im Gratiskontingent ist $1 Anfragen pro Tag (Sie können es niedriger einstellen; mit eigenem Schlüssel sind es $2).",
+  "message": "Im kostenlosen Kontingent stoppt die Erweiterung bei $1 Anfragen pro Tag (du kannst weniger einstellen; das Relay zählt sein Limit nach Kosten und kann früher stoppen; mit deinem eigenen Schlüssel sind es $2).",
   "description": "$1 = free-tier daily cap, $2 = the user's own limit."
  },
  "p_limitFree_one": {
-  "message": "Das Limit im Gratiskontingent ist $1 Anfrage pro Tag.",
+  "message": "Im kostenlosen Kontingent stoppt die Erweiterung bei $1 Anfrage pro Tag (das Relay zählt sein Limit nach Kosten; bei vielen langen Texten kann es früher stoppen).",
   "description": "$1 = free-tier daily cap."
  },
  "p_limitFree_other": {
-  "message": "Das Limit im Gratiskontingent ist $1 Anfragen pro Tag.",
+  "message": "Im kostenlosen Kontingent stoppt die Erweiterung bei $1 Anfragen pro Tag (das Relay zählt sein Limit nach Kosten; bei vielen langen Texten kann es früher stoppen).",
   "description": "$1 = free-tier daily cap."
  },
  "p_topicHelp": {

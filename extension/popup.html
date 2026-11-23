@@ -43,11 +43,12 @@
 <section id="consent" hidden>
   <div class="cap" data-i18n="p_consentCap">はじめに</div>
   <p id="consentChanged" style="margin:0 0 6px;color:#c60;font-weight:600" data-i18n="p_consentChanged" hidden>説明が変わりました（ページの URL と題も送るようになりました）。読んで同意するまで、文は一切送りません。</p>
-  <p style="margin:0 0 6px" data-i18n="p_consentLead">itoyomi は、閲覧中のページに表示される文（画面の少し上下の、まだ見えていない部分も含みます）を、攻撃・煽り・口論の判定のために外部へ送ります。自分の API キーを入れた場合は、ページの種類（掲示板・小説・辞書など）を見分けるために、ページごとに 1 回、ページの URL（# と追跡用の印を落としたもの）と題も送ります。</p>
+  <p style="margin:0 0 6px" data-i18n="p_consentLead">itoyomi は、閲覧中のページに表示される文（画面の少し上下の、まだ見えていない部分も含みます）を、攻撃・煽り・口論の判定のために外部へ送ります。あわせて、ページの種類（掲示板・小説・辞書など）を見分けるために、ページごとに 1 回、ページの URL（# と追跡用の印を落としたもの）・題・最初の文 6 件も送ります。</p>
   <ul style="margin:0 0 8px;padding-left:18px">
     <li data-i18n="p_consentLi1">送り先: 判定を行う TypeSafe（AI の会社）。無料枠では、開発者が利用料を払うための中継サーバーを経由します（自分の API キーを入れた場合は、直接 TypeSafe に送ります）。</li>
-    <li data-i18n="p_consentLi2">使い道は判定だけです。中継は文を保存しない作りです</li>
+    <li data-i18n="p_consentLi2">使い道は判定だけです。中継は送られたものを保存もログもしない作りです。「攻撃とみなさない語」に入れた語は、その語が文に入っているときだけ送ります</li>
     <li data-i18n="p_consentLi3">メール・銀行・AI チャットなどは既定で対象外です（設定で追加できます）</li>
+    <li data-i18n="p_consentLi4">無料枠には 1 人 1 日の上限（目安は 3,000〜4,000 件ほど。話題を入れると 1 文に 2 回分、ページの種類は 1 ページに 1 回分を使います）と、全体の 1 日の上限があり、届くとその日は止まります</li>
   </ul>
   <p class="dim" style="margin:0 0 8px" data-i18n="p_consentNote">留意事項: ソースコードは公開していますが、中継については、公開しているコードと実際に動いているものが同じであることを、今の仕組みでは利用者が確かめる方法がありません。一方、拡張機能のコードは利用者のブラウザの中で動くので、公開しているコードと見比べて確かめられます。オフにしている間は文を一切送らないことも、そのコードから分かります。中継が気になる場合は、拡張機能をオフにするか、ご自身の TypeSafe API キーを設定してください（中継を通らなくなります）。</p>
   <div class="row"><button id="agree" data-i18n="p_agree">同意して始める</button><a href="https://atemizu.github.io/itoyomi/privacy.html" target="_blank" rel="noopener" data-i18n="p_more">くわしく</a></div>
