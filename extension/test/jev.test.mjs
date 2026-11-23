@@ -1249,3 +1249,18 @@ test('対応サイト: Reddit のコメントは本文の箱が何段か下で�
   for (const w of ['fixture', 'live', '127.0.0.1:9', 'store.steampowered.com', 'www.reddit.com', '--no-proxy-server']) assert.ok(t.includes(w), w);
   assert.ok(!/itoyomi-notes|browser-stress-bench|\/Users\//.test(t), '私的な道を入れない');
 });
+
+test('使うサイト: Steam のストアを既定の一覧の末尾に足した。前の版の保存にも届き、自分で外した人には戻さない', () => {
+  const D = globalThis.JEV_DEFAULT_SITES, OLD = D.slice(0, 14);
+  assert.equal(globalThis.JEV_SITES_BASE, 14);
+  assert.equal(D.at(-1), 'store.steampowered.com');
+  assert.deepEqual(D.slice(0, 14), ['x.com', 'twitter.com', 'bsky.app', 'youtube.com', 'nicovideo.jp', 'reddit.com', 'news.yahoo.co.jp', '5ch.net', '5ch.io', 'open2ch.net', 'news.ycombinator.com', 'threads.com', 'threads.net', 'togetter.com']); // はじめの 14 件は動かさない
+  assert.ok(globalThis.jevSites(undefined).includes('store.steampowered.com')); // 新しく入れた人
+  assert.ok(globalThis.jevSites({ sites: [...OLD] }).includes('store.steampowered.com')); // siSeen の無い前の版の保存
+  assert.ok(globalThis.jevSites({ sites: [...OLD], siSeen: [...OLD] }).includes('store.steampowered.com')); // 欄を触った前の版の保存
+  assert.ok(globalThis.jevSites({ sites: ['example.org'], siSeen: [...OLD] }).includes('store.steampowered.com')); // 一覧を自分で作り替えた人にも、新しい既定は 1 回届く
+  assert.ok(!globalThis.jevSites({ sites: OLD.filter((h) => h !== 'reddit.com') }).includes('reddit.com')); // 前から外していた既定は戻さない
+  assert.ok(!globalThis.jevSites({ sites: [...OLD], siSeen: [...D] }).includes('store.steampowered.com')); // 見たうえで外した Steam は戻さない
+  const twice = globalThis.jevSites({ sites: [...OLD, 'store.steampowered.com'] });
+  assert.equal(twice.filter((h) => h === 'store.steampowered.com').length, 1); // 自分で足していた人に重ねない
+});

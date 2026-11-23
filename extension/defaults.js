@@ -78,6 +78,7 @@ globalThis.JEV_DEFAULT_EXCLUDE = [
 globalThis.JEV_DEFAULT_SITES = [
   'x.com', 'twitter.com', 'bsky.app', 'youtube.com', 'nicovideo.jp', 'reddit.com', 'news.yahoo.co.jp',
   '5ch.net', '5ch.io', 'open2ch.net', 'news.ycombinator.com', 'threads.com', 'threads.net', 'togetter.com',
+  'store.steampowered.com', // 15 件目（はじめの 14 件のあとに足した。前の版から上げた人にも、下の jevSites で届く）
 ];
 // 前の版は siSeen を「使うサイト」の欄を触ったときだけ保存していた。siSeen の無い保存済みの設定は、ここまで（はじめの 14 件）を見たものとして扱う
 globalThis.JEV_SITES_BASE = 14;
