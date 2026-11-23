@@ -1,0 +1,966 @@
+{
+ "extName": {
+  "message": "itoyomi",
+  "description": "Extension name. Keep \"itoyomi\". Max 75 chars."
+ },
+ "extDesc": {
+  "message": "La IA oculta ataques, provocaciones y discusiones en la web según su intención. Usa jev de TypeSafe. Gratis por ahora (puede cesar).",
+  "description": "Store description. Max 132 chars."
+ },
+ "pluralLocale": {
+  "message": "es",
+  "description": "BCP 47 locale used for Intl.PluralRules for this bundle (e.g. en, fr, pt-BR). Do not translate; set to this language."
+ },
+ "sepNames": {
+  "message": ", ",
+  "description": "Separator placed between 3 category names, e.g. \"A・B・C\". Use the natural list separator of the language (e.g. \", \")."
+ },
+ "badgePause": {
+  "message": "Zz",
+  "description": "Toolbar badge (max 3 characters) shown while the extension is resting / paused until a limit resets."
+ },
+ "namePrefix": {
+  "message": "$1 — $2",
+  "description": "$1 = extension name, $2 = state text. Toolbar tooltip."
+ },
+ "cat_q2_attack": {
+  "message": "Ataque e insulto",
+  "description": "Category name (question set q2): attack. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q2_attack": {
+  "message": "Ataque",
+  "description": "Short category name for compact score lines (question set q2): attack."
+ },
+ "cat_q2_divisive": {
+  "message": "Provocación y división",
+  "description": "Category name (question set q2): divisive. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q2_divisive": {
+  "message": "Provocación",
+  "description": "Short category name for compact score lines (question set q2): divisive."
+ },
+ "cat_q2_quarrel": {
+  "message": "Discusión",
+  "description": "Category name (question set q2): quarrel. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q2_quarrel": {
+  "message": "Discusión",
+  "description": "Short category name for compact score lines (question set q2): quarrel."
+ },
+ "cat_q3_attack": {
+  "message": "Agresivo",
+  "description": "Category name (question set q3): attack. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q3_attack": {
+  "message": "Agresivo",
+  "description": "Short category name for compact score lines (question set q3): attack."
+ },
+ "cat_q3_contempt": {
+  "message": "Despectivo",
+  "description": "Category name (question set q3): contempt. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q3_contempt": {
+  "message": "Despectivo",
+  "description": "Short category name for compact score lines (question set q3): contempt."
+ },
+ "cat_q3_manip": {
+  "message": "Manipulador",
+  "description": "Category name (question set q3): manip. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q3_manip": {
+  "message": "Manipulador",
+  "description": "Short category name for compact score lines (question set q3): manip."
+ },
+ "cat_q4_attack": {
+  "message": "Agresivo",
+  "description": "Category name (question set q4): attack. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4_attack": {
+  "message": "Agresivo",
+  "description": "Short category name for compact score lines (question set q4): attack."
+ },
+ "cat_q4_contempt": {
+  "message": "Despectivo",
+  "description": "Category name (question set q4): contempt. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4_contempt": {
+  "message": "Despectivo",
+  "description": "Short category name for compact score lines (question set q4): contempt."
+ },
+ "cat_q4_manip": {
+  "message": "Manipulador",
+  "description": "Category name (question set q4): manip. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4_manip": {
+  "message": "Manipulador",
+  "description": "Short category name for compact score lines (question set q4): manip."
+ },
+ "cat_q4n_attack": {
+  "message": "Agresivo",
+  "description": "Category name (question set q4n): attack. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4n_attack": {
+  "message": "Agresivo",
+  "description": "Short category name for compact score lines (question set q4n): attack."
+ },
+ "cat_q4n_contempt": {
+  "message": "Despectivo",
+  "description": "Category name (question set q4n): contempt. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4n_contempt": {
+  "message": "Despectivo",
+  "description": "Short category name for compact score lines (question set q4n): contempt."
+ },
+ "cat_q4n_manip": {
+  "message": "Manipulador",
+  "description": "Category name (question set q4n): manip. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4n_manip": {
+  "message": "Manipulador",
+  "description": "Short category name for compact score lines (question set q4n): manip."
+ },
+ "cat_q4l_attack": {
+  "message": "Agresivo",
+  "description": "Category name (question set q4l): attack. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4l_attack": {
+  "message": "Agresivo",
+  "description": "Short category name for compact score lines (question set q4l): attack."
+ },
+ "cat_q4l_contempt": {
+  "message": "Despectivo",
+  "description": "Category name (question set q4l): contempt. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4l_contempt": {
+  "message": "Despectivo",
+  "description": "Short category name for compact score lines (question set q4l): contempt."
+ },
+ "cat_q4l_manip": {
+  "message": "Manipulador",
+  "description": "Category name (question set q4l): manip. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4l_manip": {
+  "message": "Manipulador",
+  "description": "Short category name for compact score lines (question set q4l): manip."
+ },
+ "cat_q5_attack": {
+  "message": "Agresivo",
+  "description": "Category name (q5, rec11)."
+ },
+ "catS_q5_attack": {
+  "message": "Agresivo",
+  "description": "Short category name (q5, rec11)."
+ },
+ "cat_q5_manip": {
+  "message": "Manipulador",
+  "description": "Category name (q5, rec11)."
+ },
+ "catS_q5_manip": {
+  "message": "Manipulador",
+  "description": "Short category name (q5, rec11)."
+ },
+ "cat_q5_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Category name (q5, rec11)."
+ },
+ "catS_q5_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Short category name (q5, rec11)."
+ },
+ "cat_q5n_attack": {
+  "message": "Agresivo",
+  "description": "Category name (q5n, rec11)."
+ },
+ "catS_q5n_attack": {
+  "message": "Agresivo",
+  "description": "Short category name (q5n, rec11)."
+ },
+ "cat_q5n_manip": {
+  "message": "Manipulador",
+  "description": "Category name (q5n, rec11)."
+ },
+ "catS_q5n_manip": {
+  "message": "Manipulador",
+  "description": "Short category name (q5n, rec11)."
+ },
+ "cat_q5n_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Category name (q5n, rec11)."
+ },
+ "catS_q5n_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Short category name (q5n, rec11)."
+ },
+ "cat_q5n_vp": {
+  "message": "Insultos a otros espectadores",
+  "description": "Category name (q5n, rec11)."
+ },
+ "catS_q5n_vp": {
+  "message": "Insultos a otros espectadores",
+  "description": "Short category name (q5n, rec11)."
+ },
+ "cat_q5l_attack": {
+  "message": "Agresivo",
+  "description": "Category name (q5l, rec11)."
+ },
+ "catS_q5l_attack": {
+  "message": "Agresivo",
+  "description": "Short category name (q5l, rec11)."
+ },
+ "cat_q5l_manip": {
+  "message": "Manipulador",
+  "description": "Category name (q5l, rec11)."
+ },
+ "catS_q5l_manip": {
+  "message": "Manipulador",
+  "description": "Short category name (q5l, rec11)."
+ },
+ "cat_q5l_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Category name (q5l, rec11)."
+ },
+ "catS_q5l_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Short category name (q5l, rec11)."
+ },
+ "cat_q5l_vp": {
+  "message": "Insultos a otros espectadores",
+  "description": "Category name (q5l, rec11)."
+ },
+ "catS_q5l_vp": {
+  "message": "Insultos a otros espectadores",
+  "description": "Short category name (q5l, rec11)."
+ },
+ "cat_q5nj_attack": {
+  "message": "Agresivo",
+  "description": "Category name (q5nj, rec11)."
+ },
+ "catS_q5nj_attack": {
+  "message": "Agresivo",
+  "description": "Short category name (q5nj, rec11)."
+ },
+ "cat_q5nj_manip": {
+  "message": "Manipulador",
+  "description": "Category name (q5nj, rec11)."
+ },
+ "catS_q5nj_manip": {
+  "message": "Manipulador",
+  "description": "Short category name (q5nj, rec11)."
+ },
+ "cat_q5nj_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Category name (q5nj, rec11)."
+ },
+ "catS_q5nj_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Short category name (q5nj, rec11)."
+ },
+ "cat_q5lj_attack": {
+  "message": "Agresivo",
+  "description": "Category name (q5lj, rec11)."
+ },
+ "catS_q5lj_attack": {
+  "message": "Agresivo",
+  "description": "Short category name (q5lj, rec11)."
+ },
+ "cat_q5lj_manip": {
+  "message": "Manipulador",
+  "description": "Category name (q5lj, rec11)."
+ },
+ "catS_q5lj_manip": {
+  "message": "Manipulador",
+  "description": "Short category name (q5lj, rec11)."
+ },
+ "cat_q5lj_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Category name (q5lj, rec11)."
+ },
+ "catS_q5lj_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Short category name (q5lj, rec11)."
+ },
+ "cat_q5f_attack": {
+  "message": "Agresivo",
+  "description": "Category name (q5f, rec11)."
+ },
+ "catS_q5f_attack": {
+  "message": "Agresivo",
+  "description": "Short category name (q5f, rec11)."
+ },
+ "cat_q5f_manip": {
+  "message": "Manipulador",
+  "description": "Category name (q5f, rec11)."
+ },
+ "catS_q5f_manip": {
+  "message": "Manipulador",
+  "description": "Short category name (q5f, rec11)."
+ },
+ "cat_q5f_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Category name (q5f, rec11)."
+ },
+ "catS_q5f_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Short category name (q5f, rec11)."
+ },
+ "cat_q5r_attack": {
+  "message": "Agresivo",
+  "description": "Category name (q5r, rec11)."
+ },
+ "catS_q5r_attack": {
+  "message": "Agresivo",
+  "description": "Short category name (q5r, rec11)."
+ },
+ "cat_q5r_manip": {
+  "message": "Manipulador",
+  "description": "Category name (q5r, rec11)."
+ },
+ "catS_q5r_manip": {
+  "message": "Manipulador",
+  "description": "Short category name (q5r, rec11)."
+ },
+ "cat_q5r_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Category name (q5r, rec11)."
+ },
+ "catS_q5r_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Short category name (q5r, rec11)."
+ },
+ "cat_q5g_attack": {
+  "message": "Agresivo",
+  "description": "Category name (q5g, rec11)."
+ },
+ "catS_q5g_attack": {
+  "message": "Agresivo",
+  "description": "Short category name (q5g, rec11)."
+ },
+ "cat_q5g_manip": {
+  "message": "Manipulador",
+  "description": "Category name (q5g, rec11)."
+ },
+ "catS_q5g_manip": {
+  "message": "Manipulador",
+  "description": "Short category name (q5g, rec11)."
+ },
+ "cat_q5g_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Category name (q5g, rec11)."
+ },
+ "catS_q5g_wrap": {
+  "message": "Ataque disimulado",
+  "description": "Short category name (q5g, rec11)."
+ },
+ "topic_celeb": {
+  "message": "Lo negativo sobre famosos",
+  "description": "Short topic name (celeb) used in scores and hidden labels."
+ },
+ "topicRow_celeb": {
+  "message": "Publicaciones negativas sobre famosos y farándula",
+  "description": "Topic row title (celeb) in the popup list."
+ },
+ "topic_politics": {
+  "message": "Temas políticos",
+  "description": "Short topic name (politics) used in scores and hidden labels."
+ },
+ "topicRow_politics": {
+  "message": "Publicaciones agresivas o divisivas sobre política",
+  "description": "Topic row title (politics) in the popup list."
+ },
+ "topic_social": {
+  "message": "Temas que dividen opiniones",
+  "description": "Short topic name (social) used in scores and hidden labels."
+ },
+ "topicRow_social": {
+  "message": "Los temas sociales polémicos en sí",
+  "description": "Topic row title (social) in the popup list."
+ },
+ "topic_conspiracy": {
+  "message": "Teorías conspirativas",
+  "description": "Short topic name (conspiracy) used in scores and hidden labels."
+ },
+ "topicRow_conspiracy": {
+  "message": "Teorías conspirativas",
+  "description": "Topic row title (conspiracy) in the popup list."
+ },
+ "topic_lewd": {
+  "message": "Chistes verdes",
+  "description": "Short topic name (lewd) used in scores and hidden labels."
+ },
+ "topicRow_lewd": {
+  "message": "Chistes verdes",
+  "description": "Topic row title (lewd) in the popup list."
+ },
+ "topic_lump": {
+  "message": "Generalizaciones sobre grupos",
+  "description": "Short topic name (lump) used in scores and hidden labels."
+ },
+ "topicRow_lump": {
+  "message": "Generalizaciones sobre grupos",
+  "description": "Topic row title (lump) in the popup list."
+ },
+ "topic_spam": {
+  "message": "Trolleo y mensajes repetidos",
+  "description": "Short topic name (spam) used in scores and hidden labels."
+ },
+ "topicRow_spam": {
+  "message": "Trolleo y mensajes repetidos sin sentido",
+  "description": "Topic row title (spam) in the popup list."
+ },
+ "topicMode_hide": {
+  "message": "Ocultar todo este tema",
+  "description": "Topic option: hide every post on this topic."
+ },
+ "topicMode_strict": {
+  "message": "Ocultar lo agresivo de este tema",
+  "description": "Topic option: hide only hostile posts on this topic."
+ },
+ "topicMode_off": {
+  "message": "Desactivado",
+  "description": "Topic option: off."
+ },
+ "state_on": {
+  "message": "Funcionando en esta página"
+ },
+ "state_consent": {
+  "message": "No funciona porque aún no has aceptado la explicación inicial"
+ },
+ "state_off": {
+  "message": "No funciona porque «$1» está apagado",
+  "description": "$1 = name of the \"Enabled\" switch (p_enabled)."
+ },
+ "state_exclude": {
+  "message": "No funciona porque este sitio está en «$1»",
+  "description": "$1 = name of the excluded-sites list (nameExclude)."
+ },
+ "state_unlisted": {
+  "message": "No funciona porque este sitio no está en «$1» (la aplicación a todas las páginas está desactivada)",
+  "description": "$1 = name of the sites list (nameSites)."
+ },
+ "state_private": {
+  "message": "El nombre del sitio parece de banco o de inicio de sesión, así que no se analiza automáticamente (añádelo a «$1» para activarlo)",
+  "description": "$1 = name of the sites list (nameSites)."
+ },
+ "state_login": {
+  "message": "Detenido porque hay un campo de contraseña visible"
+ },
+ "state_edit": {
+  "message": "Detenido porque la página es editable"
+ },
+ "state_stale": {
+  "message": "La extensión se actualizó. Recarga esta pestaña para que funcione"
+ },
+ "state_none": {
+  "message": "No funciona en esta página (itoyomi no puede entrar en ella o todavía se está cargando)"
+ },
+ "nameSites": {
+  "message": "Sitios donde se usa",
+  "description": "Name of the list of sites where the extension runs."
+ },
+ "nameExclude": {
+  "message": "Sitios excluidos",
+  "description": "Name of the list of sites where the extension never runs."
+ },
+ "label_mute": {
+  "message": "Clic para mostrar — oculto: contiene una palabra silenciada",
+  "description": "Label on a hidden post. Shown on one line and cut at the end, so put \"click to show\" early in languages other than Japanese."
+ },
+ "label_jev": {
+  "message": "Clic para mostrar — contenido conflictivo oculto ($1 $2%)",
+  "description": "$1 = category name, $2 = percent number. Same line-cut note as label_mute."
+ },
+ "label_topicHide": {
+  "message": "Clic para mostrar — oculto por tema ($1)",
+  "description": "$1 = short topic name."
+ },
+ "label_topicStrict": {
+  "message": "Clic para mostrar — oculto: $1 · $2 $3%",
+  "description": "$1 = short topic name, $2 = category name, $3 = percent number."
+ },
+ "why_topicHide": {
+  "message": "Tema ($1)",
+  "description": "$1 = short topic name. Reason shown in the test result."
+ },
+ "why_topicStrict": {
+  "message": "$1 · $2 $3%",
+  "description": "$1 = short topic name, $2 = category name, $3 = percent number."
+ },
+ "restingPrefix": {
+  "message": "En pausa: $1",
+  "description": "$1 = the reason (a full sentence)."
+ },
+ "tipHidden_one": {
+  "message": " · $1 texto oculto (total desde que se cargó; cada texto cuenta una vez)",
+  "description": "$1 = count. Appended to the tab tooltip (keep the leading separator)."
+ },
+ "tipHidden_other": {
+  "message": " · $1 textos ocultos (total desde que se cargó; cada texto cuenta una vez)",
+  "description": "$1 = count. Appended to the tab tooltip (keep the leading separator)."
+ },
+ "err_dayCapKey_one": {
+  "message": "Se alcanzó el límite diario ($1 solicitud). Hoy ya no se ocultará nada más",
+  "description": "$1 = daily limit (number of requests)."
+ },
+ "err_dayCapKey_other": {
+  "message": "Se alcanzó el límite diario ($1 solicitudes). Hoy ya no se ocultará nada más",
+  "description": "$1 = daily limit (number of requests)."
+ },
+ "err_dayCapFree_one": {
+  "message": "Se alcanzó el límite de la extensión para el nivel gratuito ($1 solicitud). Se reanuda a las $2",
+  "description": "$1 = limit, $2 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $2)."
+ },
+ "err_dayCapFree_other": {
+  "message": "Se alcanzó el límite de la extensión para el nivel gratuito ($1 solicitudes). Se reanuda a las $2",
+  "description": "$1 = limit, $2 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $2)."
+ },
+ "err_paused": {
+  "message": "En pausa"
+ },
+ "err_queueFull": {
+  "message": "La cola de espera está llena"
+ },
+ "err_lowCap": {
+  "message": "Se alcanzó el límite para chats y comentarios en pantalla"
+ },
+ "err_timeout": {
+  "message": "jev no respondió a tiempo"
+ },
+ "err_network": {
+  "message": "No se pudo conectar con jev"
+ },
+ "err_stale": {
+  "message": "La consulta se hizo antes de que cambiara la configuración"
+ },
+ "err_busy30": {
+  "message": "Límite de uso o saturación (HTTP $1). Pausa de 30 segundos",
+  "description": "$1 = HTTP status code."
+ },
+ "err_streak1min": {
+  "message": "$1. Como se repitió, pausa de 1 minuto",
+  "description": "$1 = the error sentence."
+ },
+ "err_http": {
+  "message": "jev devolvió un error (HTTP $1)",
+  "description": "$1 = HTTP status code."
+ },
+ "err_key": {
+  "message": "La clave de API no es válida (HTTP $1)",
+  "description": "$1 = HTTP status code."
+ },
+ "err_balance": {
+  "message": "Parece que no hay saldo suficiente (HTTP 402)"
+ },
+ "err_tooLong": {
+  "message": "El texto es demasiado largo para evaluarlo"
+ },
+ "err_reject5min": {
+  "message": "jev no acepta la solicitud (HTTP $1) $2. Pausa de 5 minutos",
+  "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
+ },
+ "err_reject": {
+  "message": "jev no acepta la solicitud (HTTP $1) $2",
+  "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
+ },
+ "err_streak5min": {
+  "message": "$1. Como se repitió, pausa de 5 minutos",
+  "description": "$1 = the error sentence."
+ },
+ "err_consent": {
+  "message": "Hace falta aceptar la explicación inicial"
+ },
+ "err_off": {
+  "message": "No se evalúa nada mientras está apagado"
+ },
+ "err_blocked": {
+  "message": "Esta página está configurada para no usarse"
+ },
+ "err_noAnswers": {
+  "message": "La respuesta no contiene answers",
+  "description": "Keep the word \"answers\" (field name)."
+ },
+ "err_badAnswer": {
+  "message": "No se puede leer $1 en la respuesta",
+  "description": "$1 = field name (untranslated)."
+ },
+ "relay_ended": {
+  "message": "El nivel gratuito ha terminado. Puedes seguir usándolo con tu propia clave de API de TypeSafe. Ahora mismo no se oculta nada"
+ },
+ "relay_unavailable": {
+  "message": "El nivel gratuito no está disponible ahora. Puedes usarlo con tu propia clave de API de TypeSafe. Ahora mismo no se oculta nada"
+ },
+ "relay_userLimit": {
+  "message": "Has agotado el nivel gratuito de hoy. Hora de reanudación: $1 (puedes usarlo con tu propia clave de API de TypeSafe)",
+  "description": "$1 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $1)."
+ },
+ "relay_ipLimit": {
+  "message": "Esta conexión alcanzó el límite de uso del nivel gratuito. Se reanuda a las $1 (puedes usarlo con tu propia clave de API de TypeSafe)",
+  "description": "$1 = local time when the free tier resets (Japanese text does not use $1)."
+ },
+ "relay_forbidden": {
+  "message": "El servidor intermedio rechazó la solicitud (no la reconoció como enviada por la extensión)"
+ },
+ "relay_badRequest": {
+  "message": "El servidor intermedio no aceptó este texto"
+ },
+ "relay_unreachable": {
+  "message": "El servidor intermedio no pudo conectar con jev"
+ },
+ "relay_upstream": {
+  "message": "jev está saturado o devolvió un error (HTTP $1)",
+  "description": "$1 = HTTP status code."
+ },
+ "relay_other": {
+  "message": "El servidor intermedio devolvió un error (HTTP $1)",
+  "description": "$1 = HTTP status code."
+ },
+ "p_enabled": {
+  "message": "Activado",
+  "description": "Name of the main on/off switch. Other texts refer to it by this name."
+ },
+ "p_consentCap": {
+  "message": "Antes de empezar"
+ },
+ "p_consentLead": {
+  "message": "itoyomi envía a un servicio externo los textos que aparecen en la página que estás viendo (incluidas las partes un poco por encima y por debajo de la pantalla que aún no se ven) para detectar ataques, provocaciones y discusiones. Si pones tu propia clave de API, también envía una vez por página la URL de la página (sin la parte tras # ni los parámetros de seguimiento) y su título, para distinguir qué tipo de página es (un foro, ficción, un diccionario, etc.)."
+ },
+ "p_consentLi1": {
+  "message": "Destino: TypeSafe (una empresa de IA), que hace la evaluación. En el nivel gratuito, los textos pasan por un servidor intermedio con el que el desarrollador paga el uso (si introduces tu propia clave de API, se envían directamente a TypeSafe)."
+ },
+ "p_consentLi2": {
+  "message": "Solo se usan para la evaluación. El servidor intermedio está hecho para no guardar los textos"
+ },
+ "p_consentLi3": {
+  "message": "El correo, la banca, los chats de IA y similares quedan excluidos por defecto (puedes añadirlos en la configuración)"
+ },
+ "p_consentNote": {
+  "message": "Ten en cuenta: el código fuente es público, pero con el sistema actual no tienes forma de comprobar que el servidor intermedio ejecuta exactamente el código publicado. En cambio, el código de la extensión se ejecuta en tu navegador, así que puedes compararlo con el código publicado. Ese código también muestra que, mientras está apagada, no envía ningún texto. Si el servidor intermedio te preocupa, apaga la extensión o configura tu propia clave de API de TypeSafe (así no pasará por el servidor intermedio)."
+ },
+ "p_agree": {
+  "message": "Aceptar y empezar"
+ },
+ "p_more": {
+  "message": "Más información",
+  "description": "Link to the privacy page (Japanese only)."
+ },
+ "p_consentFoot": {
+  "message": "No se envía ningún texto hasta que aceptes."
+ },
+ "p_siteOff": {
+  "message": "No usar en $1",
+  "description": "$1 = the site host name (shown in bold). Checkbox label."
+ },
+ "p_siteIncl": {
+  "message": "$1 (incluye $2)",
+  "description": "$1 = listed parent host, $2 = current host."
+ },
+ "p_today": {
+  "message": "Hoy"
+ },
+ "p_keyCap": {
+  "message": "Clave de API de TypeSafe (opcional)"
+ },
+ "p_keyPh": {
+  "message": "Sin configurar (se usa el nivel gratuito)",
+  "description": "Placeholder of the API key field."
+ },
+ "p_save": {
+  "message": "Guardar"
+ },
+ "p_forget": {
+  "message": "Borrar",
+  "description": "Button: delete the saved API key."
+ },
+ "p_model": {
+  "message": "Modelo"
+ },
+ "p_criteria": {
+  "message": "Criterios para ocultar"
+ },
+ "p_threshold": {
+  "message": "Umbral"
+ },
+ "p_thHelp": {
+  "message": "Cuanto más bajo, más se oculta (también se ocultan publicaciones solo dudosas)."
+ },
+ "p_mode": {
+  "message": "Forma de ocultar"
+ },
+ "p_modeCollapse": {
+  "message": "Contraer en 1 línea (clic para abrir)"
+ },
+ "p_modeRemove": {
+  "message": "Eliminar sin dejar rastro"
+ },
+ "p_badge": {
+  "message": "Mostrar en el icono cuántos se ocultaron"
+ },
+ "p_badgeHelp": {
+  "message": "Es la cantidad de textos ocultos desde que se cargó esta página (cada texto cuenta una vez). En los comentarios en pantalla de Niconico es la cantidad añadida a la lista de bloqueo, por eso sale alta."
+ },
+ "p_dailyLimit": {
+  "message": "Límite diario"
+ },
+ "p_unit": {
+  "message": "solicitudes",
+  "description": "Unit after the daily limit number field (requests)."
+ },
+ "p_scope": {
+  "message": "Dónde se aplica"
+ },
+ "p_sitesCap": {
+  "message": "$1 (un host por línea; puedes añadir los que quieras)",
+  "description": "$1 = nameSites."
+ },
+ "p_sitesHelp": {
+  "message": "Los que vienen de serie son sitios compatibles en los que se puede tomar cada publicación con precisión (Mastodon se reconoce por la página). En los sitios que añadas, se toman automáticamente los párrafos que parecen texto principal."
+ },
+ "p_generic": {
+  "message": "Aplicar también a todas las páginas que no están en la lista"
+ },
+ "p_genericHelp": {
+  "message": "Las páginas con un campo de contraseña visible y los sitios cuyo nombre parece de banco o de inicio de sesión no se analizan automáticamente, pero es una suposición y puede fallar. Añade a «$1» los sitios donde aparezcan textos que no quieras que otros vean.",
+  "description": "$1 = nameExclude."
+ },
+ "p_nico": {
+  "message": "Evaluar también los comentarios en pantalla de Niconico"
+ },
+ "p_joke": {
+  "message": "Facilitar que se muestren las bromas (comentarios en pantalla y chat en directo)"
+ },
+ "p_jokeHelp": {
+  "message": "Si lo marcas, los textos que solo nombran un género de meme (como 〇〇淫夢) y las pullas cómicas a las personas que salen en pantalla se ocultan menos. Los insultos a otros espectadores dejan de revisarse, así que se muestran, en broma o no, salvo que se aplique otra regla como Agresivo."
+ },
+ "p_excludeCap": {
+  "message": "$1 (un host por línea)",
+  "description": "$1 = nameExclude."
+ },
+ "p_topicsCap": {
+  "message": "Ocultar por tema (experimental)"
+ },
+ "p_muteCap": {
+  "message": "Palabras silenciadas (una por línea)"
+ },
+ "p_muteHelp": {
+  "message": "Los textos que las contengan se ocultan siempre, sin enviarlos a la evaluación de la IA (útil para spoilers o temas que no quieres ver). Mínimo 2 caracteres. Se buscan como parte del texto, así que una palabra corta también coincide dentro de otras. No distingue mayúsculas de minúsculas."
+ },
+ "p_allowCap": {
+  "message": "Palabras permitidas (una por línea)"
+ },
+ "p_allowHelp": {
+  "message": "Los textos que las contengan no se ocultan por la evaluación de la IA (sí se ocultan si contienen una palabra silenciada) y no se envían a la IA. También quedarán visibles los insultos o el trolleo que contengan esa palabra. Las palabras se buscan con las mismas reglas que las palabras silenciadas."
+ },
+ "p_notAttackCap": {
+  "message": "Palabras que no cuentan como ataque (una por línea)"
+ },
+ "p_notAttackHelp": {
+  "message": "Los textos con estas palabras se siguen enviando a la revisión de la IA, pero se añade una nota a las preguntas para que la palabra por sí sola no cuente como insulto (para apodos que tu comunidad usa con normalidad). Los textos que atacan, menosprecian o amenazan a alguien de otras formas se siguen ocultando. Las palabras funcionan igual que las palabras silenciadas."
+ },
+ "p_testCap": {
+  "message": "Probar un texto",
+  "description": "Section name \"Try a text\". Other texts refer to it by this name."
+ },
+ "p_testPh": {
+  "message": "Pega el texto de una publicación para ver la puntuación de jev (no usa la caché)",
+  "description": "Placeholder of the test text area."
+ },
+ "p_testBtn": {
+  "message": "Evaluar"
+ },
+ "p_privacy": {
+  "message": "Qué textos se envían y cómo se tratan",
+  "description": "Link to the privacy page (Japanese only)."
+ },
+ "p_unofficial": {
+  "message": " · Extensión no oficial, sin relación con la empresa TypeSafe.",
+  "description": "Text right after the privacy link (keep the leading separator)."
+ },
+ "p_clearCache": {
+  "message": "Borrar la caché de evaluaciones"
+ },
+ "pn_politics": {
+  "message": "En temas políticos, oculta los textos en los que alguna de estas categorías ($1) llega al $2% o más. No oculta noticias de última hora ni opiniones moderadas. Incluso con «$3», se ocultan los textos que superan el umbral general.",
+  "description": "$1 = three category names joined, $2 = percent number, $3 = topicMode_off."
+ },
+ "pn_social": {
+  "message": "«Ocultar todo» también oculta opiniones moderadas a favor o en contra sobre política energética, defensa, pensiones, impuestos, etc. No oculta textos sobre sucesos, accidentes o seguridad ciudadana.",
+  "description": "Replace the examples with general ones (energy policy, defence, pensions, taxes). \"丸ごと隠す\" = topicModeShort_hide."
+ },
+ "pn_celeb": {
+  "message": "«Ocultar todo» oculta los rumores y críticas negativas aunque no usen un lenguaje duro. No oculta los textos que solo mencionan un nombre, los elogios ni los anuncios como bodas o fichajes."
+ },
+ "pn_spam": {
+  "message": "Oculta secuencias de caracteres sin sentido, texto corrupto y textos llenos de la misma palabra. No oculta reacciones breves y habituales como «lmaooo». El spam publicitario no está incluido. Los textos que solo repiten un mismo carácter o un par de letras o números distintos (jajaja, etc.), solo emojis o solo símbolos nunca se envían a la IA, así que esta fila no los oculta («Probar un texto» sí les da puntuación).",
+  "description": "Replace the examples with ones of this language (see the translation notes)."
+ },
+ "pn_idle": {
+  "message": " Con el umbral actual ($1%), «Ocultar lo agresivo» no añade nada.",
+  "description": "$1 = threshold percent. Appended (keep the leading space). \"攻撃的な文を隠す\" = topicModeShort_strict."
+ },
+ "p_limitCapped_one": {
+  "message": "El límite del nivel gratuito es de $1 solicitud al día (puedes bajarlo; con tu propia clave son $2).",
+  "description": "$1 = free-tier daily cap, $2 = the user's own limit."
+ },
+ "p_limitCapped_other": {
+  "message": "El límite del nivel gratuito es de $1 solicitudes al día (puedes bajarlo; con tu propia clave son $2).",
+  "description": "$1 = free-tier daily cap, $2 = the user's own limit."
+ },
+ "p_limitFree_one": {
+  "message": "El límite del nivel gratuito es de $1 solicitud al día.",
+  "description": "$1 = free-tier daily cap."
+ },
+ "p_limitFree_other": {
+  "message": "El límite del nivel gratuito es de $1 solicitudes al día.",
+  "description": "$1 = free-tier daily cap."
+ },
+ "p_topicHelp": {
+  "message": "«$1» = oculta los textos de ese tema aunque no tengan mala intención / «$2» = oculta los textos de ese tema en los que alguna de estas categorías ($3) llega al $4% o más (aunque esté por debajo del umbral general).",
+  "description": "$1 = topicMode_hide, $2 = topicMode_strict, $3 = three category names joined, $4 = percent number."
+ },
+ "p_softAgain_one": {
+  "message": "(Pausa temporal. Se volverá a comprobar en unos $1 minuto; mientras tanto no se oculta nada)",
+  "description": "$1 = minutes."
+ },
+ "p_softAgain_other": {
+  "message": "(Pausa temporal. Se volverá a comprobar en unos $1 minutos; mientras tanto no se oculta nada)",
+  "description": "$1 = minutes."
+ },
+ "p_again_one": {
+  "message": "(Se volverá a comprobar en unos $1 minuto)",
+  "description": "$1 = minutes."
+ },
+ "p_again_other": {
+  "message": "(Se volverá a comprobar en unos $1 minutos)",
+  "description": "$1 = minutes."
+ },
+ "p_resting": {
+  "message": "En pausa: $1",
+  "description": "Prefix for the resting line. $1 = reason sentence. An optional note follows right after this text."
+ },
+ "p_loading": {
+  "message": "Esta página todavía se está cargando…"
+ },
+ "p_hereCount_one": {
+  "message": "Desde que se cargó esta página: $1 texto revisado · ocultos: $2 (cada texto cuenta una vez)",
+  "description": "$1 = texts checked, $2 = texts hidden. Plural form is chosen by $1."
+ },
+ "p_hereCount_other": {
+  "message": "Desde que se cargó esta página: $1 textos revisados · ocultos: $2 (cada texto cuenta una vez)",
+  "description": "$1 = texts checked, $2 = texts hidden. Plural form is chosen by $1."
+ },
+ "p_stats_one": {
+  "message": "$1 publicación oculta (total de hoy, incluidas las ocultas por tema o por palabra silenciada) · consultas a jev: $2 · tokens de entrada: $3 (aprox. $4) · en caché: $5",
+  "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
+ },
+ "p_stats_other": {
+  "message": "$1 publicaciones ocultas (total de hoy, incluidas las ocultas por tema o por palabra silenciada) · solicitudes a jev: $2 · tokens de entrada: $3 (aprox. $4) · en caché: $5",
+  "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
+ },
+ "p_restHours_one": {
+  "message": "unos $1 hora",
+  "description": "$1 = hours."
+ },
+ "p_restHours_other": {
+  "message": "unas $1 horas",
+  "description": "$1 = hours."
+ },
+ "p_restMins_one": {
+  "message": "aprox. $1 minuto",
+  "description": "$1 = minutes."
+ },
+ "p_restMins_other": {
+  "message": "unos $1 minutos",
+  "description": "$1 = minutes."
+ },
+ "p_restSecs_one": {
+  "message": "$1 segundo",
+  "description": "$1 = seconds."
+ },
+ "p_restSecs_other": {
+  "message": "$1 segundos",
+  "description": "$1 = seconds."
+ },
+ "p_fails_one": {
+  "message": "$1 fallo",
+  "description": "$1 = number of failures today."
+ },
+ "p_fails_other": {
+  "message": "$1 fallos",
+  "description": "$1 = number of failures today."
+ },
+ "p_restLeft": {
+  "message": "(pausa restante: $1)",
+  "description": "$1 = remaining time text (p_restHours / p_restMins / p_restSecs)."
+ },
+ "p_routeFree": {
+  "message": "Modo actual: nivel gratuito (a través del servidor intermedio del desarrollador)$1",
+  "description": "$1 = optional budget note (p_budget) or empty."
+ },
+ "p_budget": {
+  "message": " · Queda hoy aprox. el $1%",
+  "description": "$1 = percent. Keep the leading separator."
+ },
+ "p_routeKey": {
+  "message": "Modo actual: tu propia clave de API (se envía directamente a TypeSafe, sin servidor intermedio)"
+ },
+ "p_keySaved": {
+  "message": "La clave está guardada (solo en el almacenamiento de la extensión en este dispositivo). Las evaluaciones se envían directamente a TypeSafe, sin pasar por el servidor intermedio."
+ },
+ "p_keyNone": {
+  "message": "La clave es opcional. Si la introduces, los textos se envían directamente a TypeSafe sin pasar por el servidor intermedio del nivel gratuito (el coste corre por tu cuenta)."
+ },
+ "p_modelTitle": {
+  "message": "En el nivel gratuito, el modelo lo decide el servidor intermedio",
+  "description": "Tooltip on the disabled model field."
+ },
+ "p_testOff": {
+  "message": "No se evalúa nada mientras está apagado (activa «$1» arriba a la derecha)",
+  "description": "$1 = p_enabled."
+ },
+ "p_testMute": {
+  "message": "Ocultar · contiene la palabra silenciada «$1» (no se envía a la IA)",
+  "description": "$1 = the matched mute word."
+ },
+ "p_testAllow": {
+  "message": "No se oculta porque contiene una palabra permitida ($1) (no se envía a la IA)",
+  "description": "$1 = the matched allow word."
+ },
+ "p_testRunning": {
+  "message": "Evaluando…"
+ },
+ "p_testNoReply": {
+  "message": "Sin respuesta"
+ },
+ "p_testHide": {
+  "message": "Ocultar"
+ },
+ "p_testKeep": {
+  "message": "No ocultar"
+ },
+ "p_testHideWhy": {
+  "message": "Ocultar ($1)",
+  "description": "$1 = reason (why_topicHide / why_topicStrict)."
+ },
+ "p_testResult": {
+  "message": "$1 · $2",
+  "description": "$1 = verdict, $2 = score list. Optional notes follow right after this text."
+ },
+ "p_testTopics": {
+  "message": " / Temas: $1",
+  "description": "$1 = topic scores. Keep the leading separator."
+ },
+ "p_catsNow": {
+  "message": "Preguntas actuales: $1",
+  "description": "$1 = the category names of the current question set."
+ },
+ "p_topicCost": {
+  "message": "Cada texto suma una consulta más, la de temas (también cuenta para el límite diario)."
+ },
+ "p_consentChanged": {
+  "message": "La explicación ha cambiado (ahora también se envían la URL y el título de la página). No se envía nada hasta que la leas y aceptes.",
+  "description": "Shown on the consent screen to people who agreed to an earlier version of the explanation (3.1.0 or earlier)."
+ },
+ "relay_totalLimit": {
+  "message": "El nivel gratuito ha alcanzado hoy su límite total, así que está pausado para todos. Hora de reanudación: $1 (puedes usarlo con tu propia clave de API de TypeSafe)",
+  "description": "The free tier (relay) reached its overall daily limit. $1 = local time when it resets."
+ }
+}

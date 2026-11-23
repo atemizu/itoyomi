@@ -1,34 +1,40 @@
 #!/bin/sh
 # Chrome Web Store に出す zip を作る。入れるのは動かすのに要るものだけ（.scout・test・tools・README は入れない）。
-# 名前と版は manifest.json から読む。アイコン (icons/icon{16,32,48,128}.png) が揃っていなければ止まる。
-# 手元の manifest.json にはアイコンの指定が無い（ファイルが無いと読み込めなくなるため）ので、zip の中の manifest にだけ足す。
+# 名前は _locales の extName（manifest の name は __MSG_extName__）、版は manifest.json から読む。
+# アイコン（色つき icon{16,32,48,128}.png と灰色 grey{16,32,48,128}.png）がそろっていなければ止まる。
+# manifest.json に version_name がある（手元の検証用の版）なら止まる。
 set -eu
 cd "$(dirname "$0")/.."
+if grep -q '"version_name"' manifest.json; then echo "manifest.json に version_name があります（手元の検証用の版）。ストア用の zip は作りません。" >&2; exit 1; fi
 miss=""
-for n in 16 32 48 128; do
-  f="icons/icon$n.png"
-  if [ ! -f "$f" ]; then miss="$miss\n  $f が無い（${n}×${n}px の PNG）"; continue; fi
-  w=$(sips -g pixelWidth "$f" 2>/dev/null | awk '/pixelWidth/{print $2}'); h=$(sips -g pixelHeight "$f" 2>/dev/null | awk '/pixelHeight/{print $2}')
-  fmt=$(sips -g format "$f" 2>/dev/null | awk '/format/{print $2}')
-  [ "$w" = "$n" ] && [ "$h" = "$n" ] && [ "$fmt" = "png" ] || miss="$miss\n  $f は ${n}×${n}px の PNG でない（いま ${w:-?}×${h:-?} ${fmt:-?}）"
+for p in icon grey; do
+  for n in 16 32 48 128; do
+    f="icons/$p$n.png"
+    if [ ! -f "$f" ]; then miss="$miss\n  $f が無い（${n}×${n}px の PNG）"; continue; fi
+    w=$(sips -g pixelWidth "$f" 2>/dev/null | awk '/pixelWidth/{print $2}'); h=$(sips -g pixelHeight "$f" 2>/dev/null | awk '/pixelHeight/{print $2}')
+    fmt=$(sips -g format "$f" 2>/dev/null | awk '/format/{print $2}')
+    [ "$w" = "$n" ] && [ "$h" = "$n" ] && [ "$fmt" = "png" ] || miss="$miss\n  $f は ${n}×${n}px の PNG でない（いま ${w:-?}×${h:-?} ${fmt:-?}）"
+  done
 done
 if [ -n "$miss" ]; then
   printf "アイコンが足りないので zip を作りません:%b\n置き場所: %s/icons/\n" "$miss" "$(pwd)" >&2
   exit 1
 fi
+for l in ja en zh_CN zh_TW ko es pt_BR fr de; do [ -f "_locales/$l/messages.json" ] || { echo "_locales/$l/messages.json が無い" >&2; exit 1; }; done
 STAGE=$(mktemp -d); trap 'rm -rf "$STAGE"' EXIT
 mkdir "$STAGE/icons"
-cp background.js jev.js defaults.js generic.js content.js content.css nico-main.js popup.html popup.js "$STAGE/"
-cp icons/icon16.png icons/icon32.png icons/icon48.png icons/icon128.png "$STAGE/icons/"
-OUT=$(python3 - "$STAGE" "${1:-}" <<'PY'
+cp manifest.json background.js jev.js defaults.js generic.js content.js content.css nico-main.js popup.html popup.js "$STAGE/"
+cp icons/icon16.png icons/icon32.png icons/icon48.png icons/icon128.png icons/grey16.png icons/grey32.png icons/grey48.png icons/grey128.png "$STAGE/icons/"
+cp -R _locales "$STAGE/"
+OUT=$(python3 - "${1:-}" <<'PY'
 import json, sys, os, re
 m = json.load(open('manifest.json'))
-icons = {str(n): f'icons/icon{n}.png' for n in (16, 32, 48, 128)}
-m['icons'] = icons
-m['action']['default_icon'] = {k: icons[k] for k in ('16', '32')}
-json.dump(m, open(os.path.join(sys.argv[1], 'manifest.json'), 'w'), ensure_ascii=False, indent=2)
-safe = re.sub(r'[^\w.-]+', '-', m['name']).strip('-') or 'extension'
-print(sys.argv[2] or os.path.expanduser(f"~/Downloads/{safe}-{m['version']}.zip"))
+name = m['name']
+if name.startswith('__MSG_'):
+    key = name[6:-2]
+    name = json.load(open(f"_locales/{m.get('default_locale', 'en')}/messages.json"))[key]['message']
+safe = re.sub(r'[^\w.-]+', '-', name).strip('-') or 'extension'
+print(sys.argv[1] or os.path.expanduser(f"~/Downloads/{safe}-{m['version']}.zip"))
 PY
 )
 rm -f "$OUT"

@@ -1,0 +1,966 @@
+{
+ "extName": {
+  "message": "itoyomi",
+  "description": "Extension name. Keep \"itoyomi\". Max 75 chars."
+ },
+ "extDesc": {
+  "message": "KI blendet Angriffe, Provokation und Streit im Netz nach Absicht aus (jev von TypeSafe). Der Entwickler zahlt vorerst (kann enden).",
+  "description": "Store description. Max 132 chars."
+ },
+ "pluralLocale": {
+  "message": "de",
+  "description": "BCP 47 locale used for Intl.PluralRules for this bundle (e.g. en, fr, pt-BR). Do not translate; set to this language."
+ },
+ "sepNames": {
+  "message": ", ",
+  "description": "Separator placed between 3 category names, e.g. \"A・B・C\". Use the natural list separator of the language (e.g. \", \")."
+ },
+ "badgePause": {
+  "message": "Zz",
+  "description": "Toolbar badge (max 3 characters) shown while the extension is resting / paused until a limit resets."
+ },
+ "namePrefix": {
+  "message": "$1 — $2",
+  "description": "$1 = extension name, $2 = state text. Toolbar tooltip."
+ },
+ "cat_q2_attack": {
+  "message": "Angriff/Beleidigung",
+  "description": "Category name (question set q2): attack. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q2_attack": {
+  "message": "Angriff",
+  "description": "Short category name for compact score lines (question set q2): attack."
+ },
+ "cat_q2_divisive": {
+  "message": "Provokation/Spaltung",
+  "description": "Category name (question set q2): divisive. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q2_divisive": {
+  "message": "Provokation",
+  "description": "Short category name for compact score lines (question set q2): divisive."
+ },
+ "cat_q2_quarrel": {
+  "message": "Streit",
+  "description": "Category name (question set q2): quarrel. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q2_quarrel": {
+  "message": "Streit",
+  "description": "Short category name for compact score lines (question set q2): quarrel."
+ },
+ "cat_q3_attack": {
+  "message": "Feindselig",
+  "description": "Category name (question set q3): attack. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q3_attack": {
+  "message": "Feindselig",
+  "description": "Short category name for compact score lines (question set q3): attack."
+ },
+ "cat_q3_contempt": {
+  "message": "Herablassend",
+  "description": "Category name (question set q3): contempt. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q3_contempt": {
+  "message": "Herablassend",
+  "description": "Short category name for compact score lines (question set q3): contempt."
+ },
+ "cat_q3_manip": {
+  "message": "Manipulativ",
+  "description": "Category name (question set q3): manip. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q3_manip": {
+  "message": "Manipulativ",
+  "description": "Short category name for compact score lines (question set q3): manip."
+ },
+ "cat_q4_attack": {
+  "message": "Feindselig",
+  "description": "Category name (question set q4): attack. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4_attack": {
+  "message": "Feindselig",
+  "description": "Short category name for compact score lines (question set q4): attack."
+ },
+ "cat_q4_contempt": {
+  "message": "Herablassend",
+  "description": "Category name (question set q4): contempt. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4_contempt": {
+  "message": "Herablassend",
+  "description": "Short category name for compact score lines (question set q4): contempt."
+ },
+ "cat_q4_manip": {
+  "message": "Manipulativ",
+  "description": "Category name (question set q4): manip. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4_manip": {
+  "message": "Manipulativ",
+  "description": "Short category name for compact score lines (question set q4): manip."
+ },
+ "cat_q4n_attack": {
+  "message": "Feindselig",
+  "description": "Category name (question set q4n): attack. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4n_attack": {
+  "message": "Feindselig",
+  "description": "Short category name for compact score lines (question set q4n): attack."
+ },
+ "cat_q4n_contempt": {
+  "message": "Herablassend",
+  "description": "Category name (question set q4n): contempt. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4n_contempt": {
+  "message": "Herablassend",
+  "description": "Short category name for compact score lines (question set q4n): contempt."
+ },
+ "cat_q4n_manip": {
+  "message": "Manipulativ",
+  "description": "Category name (question set q4n): manip. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4n_manip": {
+  "message": "Manipulativ",
+  "description": "Short category name for compact score lines (question set q4n): manip."
+ },
+ "cat_q4l_attack": {
+  "message": "Feindselig",
+  "description": "Category name (question set q4l): attack. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4l_attack": {
+  "message": "Feindselig",
+  "description": "Short category name for compact score lines (question set q4l): attack."
+ },
+ "cat_q4l_contempt": {
+  "message": "Herablassend",
+  "description": "Category name (question set q4l): contempt. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4l_contempt": {
+  "message": "Herablassend",
+  "description": "Short category name for compact score lines (question set q4l): contempt."
+ },
+ "cat_q4l_manip": {
+  "message": "Manipulativ",
+  "description": "Category name (question set q4l): manip. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4l_manip": {
+  "message": "Manipulativ",
+  "description": "Short category name for compact score lines (question set q4l): manip."
+ },
+ "cat_q5_attack": {
+  "message": "Feindselig",
+  "description": "Category name (q5, rec11)."
+ },
+ "catS_q5_attack": {
+  "message": "Feindselig",
+  "description": "Short category name (q5, rec11)."
+ },
+ "cat_q5_manip": {
+  "message": "Manipulativ",
+  "description": "Category name (q5, rec11)."
+ },
+ "catS_q5_manip": {
+  "message": "Manipulativ",
+  "description": "Short category name (q5, rec11)."
+ },
+ "cat_q5_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Category name (q5, rec11)."
+ },
+ "catS_q5_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Short category name (q5, rec11)."
+ },
+ "cat_q5n_attack": {
+  "message": "Feindselig",
+  "description": "Category name (q5n, rec11)."
+ },
+ "catS_q5n_attack": {
+  "message": "Feindselig",
+  "description": "Short category name (q5n, rec11)."
+ },
+ "cat_q5n_manip": {
+  "message": "Manipulativ",
+  "description": "Category name (q5n, rec11)."
+ },
+ "catS_q5n_manip": {
+  "message": "Manipulativ",
+  "description": "Short category name (q5n, rec11)."
+ },
+ "cat_q5n_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Category name (q5n, rec11)."
+ },
+ "catS_q5n_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Short category name (q5n, rec11)."
+ },
+ "cat_q5n_vp": {
+  "message": "Beleidigung anderer Zuschauer",
+  "description": "Category name (q5n, rec11)."
+ },
+ "catS_q5n_vp": {
+  "message": "Beleidigung anderer Zuschauer",
+  "description": "Short category name (q5n, rec11)."
+ },
+ "cat_q5l_attack": {
+  "message": "Feindselig",
+  "description": "Category name (q5l, rec11)."
+ },
+ "catS_q5l_attack": {
+  "message": "Feindselig",
+  "description": "Short category name (q5l, rec11)."
+ },
+ "cat_q5l_manip": {
+  "message": "Manipulativ",
+  "description": "Category name (q5l, rec11)."
+ },
+ "catS_q5l_manip": {
+  "message": "Manipulativ",
+  "description": "Short category name (q5l, rec11)."
+ },
+ "cat_q5l_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Category name (q5l, rec11)."
+ },
+ "catS_q5l_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Short category name (q5l, rec11)."
+ },
+ "cat_q5l_vp": {
+  "message": "Beleidigung anderer Zuschauer",
+  "description": "Category name (q5l, rec11)."
+ },
+ "catS_q5l_vp": {
+  "message": "Beleidigung anderer Zuschauer",
+  "description": "Short category name (q5l, rec11)."
+ },
+ "cat_q5nj_attack": {
+  "message": "Feindselig",
+  "description": "Category name (q5nj, rec11)."
+ },
+ "catS_q5nj_attack": {
+  "message": "Feindselig",
+  "description": "Short category name (q5nj, rec11)."
+ },
+ "cat_q5nj_manip": {
+  "message": "Manipulativ",
+  "description": "Category name (q5nj, rec11)."
+ },
+ "catS_q5nj_manip": {
+  "message": "Manipulativ",
+  "description": "Short category name (q5nj, rec11)."
+ },
+ "cat_q5nj_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Category name (q5nj, rec11)."
+ },
+ "catS_q5nj_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Short category name (q5nj, rec11)."
+ },
+ "cat_q5lj_attack": {
+  "message": "Feindselig",
+  "description": "Category name (q5lj, rec11)."
+ },
+ "catS_q5lj_attack": {
+  "message": "Feindselig",
+  "description": "Short category name (q5lj, rec11)."
+ },
+ "cat_q5lj_manip": {
+  "message": "Manipulativ",
+  "description": "Category name (q5lj, rec11)."
+ },
+ "catS_q5lj_manip": {
+  "message": "Manipulativ",
+  "description": "Short category name (q5lj, rec11)."
+ },
+ "cat_q5lj_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Category name (q5lj, rec11)."
+ },
+ "catS_q5lj_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Short category name (q5lj, rec11)."
+ },
+ "cat_q5f_attack": {
+  "message": "Feindselig",
+  "description": "Category name (q5f, rec11)."
+ },
+ "catS_q5f_attack": {
+  "message": "Feindselig",
+  "description": "Short category name (q5f, rec11)."
+ },
+ "cat_q5f_manip": {
+  "message": "Manipulativ",
+  "description": "Category name (q5f, rec11)."
+ },
+ "catS_q5f_manip": {
+  "message": "Manipulativ",
+  "description": "Short category name (q5f, rec11)."
+ },
+ "cat_q5f_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Category name (q5f, rec11)."
+ },
+ "catS_q5f_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Short category name (q5f, rec11)."
+ },
+ "cat_q5r_attack": {
+  "message": "Feindselig",
+  "description": "Category name (q5r, rec11)."
+ },
+ "catS_q5r_attack": {
+  "message": "Feindselig",
+  "description": "Short category name (q5r, rec11)."
+ },
+ "cat_q5r_manip": {
+  "message": "Manipulativ",
+  "description": "Category name (q5r, rec11)."
+ },
+ "catS_q5r_manip": {
+  "message": "Manipulativ",
+  "description": "Short category name (q5r, rec11)."
+ },
+ "cat_q5r_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Category name (q5r, rec11)."
+ },
+ "catS_q5r_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Short category name (q5r, rec11)."
+ },
+ "cat_q5g_attack": {
+  "message": "Feindselig",
+  "description": "Category name (q5g, rec11)."
+ },
+ "catS_q5g_attack": {
+  "message": "Feindselig",
+  "description": "Short category name (q5g, rec11)."
+ },
+ "cat_q5g_manip": {
+  "message": "Manipulativ",
+  "description": "Category name (q5g, rec11)."
+ },
+ "catS_q5g_manip": {
+  "message": "Manipulativ",
+  "description": "Short category name (q5g, rec11)."
+ },
+ "cat_q5g_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Category name (q5g, rec11)."
+ },
+ "catS_q5g_wrap": {
+  "message": "Getarnter Angriff",
+  "description": "Short category name (q5g, rec11)."
+ },
+ "topic_celeb": {
+  "message": "Negatives über Prominente",
+  "description": "Short topic name (celeb) used in scores and hidden labels."
+ },
+ "topicRow_celeb": {
+  "message": "Negative Beiträge über Stars und Prominente",
+  "description": "Topic row title (celeb) in the popup list."
+ },
+ "topic_politics": {
+  "message": "Politisches",
+  "description": "Short topic name (politics) used in scores and hidden labels."
+ },
+ "topicRow_politics": {
+  "message": "Feindselige oder spaltende Beiträge zur Politik",
+  "description": "Topic row title (politics) in the popup list."
+ },
+ "topic_social": {
+  "message": "Strittige Themen",
+  "description": "Short topic name (social) used in scores and hidden labels."
+ },
+ "topicRow_social": {
+  "message": "Gesellschaftlich umstrittene Themen an sich",
+  "description": "Topic row title (social) in the popup list."
+ },
+ "topic_conspiracy": {
+  "message": "Verschwörungstheorien",
+  "description": "Short topic name (conspiracy) used in scores and hidden labels."
+ },
+ "topicRow_conspiracy": {
+  "message": "Verschwörungstheorien",
+  "description": "Topic row title (conspiracy) in the popup list."
+ },
+ "topic_lewd": {
+  "message": "Schlüpfriges",
+  "description": "Short topic name (lewd) used in scores and hidden labels."
+ },
+ "topicRow_lewd": {
+  "message": "Schlüpfriges",
+  "description": "Topic row title (lewd) in the popup list."
+ },
+ "topic_lump": {
+  "message": "Pauschalurteile über Gruppen",
+  "description": "Short topic name (lump) used in scores and hidden labels."
+ },
+ "topicRow_lump": {
+  "message": "Pauschalurteile über Gruppen",
+  "description": "Topic row title (lump) in the popup list."
+ },
+ "topic_spam": {
+  "message": "Trolle und Massenposts",
+  "description": "Short topic name (spam) used in scores and hidden labels."
+ },
+ "topicRow_spam": {
+  "message": "Trolle und sinnlose Massenbeiträge",
+  "description": "Topic row title (spam) in the popup list."
+ },
+ "topicMode_hide": {
+  "message": "Dieses Thema ganz ausblenden",
+  "description": "Topic option: hide every post on this topic."
+ },
+ "topicMode_strict": {
+  "message": "Feindselige Texte zu diesem Thema ausblenden",
+  "description": "Topic option: hide only hostile posts on this topic."
+ },
+ "topicMode_off": {
+  "message": "Aus",
+  "description": "Topic option: off."
+ },
+ "state_on": {
+  "message": "Läuft auf dieser Seite"
+ },
+ "state_consent": {
+  "message": "Läuft nicht, weil der Einführung noch nicht zugestimmt wurde"
+ },
+ "state_off": {
+  "message": "Läuft nicht, weil „$1“ ausgeschaltet ist",
+  "description": "$1 = name of the \"Enabled\" switch (p_enabled)."
+ },
+ "state_exclude": {
+  "message": "Läuft nicht, weil diese Website in „$1“ steht",
+  "description": "$1 = name of the excluded-sites list (nameExclude)."
+ },
+ "state_unlisted": {
+  "message": "Läuft nicht, weil diese Website nicht in „$1“ steht (Anwendung auf alle Seiten ist aus)",
+  "description": "$1 = name of the sites list (nameSites)."
+ },
+ "state_private": {
+  "message": "Der Name dieser Website sieht nach Bank oder Anmeldung aus, daher wird hier nichts automatisch erfasst (läuft, wenn Sie sie zu „$1“ hinzufügen)",
+  "description": "$1 = name of the sites list (nameSites)."
+ },
+ "state_login": {
+  "message": "Pausiert, weil ein Passwortfeld sichtbar ist"
+ },
+ "state_edit": {
+  "message": "Pausiert, weil die Seite bearbeitbar ist"
+ },
+ "state_stale": {
+  "message": "Die Erweiterung wurde aktualisiert. Laden Sie diesen Tab neu, damit sie läuft"
+ },
+ "state_none": {
+  "message": "Läuft auf dieser Seite nicht (itoyomi hat hier keinen Zugriff, oder die Seite lädt noch)"
+ },
+ "nameSites": {
+  "message": "Eingeschlossene Websites",
+  "description": "Name of the list of sites where the extension runs."
+ },
+ "nameExclude": {
+  "message": "Ausgeschlossene Websites",
+  "description": "Name of the list of sites where the extension never runs."
+ },
+ "label_mute": {
+  "message": "Klicken zum Anzeigen — ausgeblendet: enthält ein stummgeschaltetes Wort",
+  "description": "Label on a hidden post. Shown on one line and cut at the end, so put \"click to show\" early in languages other than Japanese."
+ },
+ "label_jev": {
+  "message": "Klicken zum Anzeigen — konfliktträchtiger Inhalt ausgeblendet ($1 $2 %)",
+  "description": "$1 = category name, $2 = percent number. Same line-cut note as label_mute."
+ },
+ "label_topicHide": {
+  "message": "Klicken zum Anzeigen — ausgeblendet wegen Thema ($1)",
+  "description": "$1 = short topic name."
+ },
+ "label_topicStrict": {
+  "message": "Klicken zum Anzeigen — ausgeblendet: $1 · $2 $3 %",
+  "description": "$1 = short topic name, $2 = category name, $3 = percent number."
+ },
+ "why_topicHide": {
+  "message": "Thema ($1)",
+  "description": "$1 = short topic name. Reason shown in the test result."
+ },
+ "why_topicStrict": {
+  "message": "$1 · $2 $3 %",
+  "description": "$1 = short topic name, $2 = category name, $3 = percent number."
+ },
+ "restingPrefix": {
+  "message": "Pausiert: $1",
+  "description": "$1 = the reason (a full sentence)."
+ },
+ "tipHidden_one": {
+  "message": " · Ausgeblendeter Text: $1 (seit dem Laden, gleiche Texte einmal gezählt)",
+  "description": "$1 = count. Appended to the tab tooltip (keep the leading separator)."
+ },
+ "tipHidden_other": {
+  "message": " · Ausgeblendete Texte: $1 (seit dem Laden, gleiche Texte einmal gezählt)",
+  "description": "$1 = count. Appended to the tab tooltip (keep the leading separator)."
+ },
+ "err_dayCapKey_one": {
+  "message": "Tageslimit ($1 Anfrage) erreicht. Heute wird nichts mehr ausgeblendet",
+  "description": "$1 = daily limit (number of requests)."
+ },
+ "err_dayCapKey_other": {
+  "message": "Tageslimit ($1 Anfragen) erreicht. Heute wird nichts mehr ausgeblendet",
+  "description": "$1 = daily limit (number of requests)."
+ },
+ "err_dayCapFree_one": {
+  "message": "Das Limit dieser Erweiterung für das Gratiskontingent ($1 Anfrage) ist erreicht. Es geht um $2 weiter",
+  "description": "$1 = limit, $2 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $2)."
+ },
+ "err_dayCapFree_other": {
+  "message": "Das Limit dieser Erweiterung für das Gratiskontingent ($1 Anfragen) ist erreicht. Es geht um $2 weiter",
+  "description": "$1 = limit, $2 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $2)."
+ },
+ "err_paused": {
+  "message": "Vorübergehend angehalten"
+ },
+ "err_queueFull": {
+  "message": "Die Warteschlange ist voll"
+ },
+ "err_lowCap": {
+  "message": "Das Limit für Chats und Lauf-Kommentare ist erreicht"
+ },
+ "err_timeout": {
+  "message": "jev hat nicht rechtzeitig geantwortet"
+ },
+ "err_network": {
+  "message": "Keine Verbindung zu jev"
+ },
+ "err_stale": {
+  "message": "Die Anfrage stammt von vor einer Einstellungsänderung"
+ },
+ "err_busy30": {
+  "message": "Nutzungslimit oder Überlastung (HTTP $1). 30 Sekunden Pause",
+  "description": "$1 = HTTP status code."
+ },
+ "err_streak1min": {
+  "message": "$1. Mehrfach hintereinander, daher 1 Minute Pause",
+  "description": "$1 = the error sentence."
+ },
+ "err_http": {
+  "message": "jev hat einen Fehler gemeldet (HTTP $1)",
+  "description": "$1 = HTTP status code."
+ },
+ "err_key": {
+  "message": "Der API-Schlüssel wird nicht akzeptiert (HTTP $1)",
+  "description": "$1 = HTTP status code."
+ },
+ "err_balance": {
+  "message": "Das Guthaben reicht anscheinend nicht (HTTP 402)"
+ },
+ "err_tooLong": {
+  "message": "Der Text ist zu lang für eine Bewertung"
+ },
+ "err_reject5min": {
+  "message": "jev nimmt die Anfrage nicht an (HTTP $1) $2. 5 Minuten Pause",
+  "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
+ },
+ "err_reject": {
+  "message": "jev nimmt die Anfrage nicht an (HTTP $1) $2",
+  "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
+ },
+ "err_streak5min": {
+  "message": "$1. Mehrfach hintereinander, daher 5 Minuten Pause",
+  "description": "$1 = the error sentence."
+ },
+ "err_consent": {
+  "message": "Sie müssen der Einführung zustimmen"
+ },
+ "err_off": {
+  "message": "Im ausgeschalteten Zustand wird nichts bewertet"
+ },
+ "err_blocked": {
+  "message": "Auf dieser Seite ist die Erweiterung abgeschaltet"
+ },
+ "err_noAnswers": {
+  "message": "Die Antwort enthält kein answers",
+  "description": "Keep the word \"answers\" (field name)."
+ },
+ "err_badAnswer": {
+  "message": "$1 in der Antwort ist nicht lesbar",
+  "description": "$1 = field name (untranslated)."
+ },
+ "relay_ended": {
+  "message": "Das Gratiskontingent ist beendet. Mit einem eigenen TypeSafe-API-Schlüssel können Sie weitermachen. Zurzeit wird nichts ausgeblendet"
+ },
+ "relay_unavailable": {
+  "message": "Das Gratiskontingent ist gerade nicht verfügbar. Mit einem eigenen TypeSafe-API-Schlüssel können Sie weitermachen. Zurzeit wird nichts ausgeblendet"
+ },
+ "relay_userLimit": {
+  "message": "Das heutige Gratiskontingent ist aufgebraucht. Es geht um $1 weiter (mit einem eigenen TypeSafe-API-Schlüssel sofort)",
+  "description": "$1 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $1)."
+ },
+ "relay_ipLimit": {
+  "message": "Das Gratiskontingent für diesen Internetanschluss ist erschöpft. Es geht um $1 weiter (mit einem eigenen TypeSafe-API-Schlüssel sofort)",
+  "description": "$1 = local time when the free tier resets (Japanese text does not use $1)."
+ },
+ "relay_forbidden": {
+  "message": "Der Relay-Server hat die Anfrage abgelehnt (sie wurde nicht als Anfrage der Erweiterung erkannt)"
+ },
+ "relay_badRequest": {
+  "message": "Der Relay-Server hat diesen Text nicht angenommen"
+ },
+ "relay_unreachable": {
+  "message": "Der Relay-Server konnte jev nicht erreichen"
+ },
+ "relay_upstream": {
+  "message": "jev ist überlastet oder hat einen Fehler gemeldet (HTTP $1)",
+  "description": "$1 = HTTP status code."
+ },
+ "relay_other": {
+  "message": "Der Relay-Server hat einen Fehler gemeldet (HTTP $1)",
+  "description": "$1 = HTTP status code."
+ },
+ "p_enabled": {
+  "message": "Aktiv",
+  "description": "Name of the main on/off switch. Other texts refer to it by this name."
+ },
+ "p_consentCap": {
+  "message": "Zu Beginn"
+ },
+ "p_consentLead": {
+  "message": "itoyomi sendet die Texte der Seite, die Sie gerade ansehen (auch Teile knapp ober- und unterhalb des sichtbaren Bereichs), nach außen, um Angriffe, Provokation und Streit zu erkennen. Wenn Sie Ihren eigenen API-Schlüssel eingetragen haben, werden außerdem einmal pro Seite die URL der Seite (ohne den Teil nach # und ohne Tracking-Parameter) und der Titel gesendet, um die Art der Seite zu erkennen (Forum, Fiktion, Wörterbuch usw.)."
+ },
+ "p_consentLi1": {
+  "message": "Empfänger: TypeSafe (ein KI-Unternehmen), das die Bewertung vornimmt. Im Gratiskontingent laufen die Texte über einen Relay-Server, über den der Entwickler die Kosten bezahlt (mit eigenem API-Schlüssel gehen sie direkt an TypeSafe)."
+ },
+ "p_consentLi2": {
+  "message": "Die Texte werden nur zur Bewertung verwendet. Der Relay-Server ist so gebaut, dass er keine Texte speichert"
+ },
+ "p_consentLi3": {
+  "message": "E-Mail, Banking, KI-Chats usw. sind standardmäßig ausgenommen (in den Einstellungen hinzufügbar)"
+ },
+ "p_consentNote": {
+  "message": "Hinweis: Der Quellcode ist öffentlich. Beim Relay-Server können Sie derzeit aber nicht prüfen, ob der veröffentlichte Code mit dem tatsächlich laufenden übereinstimmt. Der Code der Erweiterung läuft dagegen in Ihrem Browser, sodass Sie ihn mit dem veröffentlichten Code vergleichen können. Daraus geht auch hervor, dass im ausgeschalteten Zustand keinerlei Texte gesendet werden. Wenn Ihnen der Relay-Server Sorgen macht, schalten Sie die Erweiterung aus oder richten Sie einen eigenen TypeSafe-API-Schlüssel ein (dann wird der Relay-Server nicht mehr genutzt)."
+ },
+ "p_agree": {
+  "message": "Zustimmen und starten"
+ },
+ "p_more": {
+  "message": "Details",
+  "description": "Link to the privacy page (Japanese only)."
+ },
+ "p_consentFoot": {
+  "message": "Bis zu Ihrer Zustimmung wird keinerlei Text gesendet."
+ },
+ "p_siteOff": {
+  "message": "Nicht auf $1 verwenden",
+  "description": "$1 = the site host name (shown in bold). Checkbox label."
+ },
+ "p_siteIncl": {
+  "message": "$1 (einschließlich $2)",
+  "description": "$1 = listed parent host, $2 = current host."
+ },
+ "p_today": {
+  "message": "Heute"
+ },
+ "p_keyCap": {
+  "message": "TypeSafe-API-Schlüssel (optional)"
+ },
+ "p_keyPh": {
+  "message": "Nicht gesetzt (Gratiskontingent)",
+  "description": "Placeholder of the API key field."
+ },
+ "p_save": {
+  "message": "Speichern"
+ },
+ "p_forget": {
+  "message": "Löschen",
+  "description": "Button: delete the saved API key."
+ },
+ "p_model": {
+  "message": "Modell"
+ },
+ "p_criteria": {
+  "message": "Kriterien zum Ausblenden"
+ },
+ "p_threshold": {
+  "message": "Schwelle"
+ },
+ "p_thHelp": {
+  "message": "Je niedriger, desto mehr wird ausgeblendet (auch nur verdächtige Beiträge)."
+ },
+ "p_mode": {
+  "message": "Art des Ausblendens"
+ },
+ "p_modeCollapse": {
+  "message": "Auf eine Zeile einklappen (Klick zum Öffnen)"
+ },
+ "p_modeRemove": {
+  "message": "Spurlos entfernen"
+ },
+ "p_badge": {
+  "message": "Anzahl ausgeblendeter Texte am Symbol zeigen"
+ },
+ "p_badgeHelp": {
+  "message": "Anzahl der seit dem Laden der Seite ausgeblendeten Texte (gleiche Texte einmal gezählt). Bei Lauf-Kommentaren auf Niconico wird die Zahl der gesperrten Einträge gezählt, daher wird sie groß."
+ },
+ "p_dailyLimit": {
+  "message": "Tageslimit"
+ },
+ "p_unit": {
+  "message": "Anfragen",
+  "description": "Unit after the daily limit number field (requests)."
+ },
+ "p_scope": {
+  "message": "Geltungsbereich"
+ },
+ "p_sitesCap": {
+  "message": "$1 (ein Host pro Zeile; frei ergänzbar)",
+  "description": "$1 = nameSites."
+ },
+ "p_sitesHelp": {
+  "message": "Voreingestellt sind unterstützte Websites, auf denen jeder Beitrag einzeln genau erfasst wird (Mastodon wird am Seitenaufbau erkannt). Auf hinzugefügten Websites werden Absätze, die nach Fließtext aussehen, automatisch erfasst."
+ },
+ "p_generic": {
+  "message": "Auch auf allen anderen Seiten außerhalb der Liste anwenden"
+ },
+ "p_genericHelp": {
+  "message": "Seiten mit sichtbarem Passwortfeld und Websites, deren Name nach Bank oder Anmeldung aussieht, werden nicht automatisch erfasst. Das ist aber nur eine Vermutung und kann Lücken haben. Websites mit Inhalten, die niemand sehen soll, tragen Sie bitte in „$1“ ein.",
+  "description": "$1 = nameExclude."
+ },
+ "p_nico": {
+  "message": "Auch Lauf-Kommentare auf Niconico bewerten"
+ },
+ "p_joke": {
+  "message": "Witze leichter anzeigen (Lauf-Kommentare und Live-Chat)"
+ },
+ "p_jokeHelp": {
+  "message": "Wenn aktiviert, werden Texte, die nur ein Meme-Genre nennen (etwa 〇〇淫夢), und witzige Sticheleien gegen Personen auf dem Bildschirm seltener ausgeblendet. Beleidigungen anderer Zuschauer werden nicht mehr geprüft und daher angezeigt, ob im Scherz oder nicht, sofern keine andere Regel wie „Feindselig“ greift."
+ },
+ "p_excludeCap": {
+  "message": "$1 (ein Host pro Zeile)",
+  "description": "$1 = nameExclude."
+ },
+ "p_topicsCap": {
+  "message": "Nach Thema ausblenden (Test)"
+ },
+ "p_muteCap": {
+  "message": "Stummgeschaltete Wörter (ein Wort pro Zeile)"
+ },
+ "p_muteHelp": {
+  "message": "Texte mit diesen Wörtern werden immer ausgeblendet, ohne sie zur KI-Bewertung zu senden (für Spoiler oder unerwünschte Themen). Mindestens 2 Zeichen. Es zählt auch ein Treffer innerhalb eines Wortes, kurze Wörter treffen also auch in anderen Wörtern. Groß- und Kleinschreibung wird nicht unterschieden."
+ },
+ "p_allowCap": {
+  "message": "Erlaubte Wörter (ein Wort pro Zeile)"
+ },
+ "p_allowHelp": {
+  "message": "Texte mit diesen Wörtern werden von der KI-Bewertung nicht ausgeblendet (enthalten sie ein stummgeschaltetes Wort, werden sie trotzdem ausgeblendet). Sie werden nicht zur KI-Bewertung gesendet. Auch Beleidigungen und Trolle mit diesem Wort werden dann sichtbar. Ansonsten gilt dasselbe wie bei stummgeschalteten Wörtern."
+ },
+ "p_notAttackCap": {
+  "message": "Wörter, die nicht als Angriff zählen (ein Wort pro Zeile)"
+ },
+ "p_notAttackHelp": {
+  "message": "Texte mit diesen Wörtern werden weiterhin zur KI-Prüfung gesendet, aber den Fragen wird ein Hinweis hinzugefügt, damit das Wort allein nicht als Beleidigung zählt (für Spitznamen, die Ihre Community ganz normal verwendet). Texte, die Menschen auf andere Weise angreifen, herabsetzen oder bedrohen, werden weiterhin ausgeblendet. Die Wörter funktionieren wie stummgeschaltete Wörter."
+ },
+ "p_testCap": {
+  "message": "Text testen",
+  "description": "Section name \"Try a text\". Other texts refer to it by this name."
+ },
+ "p_testPh": {
+  "message": "Fügen Sie den Text eines Beitrags ein, um die Werte von jev zu sehen (ohne Cache)",
+  "description": "Placeholder of the test text area."
+ },
+ "p_testBtn": {
+  "message": "Bewerten"
+ },
+ "p_privacy": {
+  "message": "Welche Texte gesendet werden und was damit geschieht",
+  "description": "Link to the privacy page (Japanese only)."
+ },
+ "p_unofficial": {
+  "message": " · Inoffizielle Erweiterung ohne Verbindung zu TypeSafe.",
+  "description": "Text right after the privacy link (keep the leading separator)."
+ },
+ "p_clearCache": {
+  "message": "Bewertungs-Cache leeren"
+ },
+ "pn_politics": {
+  "message": "Blendet Texte zu politischen Themen aus, bei denen einer der Werte $1 bei $2 % oder höher liegt. Eilmeldungen und sachliche Meinungen bleiben sichtbar. Auch bei „$3“ werden Texte ab der allgemeinen Schwelle ausgeblendet.",
+  "description": "$1 = three category names joined, $2 = percent number, $3 = topicMode_off."
+ },
+ "pn_social": {
+  "message": "„Ganz ausblenden“ blendet auch sachliche Zustimmung oder Ablehnung zu Energiepolitik, Verteidigung, Renten, Steuern usw. aus. Texte über Vorfälle, Unfälle und Kriminalität bleiben sichtbar.",
+  "description": "Replace the examples with general ones (energy policy, defence, pensions, taxes). \"丸ごと隠す\" = topicModeShort_hide."
+ },
+ "pn_celeb": {
+  "message": "„Ganz ausblenden“ blendet negative Gerüchte und Kritik auch ohne grobe Wortwahl aus. Texte, in denen nur ein Name vorkommt, Lob sowie Meldungen über Hochzeiten, Wechsel usw. bleiben sichtbar."
+ },
+ "pn_spam": {
+  "message": "Blendet sinnlose Zeichenfolgen, Zeichensalat und Texte voller gleicher Wörter aus. Kurze, übliche Reaktionen wie „lmaooo“ bleiben sichtbar. Werbespam ist nicht abgedeckt. Texte, die nur ein Zeichen oder etwa zwei Buchstaben/Ziffern wiederholen (hahaha, lol usw.), nur aus Emojis oder nur aus Symbolen bestehen, werden ohnehin nicht an die KI gesendet und daher von dieser Zeile nicht ausgeblendet („Text testen“ zeigt trotzdem Werte an).",
+  "description": "Replace the examples with ones of this language (see the translation notes)."
+ },
+ "pn_idle": {
+  "message": " Bei der aktuellen Schwelle ($1 %) bewirkt „Feindselige Texte ausblenden“ nichts zusätzlich.",
+  "description": "$1 = threshold percent. Appended (keep the leading space). \"攻撃的な文を隠す\" = topicModeShort_strict."
+ },
+ "p_limitCapped_one": {
+  "message": "Das Limit im Gratiskontingent ist $1 Anfrage pro Tag (Sie können es niedriger einstellen; mit eigenem Schlüssel sind es $2).",
+  "description": "$1 = free-tier daily cap, $2 = the user's own limit."
+ },
+ "p_limitCapped_other": {
+  "message": "Das Limit im Gratiskontingent ist $1 Anfragen pro Tag (Sie können es niedriger einstellen; mit eigenem Schlüssel sind es $2).",
+  "description": "$1 = free-tier daily cap, $2 = the user's own limit."
+ },
+ "p_limitFree_one": {
+  "message": "Das Limit im Gratiskontingent ist $1 Anfrage pro Tag.",
+  "description": "$1 = free-tier daily cap."
+ },
+ "p_limitFree_other": {
+  "message": "Das Limit im Gratiskontingent ist $1 Anfragen pro Tag.",
+  "description": "$1 = free-tier daily cap."
+ },
+ "p_topicHelp": {
+  "message": "„$1“ = Texte zu diesem Thema werden auch ohne böse Absicht ausgeblendet / „$2“ = Texte zu diesem Thema werden ausgeblendet, wenn einer der Werte $3 bei $4 % oder höher liegt (auch unter der allgemeinen Schwelle).",
+  "description": "$1 = topicMode_hide, $2 = topicMode_strict, $3 = three category names joined, $4 = percent number."
+ },
+ "p_softAgain_one": {
+  "message": " (Kurze Pause. Erneute Prüfung in etwa $1 Minute; bis dahin wird nichts ausgeblendet)",
+  "description": "$1 = minutes."
+ },
+ "p_softAgain_other": {
+  "message": " (Kurze Pause. Erneute Prüfung in etwa $1 Minuten; bis dahin wird nichts ausgeblendet)",
+  "description": "$1 = minutes."
+ },
+ "p_again_one": {
+  "message": " (Erneute Prüfung in etwa $1 Minute)",
+  "description": "$1 = minutes."
+ },
+ "p_again_other": {
+  "message": " (Erneute Prüfung in etwa $1 Minuten)",
+  "description": "$1 = minutes."
+ },
+ "p_resting": {
+  "message": "Pausiert: $1",
+  "description": "Prefix for the resting line. $1 = reason sentence. An optional note follows right after this text."
+ },
+ "p_loading": {
+  "message": "Diese Seite lädt noch …"
+ },
+ "p_hereCount_one": {
+  "message": "Seit dem Laden dieser Seite: geprüfter Text $1 · ausgeblendet $2 (gleiche Texte einmal gezählt)",
+  "description": "$1 = texts checked, $2 = texts hidden. Plural form is chosen by $1."
+ },
+ "p_hereCount_other": {
+  "message": "Seit dem Laden dieser Seite: geprüfte Texte $1 · ausgeblendet $2 (gleiche Texte einmal gezählt)",
+  "description": "$1 = texts checked, $2 = texts hidden. Plural form is chosen by $1."
+ },
+ "p_stats_one": {
+  "message": "$1 Beitrag ausgeblendet (heute insgesamt, inkl. Thema und stummgeschaltete Wörter) · Anfragen an jev: $2 · Eingabe-Tokens: $3 (ca. $4) · Einträge im Cache: $5",
+  "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
+ },
+ "p_stats_other": {
+  "message": "$1 Beiträge ausgeblendet (heute insgesamt, inkl. Thema und stummgeschaltete Wörter) · Anfragen an jev: $2 · Eingabe-Tokens: $3 (ca. $4) · Einträge im Cache: $5",
+  "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
+ },
+ "p_restHours_one": {
+  "message": "ca. $1 Stunde",
+  "description": "$1 = hours."
+ },
+ "p_restHours_other": {
+  "message": "ca. $1 Stunden",
+  "description": "$1 = hours."
+ },
+ "p_restMins_one": {
+  "message": "ca. $1 Minute",
+  "description": "$1 = minutes."
+ },
+ "p_restMins_other": {
+  "message": "ca. $1 Minuten",
+  "description": "$1 = minutes."
+ },
+ "p_restSecs_one": {
+  "message": "$1 Sekunde",
+  "description": "$1 = seconds."
+ },
+ "p_restSecs_other": {
+  "message": "$1 Sekunden",
+  "description": "$1 = seconds."
+ },
+ "p_fails_one": {
+  "message": "$1 Fehler",
+  "description": "$1 = number of failures today."
+ },
+ "p_fails_other": {
+  "message": "$1 Fehler",
+  "description": "$1 = number of failures today."
+ },
+ "p_restLeft": {
+  "message": " (noch $1 Pause)",
+  "description": "$1 = remaining time text (p_restHours / p_restMins / p_restSecs)."
+ },
+ "p_routeFree": {
+  "message": "Aktueller Modus: Gratiskontingent (über den Relay-Server des Entwicklers)$1",
+  "description": "$1 = optional budget note (p_budget) or empty."
+ },
+ "p_budget": {
+  "message": " · heute noch ca. $1 % übrig",
+  "description": "$1 = percent. Keep the leading separator."
+ },
+ "p_routeKey": {
+  "message": "Aktueller Modus: eigener API-Schlüssel (direkt an TypeSafe, ohne Relay-Server)"
+ },
+ "p_keySaved": {
+  "message": "Der Schlüssel ist gespeichert (nur im Erweiterungsspeicher dieses Geräts). Bewertungen gehen direkt an TypeSafe, ohne Relay-Server."
+ },
+ "p_keyNone": {
+  "message": "Der Schlüssel ist optional. Mit Schlüssel wird direkt an TypeSafe gesendet, nicht über den Relay-Server des Gratiskontingents (die Kosten tragen Sie selbst)."
+ },
+ "p_modelTitle": {
+  "message": "Im Gratiskontingent wählt der Relay-Server das Modell",
+  "description": "Tooltip on the disabled model field."
+ },
+ "p_testOff": {
+  "message": "Im ausgeschalteten Zustand wird nichts bewertet (schalten Sie oben rechts „$1“ ein)",
+  "description": "$1 = p_enabled."
+ },
+ "p_testMute": {
+  "message": "Ausblenden · enthält das stummgeschaltete Wort „$1“ (nicht zur KI-Bewertung gesendet)",
+  "description": "$1 = the matched mute word."
+ },
+ "p_testAllow": {
+  "message": "Nicht ausblenden, da das erlaubte Wort „$1“ enthalten ist (nicht zur KI-Bewertung gesendet)",
+  "description": "$1 = the matched allow word."
+ },
+ "p_testRunning": {
+  "message": "Wird bewertet …"
+ },
+ "p_testNoReply": {
+  "message": "Keine Antwort"
+ },
+ "p_testHide": {
+  "message": "Ausblenden"
+ },
+ "p_testKeep": {
+  "message": "Nicht ausblenden"
+ },
+ "p_testHideWhy": {
+  "message": "Ausblenden ($1)",
+  "description": "$1 = reason (why_topicHide / why_topicStrict)."
+ },
+ "p_testResult": {
+  "message": "$1 · $2",
+  "description": "$1 = verdict, $2 = score list. Optional notes follow right after this text."
+ },
+ "p_testTopics": {
+  "message": " / Themen: $1",
+  "description": "$1 = topic scores. Keep the leading separator."
+ },
+ "p_catsNow": {
+  "message": "Aktuelle Fragen: $1",
+  "description": "$1 = the category names of the current question set."
+ },
+ "p_topicCost": {
+  "message": "Pro Text kommt eine Themenanfrage hinzu (zählt auch zum Tageslimit)."
+ },
+ "p_consentChanged": {
+  "message": "Die Erklärung hat sich geändert (jetzt werden auch die URL und der Titel der Seite gesendet). Bis Sie sie gelesen und zugestimmt haben, wird nichts gesendet.",
+  "description": "Shown on the consent screen to people who agreed to an earlier version of the explanation (3.1.0 or earlier)."
+ },
+ "relay_totalLimit": {
+  "message": "Das Gratiskontingent hat heute sein Gesamtlimit erreicht und ist daher für alle angehalten. Es geht um $1 weiter (mit einem eigenen TypeSafe-API-Schlüssel sofort)",
+  "description": "The free tier (relay) reached its overall daily limit. $1 = local time when it resets."
+ }
+}

@@ -310,5 +310,16 @@ var jevGeneric = (() => {
     return { stop() { mo.disconnect(); clearTimeout(timer); }, flush };
   }
 
-  return { findBlocks, watch, hide, unhide, installCss, CSS, longEnough, OPT };
+  // 打ちかけの文の写し（プレビュー）か: かたまりの文の先頭（字と数字だけで 40 字）が、どれかの入力欄の今の値に入っている。
+  // 時間では切らない。欄が空になった（出した・消した）か、欄がページから消えたら、写しも送ってよい
+  const lettersOf = (s) => String(s || '').replace(/[^\p{L}\p{N}]/gu, '');
+  function draftHit(text, values) {
+    const l = lettersOf(text);
+    if (l.length < 6) return false;
+    const head = l.slice(0, 40);
+    for (const v of values) if (v && v.includes(head)) return true;
+    return false;
+  }
+
+  return { findBlocks, watch, hide, unhide, installCss, CSS, longEnough, OPT, draftHit, lettersOf };
 })();

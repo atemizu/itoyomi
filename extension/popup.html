@@ -5,7 +5,7 @@
 <title></title>
 <style>
   :root { color-scheme: light dark; --line: color-mix(in srgb, currentColor 18%, transparent); --dim: color-mix(in srgb, currentColor 60%, transparent); }
-  body { font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; width: 340px; margin: 0; padding: 14px 16px; }
+  body { font: 13px/1.5 -apple-system, BlinkMacSystemFont, sans-serif; width: 340px; margin: 0; padding: 14px 16px; }
   h1 { font-size: 15px; margin: 0; }
   header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   section { border-top: 1px solid var(--line); padding: 10px 0; }
@@ -18,87 +18,125 @@
   .dim { color: var(--dim); font-size: 12px; }
   .cap { font-weight: 600; margin-bottom: 4px; }
   .cats label { display: inline-block; margin-right: 10px; }
+  #topics .trow { margin-top: 8px; }
+  #topics select { width: 100%; margin-top: 2px; }
+  #here { padding: 0 0 10px; font-weight: 600; }
+  /* 長い選択肢・長い語（ほかの言語）で行がはみ出さない。日本語の画面は今のまま */
+  html:not(:lang(ja)) #here { overflow-wrap: anywhere; }
+  html:not(:lang(ja)) .row > select { flex: 1 1 auto; min-width: 0; max-width: 100%; }
+  #here.on { color: #2a8a4a; }
+  #here.no { color: #c60; }
+  #here .dim { font-weight: normal; }
+  #testOut { overflow-wrap: anywhere; }
   #err { color: #d33; }
   #off:empty { display: none; }
   button { font: inherit; }
+  :lang(ja) body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; }
 </style>
 </head>
 <body>
 <header>
   <h1 id="name"></h1>
-  <label id="enabledRow"><input type="checkbox" id="enabled"> 有効</label>
+  <label id="enabledRow"><input type="checkbox" id="enabled"> <span data-i18n="p_enabled">有効</span></label>
 </header>
 
 <section id="consent" hidden>
-  <div class="cap">はじめに</div>
-  <p style="margin:0 0 6px">itoyomi は、閲覧中のページに表示される文（画面の少し上下の、まだ見えていない部分も含みます）を、攻撃・煽り・口論の判定のために外部へ送ります。</p>
+  <div class="cap" data-i18n="p_consentCap">はじめに</div>
+  <p id="consentChanged" style="margin:0 0 6px;color:#c60;font-weight:600" data-i18n="p_consentChanged" hidden>説明が変わりました（ページの URL と題も送るようになりました）。読んで同意するまで、文は一切送りません。</p>
+  <p style="margin:0 0 6px" data-i18n="p_consentLead">itoyomi は、閲覧中のページに表示される文（画面の少し上下の、まだ見えていない部分も含みます）を、攻撃・煽り・口論の判定のために外部へ送ります。自分の API キーを入れた場合は、ページの種類（掲示板・小説・辞書など）を見分けるために、ページごとに 1 回、ページの URL（# と追跡用の印を落としたもの）と題も送ります。</p>
   <ul style="margin:0 0 8px;padding-left:18px">
-    <li>送り先: 判定を行う TypeSafe（AI の会社）。無料枠では、開発者が利用料を払うための中継サーバーを経由します（自分の API キーを入れた場合は、直接 TypeSafe に送ります）。</li>
-    <li>使い道は判定だけです。中継は文を保存しない作りです</li>
-    <li>メール・銀行・AI チャットなどは既定で対象外です（設定で追加できます）</li>
+    <li data-i18n="p_consentLi1">送り先: 判定を行う TypeSafe（AI の会社）。無料枠では、開発者が利用料を払うための中継サーバーを経由します（自分の API キーを入れた場合は、直接 TypeSafe に送ります）。</li>
+    <li data-i18n="p_consentLi2">使い道は判定だけです。中継は文を保存しない作りです</li>
+    <li data-i18n="p_consentLi3">メール・銀行・AI チャットなどは既定で対象外です（設定で追加できます）</li>
   </ul>
-  <p class="dim" style="margin:0 0 8px">留意事項: ソースコードは公開していますが、中継については、公開しているコードと実際に動いているものが同じであることを、今の仕組みでは利用者が確かめる方法がありません。一方、拡張機能のコードは利用者のブラウザの中で動くので、公開しているコードと見比べて確かめられます。オフにしている間は文を一切送らないことも、そのコードから分かります。中継が気になる場合は、拡張機能をオフにするか、ご自身の TypeSafe API キーを設定してください（中継を通らなくなります）。</p>
-  <div class="row"><button id="agree">同意して始める</button><a href="https://atemizu.github.io/itoyomi/privacy.html" target="_blank" rel="noopener">くわしく</a></div>
-  <div class="dim" style="margin-top:6px">同意するまで、文は一切送りません。</div>
+  <p class="dim" style="margin:0 0 8px" data-i18n="p_consentNote">留意事項: ソースコードは公開していますが、中継については、公開しているコードと実際に動いているものが同じであることを、今の仕組みでは利用者が確かめる方法がありません。一方、拡張機能のコードは利用者のブラウザの中で動くので、公開しているコードと見比べて確かめられます。オフにしている間は文を一切送らないことも、そのコードから分かります。中継が気になる場合は、拡張機能をオフにするか、ご自身の TypeSafe API キーを設定してください（中継を通らなくなります）。</p>
+  <div class="row"><button id="agree" data-i18n="p_agree">同意して始める</button><a href="https://atemizu.github.io/itoyomi/privacy.html" target="_blank" rel="noopener" data-i18n="p_more">くわしく</a></div>
+  <div class="dim" style="margin-top:6px" data-i18n="p_consentFoot">同意するまで、文は一切送りません。</div>
 </section>
 
 <div id="main" hidden>
+<div id="here" hidden><span id="hereState"></span><div class="dim" id="hereCount"></div></div>
 <section id="siteRow" hidden>
-  <label><input type="checkbox" id="siteOff"> <b id="siteName"></b> では使わない</label>
+  <label><input type="checkbox" id="siteOff"> <span id="siteBefore"></span><b id="siteName"></b><span id="siteAfter"> では使わない</span></label>
 </section>
 
 <section>
-  <div class="cap">今日</div>
+  <div class="cap" data-i18n="p_today">今日</div>
   <div id="stats" class="dim">…</div>
   <div id="route" style="margin-top:4px"></div>
-  <div id="off" style="color:#c80;font-weight:600"></div>
   <div id="err" class="dim"></div>
 </section>
 
 <section>
-  <div class="cap">TypeSafe の API キー（任意）</div>
-  <div class="row"><input type="password" id="key" placeholder="未設定（無料枠を使用）" autocomplete="off"><button id="saveKey">保存</button><button id="forget" hidden>消す</button></div>
+  <div class="cap" data-i18n="p_keyCap">TypeSafe の API キー（任意）</div>
+  <div class="row"><input type="password" id="key" placeholder="未設定（無料枠を使用）" data-i18n-placeholder="p_keyPh" autocomplete="off"><button id="saveKey" data-i18n="p_save">保存</button><button id="forget" hidden data-i18n="p_forget">消す</button></div>
   <div class="dim" id="keyState"></div>
-  <div class="row" style="margin-top:6px"><span>モデル</span><input type="text" id="model"></div>
+  <div class="row" style="margin-top:6px"><span data-i18n="p_model">モデル</span><input type="text" id="model"></div>
 </section>
 
 <section>
-  <div class="cap">隠す基準</div>
-  <div class="row"><span>しきい値</span><input type="range" id="threshold" min="0.3" max="0.95" step="0.05"><span id="thv"></span></div>
-  <div class="dim">低いほど多く隠します（疑わしいだけの投稿も隠れます）。</div>
-  <div class="cats" style="margin-top:6px">
-    <label><input type="checkbox" data-cat="attack"> 攻撃・侮辱</label>
-    <label><input type="checkbox" data-cat="divisive"> 煽り・分断</label>
-    <label><input type="checkbox" data-cat="quarrel"> 口論</label>
+  <div class="cap" data-i18n="p_criteria">隠す基準</div>
+  <div class="row"><span data-i18n="p_threshold">しきい値</span><input type="range" id="threshold" min="0.3" max="0.95" step="0.05"><span id="thv"></span></div>
+  <div class="dim" data-i18n="p_thHelp">低いほど多く隠します（疑わしいだけの投稿も隠れます）。</div>
+  <div class="cats" id="cats" style="margin-top:6px"></div>
+  <div class="dim" id="catsNote"></div>
+  <div class="row" style="margin-top:6px"><span data-i18n="p_mode">隠し方</span>
+    <select id="mode"><option value="collapse" data-i18n="p_modeCollapse">1 行にたたむ（クリックで開く）</option><option value="remove" data-i18n="p_modeRemove">跡形なく消す</option></select>
   </div>
-  <div class="row" style="margin-top:6px"><span>隠し方</span>
-    <select id="mode"><option value="collapse">1 行にたたむ（クリックで開く）</option><option value="remove">跡形なく消す</option></select>
-  </div>
-  <div class="row" style="margin-top:6px"><span>1 日の上限</span><input type="text" id="dailyLimit" style="width:70px"><span>件</span></div>
+  <label style="margin-top:6px"><input type="checkbox" id="badge"> <span data-i18n="p_badge">隠した件数をアイコンに出す</span></label>
+  <div class="dim" data-i18n="p_badgeHelp">このページを読み込んでから隠した文の数です（同じ文は 1 つ）。ニコニコ動画の流れるコメントは、止める一覧に入れた数なので大きくなります。</div>
+  <div class="row" style="margin-top:6px"><span data-i18n="p_dailyLimit">1 日の上限</span><input type="text" id="dailyLimit" style="width:70px"><span data-i18n="p_unit">件</span></div>
   <div class="dim" id="limitNote"></div>
 </section>
 
 <section>
-  <div class="cap">適用する範囲</div>
-  <div class="cap" style="font-weight:normal">使うサイト（1 行に 1 ホスト。自由に足せます）</div>
+  <div class="cap" data-i18n="p_scope">適用する範囲</div>
+  <div class="cap" style="font-weight:normal" data-i18n="p_sitesCap" data-i18n-args="nameSites">使うサイト（1 行に 1 ホスト。自由に足せます）</div>
   <textarea id="sites" spellcheck="false" style="height:72px"></textarea>
-  <div class="dim">はじめから入っているのは、投稿を 1 件ずつ正確に拾える対応サイトです（Mastodon は画面で見分けます）。足したサイトでは、本文らしい段落を自動で拾います。</div>
-  <label style="margin-top:6px"><input type="checkbox" id="generic"> 上の一覧以外の全ページにも適用する</label>
-  <div class="dim">パスワード欄が見えるページと、名前が銀行・ログインらしいサイトは自動では拾いませんが、これは推測なので漏れがあります。人に見せたくない文面が出るサイトは「使わないサイト」に足してください。</div>
-  <label style="margin-top:6px"><input type="checkbox" id="nicoDanmaku"> ニコニコ動画の流れるコメントも判定する</label>
-  <div class="cap" style="margin-top:8px">使わないサイト（1 行に 1 ホスト）</div>
+  <div class="dim" data-i18n="p_sitesHelp">はじめから入っているのは、投稿を 1 件ずつ正確に拾える対応サイトです（Mastodon は画面で見分けます）。足したサイトでは、本文らしい段落を自動で拾います。</div>
+  <label style="margin-top:6px"><input type="checkbox" id="generic"> <span data-i18n="p_generic">上の一覧以外の全ページにも適用する</span></label>
+  <div class="dim" data-i18n="p_genericHelp" data-i18n-args="nameExclude">パスワード欄が見えるページと、名前が銀行・ログインらしいサイトは自動では拾いませんが、これは推測なので漏れがあります。人に見せたくない文面が出るサイトは「使わないサイト」に足してください。</div>
+  <label style="margin-top:6px"><input type="checkbox" id="nicoDanmaku"> <span data-i18n="p_nico">ニコニコ動画の流れるコメントも判定する</span></label>
+  <label style="margin-top:6px"><input type="checkbox" id="joke"> <span data-i18n="p_joke">冗談を表示させやすくする（流れるコメント・配信のチャット）</span></label>
+  <div class="dim" data-i18n="p_jokeHelp">入れると、「〇〇淫夢」のような呼び名だけの文や、画面の人物へのいじりのツッコミを隠しにくくします。ほかの視聴者への罵りは聞かないので、冗談でも本気でも、攻撃的などの決まりに当たらないかぎり表示されます。</div>
+  <div class="cap" style="margin-top:8px" data-i18n="p_excludeCap" data-i18n-args="nameExclude">使わないサイト（1 行に 1 ホスト）</div>
   <textarea id="exclude" spellcheck="false" style="height:72px"></textarea>
 </section>
 
 <section>
-  <div class="cap">文で試す</div>
-  <textarea id="testText" placeholder="投稿の文を貼ると、jev の点数を出します（キャッシュは使いません）"></textarea>
-  <div class="row"><button id="test">判定</button><span id="testOut" class="dim"></span></div>
+  <div class="cap" data-i18n="p_topicsCap">話題で隠す（試作）</div>
+  <div class="dim" id="topicNote"></div>
+  <div id="topics" style="margin-top:4px"></div>
+  <div class="dim" style="margin-top:8px" id="topicHelp"></div>
+</section>
+
+<section>
+  <div class="cap" data-i18n="p_muteCap">ミュートする語（1 行に 1 語）</div>
+  <textarea id="mute" spellcheck="false" style="height:56px"></textarea>
+  <div class="dim" data-i18n="p_muteHelp">入っている文は、AI の判定に送らずに必ず隠します（ネタバレや見たくない話題に）。2 字以上。部分一致なので、短い語はほかの語の中でも当たります。英字の大文字・小文字は区別しません。</div>
+</section>
+
+<section>
+  <div class="cap" data-i18n="p_allowCap">許可する語（1 行に 1 語）</div>
+  <textarea id="allow" spellcheck="false" style="height:56px"></textarea>
+  <div class="dim" data-i18n="p_allowHelp">入っている文は、AI の判定では隠しません（ミュートの語が入っていれば隠します）。AI の判定には送りません。その語が入った悪口や荒らしも見えるようになります。語の扱いはミュートの語と同じです。</div>
+</section>
+
+<section>
+  <div class="cap" data-i18n="p_notAttackCap">攻撃とみなさない語（1 行に 1 語）</div>
+  <textarea id="notAttack" spellcheck="false" style="height:56px"></textarea>
+  <div class="dim" data-i18n="p_notAttackHelp">入っている文も AI の判定に送りますが、その語だけでは悪口に数えないよう、問いに注を足します（仲間うちで普通に使う呼び名などに）。ほかの言い方で人を攻撃・見下し・脅していれば、ふつうに隠します。語の扱いはミュートの語と同じです。</div>
+</section>
+
+<section>
+  <div class="cap" data-i18n="p_testCap">文で試す</div>
+  <textarea id="testText" placeholder="投稿の文を貼ると、jev の点数を出します（キャッシュは使いません）" data-i18n-placeholder="p_testPh"></textarea>
+  <div class="row"><button id="test" data-i18n="p_testBtn">判定</button><span id="testOut" class="dim"></span></div>
 </section>
 
 <section class="dim">
-  <a href="https://atemizu.github.io/itoyomi/privacy.html" target="_blank" rel="noopener">送られる文とその扱い</a> ・ TypeSafe 社とは無関係の非公式の拡張機能です。
-  <div><button id="clear" style="margin-top:6px">判定のキャッシュを消す</button></div>
+  <a href="https://atemizu.github.io/itoyomi/privacy.html" target="_blank" rel="noopener" data-i18n="p_privacy">送られる文とその扱い</a><span data-i18n="p_unofficial"> ・ TypeSafe 社とは無関係の非公式の拡張機能です。</span>
+  <div><button id="clear" style="margin-top:6px" data-i18n="p_clearCache">判定のキャッシュを消す</button></div>
 </section>
 </div>
 <script type="module" src="popup.js"></script>

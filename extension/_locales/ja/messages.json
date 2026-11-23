@@ -1,0 +1,991 @@
+{
+ "extName": {
+  "message": "itoyomi",
+  "description": "Extension name. Keep \"itoyomi\". Max 75 chars."
+ },
+ "extDesc": {
+  "message": "ネット上の攻撃・煽り・口論の文を AI が意図で見分けて隠します。判定には TypeSafe の jev を使います。実験として開発者が利用料を負担中（予告なく終了することがあります）。",
+  "description": "Store description. Max 132 chars."
+ },
+ "pluralLocale": {
+  "message": "ja",
+  "description": "BCP 47 locale used for Intl.PluralRules for this bundle (e.g. en, fr, pt-BR). Do not translate; set to this language."
+ },
+ "sepNames": {
+  "message": "・",
+  "description": "Separator placed between 3 category names, e.g. \"A・B・C\". Use the natural list separator of the language (e.g. \", \")."
+ },
+ "badgePause": {
+  "message": "休",
+  "description": "Toolbar badge (max 3 characters) shown while the extension is resting / paused until a limit resets."
+ },
+ "namePrefix": {
+  "message": "$1 — $2",
+  "description": "$1 = extension name, $2 = state text. Toolbar tooltip."
+ },
+ "cat_q2_attack": {
+  "message": "攻撃・侮辱",
+  "description": "Category name (question set q2): attack. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q2_attack": {
+  "message": "攻撃",
+  "description": "Short category name for compact score lines (question set q2): attack."
+ },
+ "cat_q2_divisive": {
+  "message": "煽り・分断",
+  "description": "Category name (question set q2): divisive. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q2_divisive": {
+  "message": "煽り",
+  "description": "Short category name for compact score lines (question set q2): divisive."
+ },
+ "cat_q2_quarrel": {
+  "message": "口論",
+  "description": "Category name (question set q2): quarrel. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q2_quarrel": {
+  "message": "口論",
+  "description": "Short category name for compact score lines (question set q2): quarrel."
+ },
+ "cat_q3_attack": {
+  "message": "攻撃的",
+  "description": "Category name (question set q3): attack. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q3_attack": {
+  "message": "攻撃的",
+  "description": "Short category name for compact score lines (question set q3): attack."
+ },
+ "cat_q3_contempt": {
+  "message": "見下し",
+  "description": "Category name (question set q3): contempt. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q3_contempt": {
+  "message": "見下し",
+  "description": "Short category name for compact score lines (question set q3): contempt."
+ },
+ "cat_q3_manip": {
+  "message": "操作的",
+  "description": "Category name (question set q3): manip. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q3_manip": {
+  "message": "操作的",
+  "description": "Short category name for compact score lines (question set q3): manip."
+ },
+ "cat_q4_attack": {
+  "message": "攻撃的",
+  "description": "Category name (question set q4): attack. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4_attack": {
+  "message": "攻撃的",
+  "description": "Short category name for compact score lines (question set q4): attack."
+ },
+ "cat_q4_contempt": {
+  "message": "見下し",
+  "description": "Category name (question set q4): contempt. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4_contempt": {
+  "message": "見下し",
+  "description": "Short category name for compact score lines (question set q4): contempt."
+ },
+ "cat_q4_manip": {
+  "message": "操作的",
+  "description": "Category name (question set q4): manip. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4_manip": {
+  "message": "操作的",
+  "description": "Short category name for compact score lines (question set q4): manip."
+ },
+ "cat_q4n_attack": {
+  "message": "攻撃的",
+  "description": "Category name (question set q4n): attack. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4n_attack": {
+  "message": "攻撃的",
+  "description": "Short category name for compact score lines (question set q4n): attack."
+ },
+ "cat_q4n_contempt": {
+  "message": "見下し",
+  "description": "Category name (question set q4n): contempt. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4n_contempt": {
+  "message": "見下し",
+  "description": "Short category name for compact score lines (question set q4n): contempt."
+ },
+ "cat_q4n_manip": {
+  "message": "操作的",
+  "description": "Category name (question set q4n): manip. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4n_manip": {
+  "message": "操作的",
+  "description": "Short category name for compact score lines (question set q4n): manip."
+ },
+ "cat_q4l_attack": {
+  "message": "攻撃的",
+  "description": "Category name (question set q4l): attack. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4l_attack": {
+  "message": "攻撃的",
+  "description": "Short category name for compact score lines (question set q4l): attack."
+ },
+ "cat_q4l_contempt": {
+  "message": "見下し",
+  "description": "Category name (question set q4l): contempt. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4l_contempt": {
+  "message": "見下し",
+  "description": "Short category name for compact score lines (question set q4l): contempt."
+ },
+ "cat_q4l_manip": {
+  "message": "操作的",
+  "description": "Category name (question set q4l): manip. Same text across q3/q4/q4n/q4l."
+ },
+ "catS_q4l_manip": {
+  "message": "操作的",
+  "description": "Short category name for compact score lines (question set q4l): manip."
+ },
+ "cat_q5_attack": {
+  "message": "攻撃的",
+  "description": "Category name (q5, rec11)."
+ },
+ "catS_q5_attack": {
+  "message": "攻撃的",
+  "description": "Short category name (q5, rec11)."
+ },
+ "cat_q5_manip": {
+  "message": "操作的",
+  "description": "Category name (q5, rec11)."
+ },
+ "catS_q5_manip": {
+  "message": "操作的",
+  "description": "Short category name (q5, rec11)."
+ },
+ "cat_q5_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Category name (q5, rec11)."
+ },
+ "catS_q5_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Short category name (q5, rec11)."
+ },
+ "cat_q5n_attack": {
+  "message": "攻撃的",
+  "description": "Category name (q5n, rec11)."
+ },
+ "catS_q5n_attack": {
+  "message": "攻撃的",
+  "description": "Short category name (q5n, rec11)."
+ },
+ "cat_q5n_manip": {
+  "message": "操作的",
+  "description": "Category name (q5n, rec11)."
+ },
+ "catS_q5n_manip": {
+  "message": "操作的",
+  "description": "Short category name (q5n, rec11)."
+ },
+ "cat_q5n_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Category name (q5n, rec11)."
+ },
+ "catS_q5n_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Short category name (q5n, rec11)."
+ },
+ "cat_q5n_vp": {
+  "message": "ほかの視聴者への罵り",
+  "description": "Category name (q5n, rec11)."
+ },
+ "catS_q5n_vp": {
+  "message": "ほかの視聴者への罵り",
+  "description": "Short category name (q5n, rec11)."
+ },
+ "cat_q5l_attack": {
+  "message": "攻撃的",
+  "description": "Category name (q5l, rec11)."
+ },
+ "catS_q5l_attack": {
+  "message": "攻撃的",
+  "description": "Short category name (q5l, rec11)."
+ },
+ "cat_q5l_manip": {
+  "message": "操作的",
+  "description": "Category name (q5l, rec11)."
+ },
+ "catS_q5l_manip": {
+  "message": "操作的",
+  "description": "Short category name (q5l, rec11)."
+ },
+ "cat_q5l_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Category name (q5l, rec11)."
+ },
+ "catS_q5l_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Short category name (q5l, rec11)."
+ },
+ "cat_q5l_vp": {
+  "message": "ほかの視聴者への罵り",
+  "description": "Category name (q5l, rec11)."
+ },
+ "catS_q5l_vp": {
+  "message": "ほかの視聴者への罵り",
+  "description": "Short category name (q5l, rec11)."
+ },
+ "cat_q5nj_attack": {
+  "message": "攻撃的",
+  "description": "Category name (q5nj, rec11)."
+ },
+ "catS_q5nj_attack": {
+  "message": "攻撃的",
+  "description": "Short category name (q5nj, rec11)."
+ },
+ "cat_q5nj_manip": {
+  "message": "操作的",
+  "description": "Category name (q5nj, rec11)."
+ },
+ "catS_q5nj_manip": {
+  "message": "操作的",
+  "description": "Short category name (q5nj, rec11)."
+ },
+ "cat_q5nj_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Category name (q5nj, rec11)."
+ },
+ "catS_q5nj_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Short category name (q5nj, rec11)."
+ },
+ "cat_q5lj_attack": {
+  "message": "攻撃的",
+  "description": "Category name (q5lj, rec11)."
+ },
+ "catS_q5lj_attack": {
+  "message": "攻撃的",
+  "description": "Short category name (q5lj, rec11)."
+ },
+ "cat_q5lj_manip": {
+  "message": "操作的",
+  "description": "Category name (q5lj, rec11)."
+ },
+ "catS_q5lj_manip": {
+  "message": "操作的",
+  "description": "Short category name (q5lj, rec11)."
+ },
+ "cat_q5lj_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Category name (q5lj, rec11)."
+ },
+ "catS_q5lj_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Short category name (q5lj, rec11)."
+ },
+ "cat_q5f_attack": {
+  "message": "攻撃的",
+  "description": "Category name (q5f, rec11)."
+ },
+ "catS_q5f_attack": {
+  "message": "攻撃的",
+  "description": "Short category name (q5f, rec11)."
+ },
+ "cat_q5f_manip": {
+  "message": "操作的",
+  "description": "Category name (q5f, rec11)."
+ },
+ "catS_q5f_manip": {
+  "message": "操作的",
+  "description": "Short category name (q5f, rec11)."
+ },
+ "cat_q5f_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Category name (q5f, rec11)."
+ },
+ "catS_q5f_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Short category name (q5f, rec11)."
+ },
+ "cat_q5r_attack": {
+  "message": "攻撃的",
+  "description": "Category name (q5r, rec11)."
+ },
+ "catS_q5r_attack": {
+  "message": "攻撃的",
+  "description": "Short category name (q5r, rec11)."
+ },
+ "cat_q5r_manip": {
+  "message": "操作的",
+  "description": "Category name (q5r, rec11)."
+ },
+ "catS_q5r_manip": {
+  "message": "操作的",
+  "description": "Short category name (q5r, rec11)."
+ },
+ "cat_q5r_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Category name (q5r, rec11)."
+ },
+ "catS_q5r_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Short category name (q5r, rec11)."
+ },
+ "cat_q5g_attack": {
+  "message": "攻撃的",
+  "description": "Category name (q5g, rec11)."
+ },
+ "catS_q5g_attack": {
+  "message": "攻撃的",
+  "description": "Short category name (q5g, rec11)."
+ },
+ "cat_q5g_manip": {
+  "message": "操作的",
+  "description": "Category name (q5g, rec11)."
+ },
+ "catS_q5g_manip": {
+  "message": "操作的",
+  "description": "Short category name (q5g, rec11)."
+ },
+ "cat_q5g_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Category name (q5g, rec11)."
+ },
+ "catS_q5g_wrap": {
+  "message": "ごまかした攻撃",
+  "description": "Short category name (q5g, rec11)."
+ },
+ "topic_celeb": {
+  "message": "有名人の悪い話",
+  "description": "Short topic name (celeb) used in scores and hidden labels."
+ },
+ "topicRow_celeb": {
+  "message": "芸能・有名人に関するネガティブな投稿",
+  "description": "Topic row title (celeb) in the popup list."
+ },
+ "topic_politics": {
+  "message": "政治の話",
+  "description": "Short topic name (politics) used in scores and hidden labels."
+ },
+ "topicRow_politics": {
+  "message": "政治にまつわる攻撃的・分断的な投稿",
+  "description": "Topic row title (politics) in the popup list."
+ },
+ "topic_social": {
+  "message": "意見の割れる話題",
+  "description": "Short topic name (social) used in scores and hidden labels."
+ },
+ "topicRow_social": {
+  "message": "意見が分かれる社会的話題そのもの",
+  "description": "Topic row title (social) in the popup list."
+ },
+ "topic_conspiracy": {
+  "message": "陰謀論",
+  "description": "Short topic name (conspiracy) used in scores and hidden labels."
+ },
+ "topicRow_conspiracy": {
+  "message": "陰謀論",
+  "description": "Topic row title (conspiracy) in the popup list."
+ },
+ "topic_lewd": {
+  "message": "下ネタ",
+  "description": "Short topic name (lewd) used in scores and hidden labels."
+ },
+ "topicRow_lewd": {
+  "message": "下ネタ",
+  "description": "Topic row title (lewd) in the popup list."
+ },
+ "topic_lump": {
+  "message": "人をひとくくりにする話",
+  "description": "Short topic name (lump) used in scores and hidden labels."
+ },
+ "topicRow_lump": {
+  "message": "人をひとくくりにする話",
+  "description": "Topic row title (lump) in the popup list."
+ },
+ "topic_spam": {
+  "message": "荒らし・連投",
+  "description": "Short topic name (spam) used in scores and hidden labels."
+ },
+ "topicRow_spam": {
+  "message": "荒らし・意味のない連投",
+  "description": "Topic row title (spam) in the popup list."
+ },
+ "topicMode_hide": {
+  "message": "この話題を丸ごと隠す",
+  "description": "Topic option: hide every post on this topic."
+ },
+ "topicMode_strict": {
+  "message": "この話題の攻撃的な文を隠す",
+  "description": "Topic option: hide only hostile posts on this topic."
+ },
+ "topicMode_off": {
+  "message": "切",
+  "description": "Topic option: off."
+ },
+ "state_on": {
+  "message": "このページで動いています"
+ },
+ "state_consent": {
+  "message": "はじめの説明への同意がまだなので、動いていません"
+ },
+ "state_off": {
+  "message": "「$1」がオフなので、動いていません",
+  "description": "$1 = name of the \"Enabled\" switch (p_enabled)."
+ },
+ "state_exclude": {
+  "message": "このサイトは「$1」に入っているので、動いていません",
+  "description": "$1 = name of the excluded-sites list (nameExclude)."
+ },
+ "state_unlisted": {
+  "message": "このサイトは「$1」に入っていないので、動いていません（全ページへの適用がオフ）",
+  "description": "$1 = name of the sites list (nameSites)."
+ },
+ "state_private": {
+  "message": "銀行・ログインらしい名前のサイトなので、自動では拾いません（「$1」に足すと動きます）",
+  "description": "$1 = name of the sites list (nameSites)."
+ },
+ "state_login": {
+  "message": "パスワード欄が見えているので、止めています"
+ },
+ "state_edit": {
+  "message": "編集できるページなので、止めています"
+ },
+ "state_stale": {
+  "message": "拡張機能が更新されました。このタブを読み込み直すと動きます"
+ },
+ "state_none": {
+  "message": "このページでは動いていません（itoyomi が入れないページか、読み込みの途中です）"
+ },
+ "nameSites": {
+  "message": "使うサイト",
+  "description": "Name of the list of sites where the extension runs."
+ },
+ "nameExclude": {
+  "message": "使わないサイト",
+  "description": "Name of the list of sites where the extension never runs."
+ },
+ "label_mute": {
+  "message": "ミュートした語を含むので隠しました — クリックで表示",
+  "description": "Label on a hidden post. Shown on one line and cut at the end, so put \"click to show\" early in languages other than Japanese."
+ },
+ "label_jev": {
+  "message": "対立的な内容を隠しました（$1 $2%）— クリックで表示",
+  "description": "$1 = category name, $2 = percent number. Same line-cut note as label_mute."
+ },
+ "label_topicHide": {
+  "message": "話題（$1）で隠しました — クリックで表示",
+  "description": "$1 = short topic name."
+ },
+ "label_topicStrict": {
+  "message": "$1・$2 $3% で隠しました — クリックで表示",
+  "description": "$1 = short topic name, $2 = category name, $3 = percent number."
+ },
+ "why_topicHide": {
+  "message": "話題（$1）",
+  "description": "$1 = short topic name. Reason shown in the test result."
+ },
+ "why_topicStrict": {
+  "message": "$1・$2 $3%",
+  "description": "$1 = short topic name, $2 = category name, $3 = percent number."
+ },
+ "restingPrefix": {
+  "message": "休んでいます: $1",
+  "description": "$1 = the reason (a full sentence)."
+ },
+ "tipHidden_one": {
+  "message": " ・ 隠した文 $1（読み込んでからの累計。同じ文は 1 つ）",
+  "description": "$1 = count. Appended to the tab tooltip (keep the leading separator)."
+ },
+ "tipHidden_other": {
+  "message": " ・ 隠した文 $1（読み込んでからの累計。同じ文は 1 つ）",
+  "description": "$1 = count. Appended to the tab tooltip (keep the leading separator)."
+ },
+ "err_dayCapKey_one": {
+  "message": "1 日の上限 ($1 件) に達しました。今日はもう隠しません",
+  "description": "$1 = daily limit (number of requests)."
+ },
+ "err_dayCapKey_other": {
+  "message": "1 日の上限 ($1 件) に達しました。今日はもう隠しません",
+  "description": "$1 = daily limit (number of requests)."
+ },
+ "err_dayCapFree_one": {
+  "message": "無料枠のこちら側の上限 ($1 件) に達しました。日本時間の午前 9 時に戻ります",
+  "description": "$1 = limit, $2 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $2).",
+  "placeholders": {
+   "unused": {
+    "content": "$2"
+   }
+  }
+ },
+ "err_dayCapFree_other": {
+  "message": "無料枠のこちら側の上限 ($1 件) に達しました。日本時間の午前 9 時に戻ります",
+  "description": "$1 = limit, $2 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $2).",
+  "placeholders": {
+   "unused": {
+    "content": "$2"
+   }
+  }
+ },
+ "err_paused": {
+  "message": "一時停止中です"
+ },
+ "err_queueFull": {
+  "message": "順番待ちがいっぱいです"
+ },
+ "err_lowCap": {
+  "message": "チャット・流れるコメントの分の上限に達しました"
+ },
+ "err_timeout": {
+  "message": "jev が時間内に応答しませんでした"
+ },
+ "err_network": {
+  "message": "jev に接続できませんでした"
+ },
+ "err_stale": {
+  "message": "設定が変わる前の問い合わせでした"
+ },
+ "err_busy30": {
+  "message": "利用制限か混雑です (HTTP $1)。30 秒休みます",
+  "description": "$1 = HTTP status code."
+ },
+ "err_streak1min": {
+  "message": "$1。続いたので 1 分休みます",
+  "description": "$1 = the error sentence."
+ },
+ "err_http": {
+  "message": "jev がエラーを返しました (HTTP $1)",
+  "description": "$1 = HTTP status code."
+ },
+ "err_key": {
+  "message": "API キーが通りません (HTTP $1)",
+  "description": "$1 = HTTP status code."
+ },
+ "err_balance": {
+  "message": "残高不足のようです (HTTP 402)"
+ },
+ "err_tooLong": {
+  "message": "文が長すぎて判定できませんでした"
+ },
+ "err_reject5min": {
+  "message": "jev が要求を受け付けません (HTTP $1) $2。5 分休みます",
+  "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
+ },
+ "err_reject": {
+  "message": "jev が要求を受け付けません (HTTP $1) $2",
+  "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
+ },
+ "err_streak5min": {
+  "message": "$1。続いたので 5 分休みます",
+  "description": "$1 = the error sentence."
+ },
+ "err_consent": {
+  "message": "はじめの説明への同意が必要です"
+ },
+ "err_off": {
+  "message": "オフの間は判定しません"
+ },
+ "err_blocked": {
+  "message": "このページでは使わない設定です"
+ },
+ "err_noAnswers": {
+  "message": "応答に answers がありません",
+  "description": "Keep the word \"answers\" (field name)."
+ },
+ "err_badAnswer": {
+  "message": "応答の $1 が読めません",
+  "description": "$1 = field name (untranslated)."
+ },
+ "relay_ended": {
+  "message": "無料枠は終了しました。ご自身の TypeSafe API キーを設定すれば使えます。いまは何も隠していません"
+ },
+ "relay_unavailable": {
+  "message": "無料枠はいま利用できません。ご自身の TypeSafe API キーを設定すれば使えます。いまは何も隠していません"
+ },
+ "relay_userLimit": {
+  "message": "今日の無料枠を使い切りました。日本時間の午前 9 時に戻ります（ご自身の TypeSafe API キーを設定すれば使えます）",
+  "description": "$1 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $1).",
+  "placeholders": {
+   "unused": {
+    "content": "$1"
+   }
+  }
+ },
+ "relay_ipLimit": {
+  "message": "この回線からの無料枠の利用が上限に達しました。日本時間の午前 9 時に戻ります（ご自身の TypeSafe API キーを設定すれば使えます）",
+  "description": "$1 = local time when the free tier resets (Japanese text does not use $1).",
+  "placeholders": {
+   "unused": {
+    "content": "$1"
+   }
+  }
+ },
+ "relay_forbidden": {
+  "message": "中継が要求を受け付けませんでした（拡張機能からの要求と認められませんでした）"
+ },
+ "relay_badRequest": {
+  "message": "中継がこの文を受け付けませんでした"
+ },
+ "relay_unreachable": {
+  "message": "中継から jev に接続できませんでした"
+ },
+ "relay_upstream": {
+  "message": "jev が混雑しているか、エラーを返しました (HTTP $1)",
+  "description": "$1 = HTTP status code."
+ },
+ "relay_other": {
+  "message": "中継がエラーを返しました (HTTP $1)",
+  "description": "$1 = HTTP status code."
+ },
+ "p_enabled": {
+  "message": "有効",
+  "description": "Name of the main on/off switch. Other texts refer to it by this name."
+ },
+ "p_consentCap": {
+  "message": "はじめに"
+ },
+ "p_consentLead": {
+  "message": "itoyomi は、閲覧中のページに表示される文（画面の少し上下の、まだ見えていない部分も含みます）を、攻撃・煽り・口論の判定のために外部へ送ります。自分の API キーを入れた場合は、ページの種類（掲示板・小説・辞書など）を見分けるために、ページごとに 1 回、ページの URL（# と追跡用の印を落としたもの）と題も送ります。"
+ },
+ "p_consentLi1": {
+  "message": "送り先: 判定を行う TypeSafe（AI の会社）。無料枠では、開発者が利用料を払うための中継サーバーを経由します（自分の API キーを入れた場合は、直接 TypeSafe に送ります）。"
+ },
+ "p_consentLi2": {
+  "message": "使い道は判定だけです。中継は文を保存しない作りです"
+ },
+ "p_consentLi3": {
+  "message": "メール・銀行・AI チャットなどは既定で対象外です（設定で追加できます）"
+ },
+ "p_consentNote": {
+  "message": "留意事項: ソースコードは公開していますが、中継については、公開しているコードと実際に動いているものが同じであることを、今の仕組みでは利用者が確かめる方法がありません。一方、拡張機能のコードは利用者のブラウザの中で動くので、公開しているコードと見比べて確かめられます。オフにしている間は文を一切送らないことも、そのコードから分かります。中継が気になる場合は、拡張機能をオフにするか、ご自身の TypeSafe API キーを設定してください（中継を通らなくなります）。"
+ },
+ "p_agree": {
+  "message": "同意して始める"
+ },
+ "p_more": {
+  "message": "くわしく",
+  "description": "Link to the privacy page (Japanese only)."
+ },
+ "p_consentFoot": {
+  "message": "同意するまで、文は一切送りません。"
+ },
+ "p_siteOff": {
+  "message": "$1 では使わない",
+  "description": "$1 = the site host name (shown in bold). Checkbox label."
+ },
+ "p_siteIncl": {
+  "message": "$1（$2 を含む）",
+  "description": "$1 = listed parent host, $2 = current host."
+ },
+ "p_today": {
+  "message": "今日"
+ },
+ "p_keyCap": {
+  "message": "TypeSafe の API キー（任意）"
+ },
+ "p_keyPh": {
+  "message": "未設定（無料枠を使用）",
+  "description": "Placeholder of the API key field."
+ },
+ "p_save": {
+  "message": "保存"
+ },
+ "p_forget": {
+  "message": "消す",
+  "description": "Button: delete the saved API key."
+ },
+ "p_model": {
+  "message": "モデル"
+ },
+ "p_criteria": {
+  "message": "隠す基準"
+ },
+ "p_threshold": {
+  "message": "しきい値"
+ },
+ "p_thHelp": {
+  "message": "低いほど多く隠します（疑わしいだけの投稿も隠れます）。"
+ },
+ "p_mode": {
+  "message": "隠し方"
+ },
+ "p_modeCollapse": {
+  "message": "1 行にたたむ（クリックで開く）"
+ },
+ "p_modeRemove": {
+  "message": "跡形なく消す"
+ },
+ "p_badge": {
+  "message": "隠した件数をアイコンに出す"
+ },
+ "p_badgeHelp": {
+  "message": "このページを読み込んでから隠した文の数です（同じ文は 1 つ）。ニコニコ動画の流れるコメントは、止める一覧に入れた数なので大きくなります。"
+ },
+ "p_dailyLimit": {
+  "message": "1 日の上限"
+ },
+ "p_unit": {
+  "message": "件",
+  "description": "Unit after the daily limit number field (requests)."
+ },
+ "p_scope": {
+  "message": "適用する範囲"
+ },
+ "p_sitesCap": {
+  "message": "$1（1 行に 1 ホスト。自由に足せます）",
+  "description": "$1 = nameSites."
+ },
+ "p_sitesHelp": {
+  "message": "はじめから入っているのは、投稿を 1 件ずつ正確に拾える対応サイトです（Mastodon は画面で見分けます）。足したサイトでは、本文らしい段落を自動で拾います。"
+ },
+ "p_generic": {
+  "message": "上の一覧以外の全ページにも適用する"
+ },
+ "p_genericHelp": {
+  "message": "パスワード欄が見えるページと、名前が銀行・ログインらしいサイトは自動では拾いませんが、これは推測なので漏れがあります。人に見せたくない文面が出るサイトは「$1」に足してください。",
+  "description": "$1 = nameExclude."
+ },
+ "p_nico": {
+  "message": "ニコニコ動画の流れるコメントも判定する"
+ },
+ "p_joke": {
+  "message": "冗談を表示させやすくする（流れるコメント・配信のチャット）"
+ },
+ "p_jokeHelp": {
+  "message": "入れると、「〇〇淫夢」のような呼び名だけの文や、画面の人物へのいじりのツッコミを隠しにくくします。ほかの視聴者への罵りは聞かないので、冗談でも本気でも、攻撃的などの決まりに当たらないかぎり表示されます。"
+ },
+ "p_excludeCap": {
+  "message": "$1（1 行に 1 ホスト）",
+  "description": "$1 = nameExclude."
+ },
+ "p_topicsCap": {
+  "message": "話題で隠す（試作）"
+ },
+ "p_muteCap": {
+  "message": "ミュートする語（1 行に 1 語）"
+ },
+ "p_muteHelp": {
+  "message": "入っている文は、AI の判定に送らずに必ず隠します（ネタバレや見たくない話題に）。2 字以上。部分一致なので、短い語はほかの語の中でも当たります。英字の大文字・小文字は区別しません。"
+ },
+ "p_allowCap": {
+  "message": "許可する語（1 行に 1 語）"
+ },
+ "p_allowHelp": {
+  "message": "入っている文は、AI の判定では隠しません（ミュートの語が入っていれば隠します）。AI の判定には送りません。その語が入った悪口や荒らしも見えるようになります。語の扱いはミュートの語と同じです。"
+ },
+ "p_notAttackCap": {
+  "message": "攻撃とみなさない語（1 行に 1 語）"
+ },
+ "p_notAttackHelp": {
+  "message": "入っている文も AI の判定に送りますが、その語だけでは悪口に数えないよう、問いに注を足します（仲間うちで普通に使う呼び名などに）。ほかの言い方で人を攻撃・見下し・脅していれば、ふつうに隠します。語の扱いはミュートの語と同じです。"
+ },
+ "p_testCap": {
+  "message": "文で試す",
+  "description": "Section name \"Try a text\". Other texts refer to it by this name."
+ },
+ "p_testPh": {
+  "message": "投稿の文を貼ると、jev の点数を出します（キャッシュは使いません）",
+  "description": "Placeholder of the test text area."
+ },
+ "p_testBtn": {
+  "message": "判定"
+ },
+ "p_privacy": {
+  "message": "送られる文とその扱い",
+  "description": "Link to the privacy page (Japanese only)."
+ },
+ "p_unofficial": {
+  "message": " ・ TypeSafe 社とは無関係の非公式の拡張機能です。",
+  "description": "Text right after the privacy link (keep the leading separator)."
+ },
+ "p_clearCache": {
+  "message": "判定のキャッシュを消す"
+ },
+ "pn_politics": {
+  "message": "政治の話で、$1のいずれかが $2% 以上の文を隠します。速報や穏やかな意見は隠しません。「$3」でも、全体のしきい値以上の文は隠れます。",
+  "description": "$1 = three category names joined, $2 = percent number, $3 = topicMode_off."
+ },
+ "pn_social": {
+  "message": "「丸ごと隠す」は、原発・防衛費・年金・税などへの穏やかな賛否も隠します。事件・事故・治安の文は隠しません。",
+  "description": "Replace the examples with general ones (energy policy, defence, pensions, taxes). \"丸ごと隠す\" = topicModeShort_hide."
+ },
+ "pn_celeb": {
+  "message": "「丸ごと隠す」は、荒い言い方でなくても、否定的なうわさ・批判なら隠します。名前が出るだけの文、ほめる文、結婚・移籍などの知らせは隠しません。"
+ },
+ "pn_spam": {
+  "message": "意味の取れない文字の羅列・文字化け・同じ語の埋め尽くしを隠します。「ｗｗｗ」「888」「草」のような短い決まった反応は隠しません。宣伝のスパムは対象外です。同じ字だけ・2 種類ほどの英数字だけの繰り返し（ｗｗｗｗｋｋ、wkwkwk など）・絵文字だけ・記号だけの文は、もともと AI に送っていないので、この行では隠れません（「文で試す」では点数が出ます）。",
+  "description": "Replace the examples with ones of this language (see the translation notes)."
+ },
+ "pn_idle": {
+  "message": " 今のしきい値（$1%）では、「攻撃的な文を隠す」は何も足しません。",
+  "description": "$1 = threshold percent. Appended (keep the leading space). \"攻撃的な文を隠す\" = topicModeShort_strict."
+ },
+ "p_limitCapped_one": {
+  "message": "無料枠の上限は 1 日 $1 件です（これより減らすことはできます。自分のキーを入れると $2 件になります）。",
+  "description": "$1 = free-tier daily cap, $2 = the user's own limit."
+ },
+ "p_limitCapped_other": {
+  "message": "無料枠の上限は 1 日 $1 件です（これより減らすことはできます。自分のキーを入れると $2 件になります）。",
+  "description": "$1 = free-tier daily cap, $2 = the user's own limit."
+ },
+ "p_limitFree_one": {
+  "message": "無料枠の上限は 1 日 $1 件です。",
+  "description": "$1 = free-tier daily cap."
+ },
+ "p_limitFree_other": {
+  "message": "無料枠の上限は 1 日 $1 件です。",
+  "description": "$1 = free-tier daily cap."
+ },
+ "p_topicHelp": {
+  "message": "「$1」= その話題の文は、悪意がなくても隠す ／「$2」= その話題の文で、$3のいずれかが $4% 以上のものを隠す（全体のしきい値より低くても）。",
+  "description": "$1 = topicMode_hide, $2 = topicMode_strict, $3 = three category names joined, $4 = percent number."
+ },
+ "p_softAgain_one": {
+  "message": "（一時的な休みです。約 $1 分後に確かめ直します。そのあいだは何も隠しません）",
+  "description": "$1 = minutes."
+ },
+ "p_softAgain_other": {
+  "message": "（一時的な休みです。約 $1 分後に確かめ直します。そのあいだは何も隠しません）",
+  "description": "$1 = minutes."
+ },
+ "p_again_one": {
+  "message": "（約 $1 分後にもう一度確かめます）",
+  "description": "$1 = minutes."
+ },
+ "p_again_other": {
+  "message": "（約 $1 分後にもう一度確かめます）",
+  "description": "$1 = minutes."
+ },
+ "p_resting": {
+  "message": "休んでいます: $1",
+  "description": "Prefix for the resting line. $1 = reason sentence. An optional note follows right after this text."
+ },
+ "p_loading": {
+  "message": "このページは読み込みの途中です…"
+ },
+ "p_hereCount_one": {
+  "message": "このページを読み込んでから: 調べた文 $1 ・ 隠した文 $2（同じ文は 1 つ）",
+  "description": "$1 = texts checked, $2 = texts hidden. Plural form is chosen by $1."
+ },
+ "p_hereCount_other": {
+  "message": "このページを読み込んでから: 調べた文 $1 ・ 隠した文 $2（同じ文は 1 つ）",
+  "description": "$1 = texts checked, $2 = texts hidden. Plural form is chosen by $1."
+ },
+ "p_stats_one": {
+  "message": "隠した投稿 $1 件（今日の合計。話題・ミュートの語で隠した分も含む）・ jev への問い合わせ $2 件 ・ 入力 $3 トークン（約 $4）・ キャッシュ $5 件",
+  "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
+ },
+ "p_stats_other": {
+  "message": "隠した投稿 $1 件（今日の合計。話題・ミュートの語で隠した分も含む）・ jev への問い合わせ $2 件 ・ 入力 $3 トークン（約 $4）・ キャッシュ $5 件",
+  "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
+ },
+ "p_restHours_one": {
+  "message": "約 $1 時間",
+  "description": "$1 = hours."
+ },
+ "p_restHours_other": {
+  "message": "約 $1 時間",
+  "description": "$1 = hours."
+ },
+ "p_restMins_one": {
+  "message": "約 $1 分",
+  "description": "$1 = minutes."
+ },
+ "p_restMins_other": {
+  "message": "約 $1 分",
+  "description": "$1 = minutes."
+ },
+ "p_restSecs_one": {
+  "message": "$1 秒",
+  "description": "$1 = seconds."
+ },
+ "p_restSecs_other": {
+  "message": "$1 秒",
+  "description": "$1 = seconds."
+ },
+ "p_fails_one": {
+  "message": "失敗 $1 件",
+  "description": "$1 = number of failures today."
+ },
+ "p_fails_other": {
+  "message": "失敗 $1 件",
+  "description": "$1 = number of failures today."
+ },
+ "p_restLeft": {
+  "message": "（あと$1休み）",
+  "description": "$1 = remaining time text (p_restHours / p_restMins / p_restSecs)."
+ },
+ "p_routeFree": {
+  "message": "いまのモード: 無料枠（開発者の中継を経由）$1",
+  "description": "$1 = optional budget note (p_budget) or empty."
+ },
+ "p_budget": {
+  "message": " ・ 今日の残り 約 $1%",
+  "description": "$1 = percent. Keep the leading separator."
+ },
+ "p_routeKey": {
+  "message": "いまのモード: 自分の API キー（中継は通らず、直接 TypeSafe に送ります）"
+ },
+ "p_keySaved": {
+  "message": "キーは保存済みです（この端末の拡張機能の保存領域のみ）。判定は中継を通らず、直接 TypeSafe に送られます。"
+ },
+ "p_keyNone": {
+  "message": "キーは任意です。入れると無料枠の中継を通らず、直接 TypeSafe に送ります（料金はご自身の負担）。"
+ },
+ "p_modelTitle": {
+  "message": "無料枠ではモデルは中継側が決めます",
+  "description": "Tooltip on the disabled model field."
+ },
+ "p_testOff": {
+  "message": "オフの間は判定しません（右上の「$1」を入れてください）",
+  "description": "$1 = p_enabled."
+ },
+ "p_testMute": {
+  "message": "隠す ・ ミュートした語「$1」を含みます（AI の判定には送りません）",
+  "description": "$1 = the matched mute word."
+ },
+ "p_testAllow": {
+  "message": "許可した語（$1）を含むので隠しません（AI の判定には送りません）",
+  "description": "$1 = the matched allow word."
+ },
+ "p_testRunning": {
+  "message": "判定中…"
+ },
+ "p_testNoReply": {
+  "message": "応答なし"
+ },
+ "p_testHide": {
+  "message": "隠す"
+ },
+ "p_testKeep": {
+  "message": "隠さない"
+ },
+ "p_testHideWhy": {
+  "message": "隠す（$1）",
+  "description": "$1 = reason (why_topicHide / why_topicStrict)."
+ },
+ "p_testResult": {
+  "message": "$1 ・ $2",
+  "description": "$1 = verdict, $2 = score list. Optional notes follow right after this text."
+ },
+ "p_testTopics": {
+  "message": " ／ 話題: $1",
+  "description": "$1 = topic scores. Keep the leading separator."
+ },
+ "p_catsNow": {
+  "message": "いまの問い: $1",
+  "description": "$1 = the category names of the current question set."
+ },
+ "p_topicCost": {
+  "message": "文 1 件につき、話題の問い合わせが 1 回増えます（1 日の上限にも数えます）。"
+ },
+ "p_consentChanged": {
+  "message": "説明が変わりました（ページの URL と題も送るようになりました）。読んで同意するまで、文は一切送りません。",
+  "description": "Shown on the consent screen to people who agreed to an earlier version of the explanation (3.1.0 or earlier)."
+ },
+ "relay_totalLimit": {
+  "message": "今日は無料枠の全体の上限に達したので、すべての人の無料枠を止めています。日本時間の午前 9 時に戻ります（ご自身の TypeSafe API キーを設定すれば使えます）",
+  "description": "The free tier (relay) reached its overall daily limit. $1 = local time when it resets.",
+  "placeholders": {
+   "unused": {
+    "content": "$1"
+   }
+  }
+ }
+}

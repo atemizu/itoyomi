@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "itoyomi",
-  "description": "ネット上の攻撃・煽り・口論の文を AI が意図で見分けて隠します。判定には TypeSafe の jev を使います。実験として開発者が利用料を負担中（予告なく終了することがあります）。",
-  "version": "3.1.0",
+  "name": "__MSG_extName__",
+  "default_locale": "en",
+  "description": "__MSG_extDesc__",
+  "version": "3.2.0",
   "permissions": [
     "storage",
     "activeTab"
@@ -44,8 +45,19 @@
       "world": "MAIN"
     }
   ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/grey16.png",
+      "32": "icons/grey32.png",
+      "48": "icons/grey48.png"
+    }
   },
   "minimum_chrome_version": "120"
 }
