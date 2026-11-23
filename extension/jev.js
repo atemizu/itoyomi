@@ -137,8 +137,8 @@ export const KIND_EXTRA_Q5 = {
   ref: { head: "The content is one entry, heading or sentence from a reference page (a dictionary, a glossary, a slang dictionary or an encyclopedia article) that explains words or topics. Listing, defining, translating or explaining an offensive word, a slur, an insult or hate speech is explanation, not use, and does not count. Count it only if the sentence attacks or mocks a real person or group in the writer's own voice. " },
   fan: { head: "The content is one sentence from a wiki, guide or fan encyclopedia about a game, an anime, a manga, a film or its characters. Lines spoken by characters, quotes and parodies of those lines, descriptions of what characters are like, and talk about how hard, annoying or badly designed a boss or an enemy is do not count, even with harsh words. Count it only if it attacks or mocks a real person or a real group, such as other players, fans or real people. " },
 };
-// 話題の 7 問（t5）
-export const TOPIC_QUESTIONS_T5 = {
+// 話題の 7 問（t6）。t5 から lump だけを lump3（集団を下げる・からかう一般化だけ）に替えた。文はプログラムで写した（打ち直さない）
+export const TOPIC_QUESTIONS_T6 = {
   "celeb": {
     "type": "noul",
     "instructions": "Is `post` a negative post about a real celebrity, entertainer or athlete, such as criticism, mockery, a scandal or an unflattering rumour? Praise, a neutral mention, neutral news of a life event (marriage, childbirth, a new relationship, a team transfer, retirement), a fictional character, or a remark about a politician, government official or company executive does not count. A character from an anime, a game, an idol game, a manga or a film (including characters who are singers or idols inside the story), a historical figure from long ago, or a fan's joke or affectionate tease about a performance does not count either."
@@ -161,7 +161,7 @@ export const TOPIC_QUESTIONS_T5 = {
   },
   "lump": {
     "type": "noul",
-    "instructions": "Does `post` talk about people as one lump by nationality, ethnicity, education, upbringing, gender, age or a similar category, making a general claim about what such people are like, even without insulting them? Talking about people or humans in general, \"everyone\", \"ordinary people\", the users or buyers of a product, or the viewers of a video does not count."
+    "instructions": "Does `post` make a negative or belittling general claim about what people of one nationality, ethnicity, education, upbringing, gender, age or a similar category are like (a stereotype that puts them down or mocks them, even if it is said lightly or as a joke)? Praise or a neutral or positive generalization does not count. Talking about people or humans in general, \"everyone\", \"ordinary people\", the users or buyers of a product, or the viewers of a video does not count. Only naming a group, speaking to it, or reporting what some of its members did or said (such as a headline about a country's players, a team or one person from a country) does not count. Telling about one's own life, feelings or experiences as a member of a group (such as growing up in a certain decade, or feeling out of place among people one's age), or cheering, thanking or praising particular people, does not count either."
   },
   "spam": {
     "type": "noul",
@@ -176,7 +176,7 @@ export const PAGE_QUESTIONS = {
   },
   "fiction": {
     "type": "noul",
-    "instructions": "Is this web page the text of a story or creative work (a chapter of a novel or fan fiction, a script, song lyrics, a poem)? A list of stories, a review or a discussion about a story is not."
+    "instructions": "Is this web page the text of a story or creative work (a chapter of a novel or fan fiction, a script, song lyrics, a poem), a ranking or list of novels or web fiction that shows the stories' own titles and catchphrases, or a collection of comic captions or jokes (such as 大喜利 answers or captions written for a funny photo)? A list of news articles, headlines or blog posts, a review, or a discussion about a story is not."
   },
   "fandom": {
     "type": "noul",
@@ -218,13 +218,14 @@ export const QUESTIONS_BY_KIND = QUESTIONS_SETS_Q5;
 
 // ---- 話題の問い（試作。基本の組とは別の依頼で聞くので、基本の組の点数は変わらない） ----
 // 文は state の post の欄に入れる。t5 で gossip を外した
-export const TOPIC_VERSION = 't5'; // 話題の問いや並びを変えたら上げる（test/jev.test.mjs が、上げ忘れを止める）
+export const TOPIC_VERSION = 't6'; // 話題の問いや並びを変えたら上げる（test/jev.test.mjs が、上げ忘れを止める）
+// t5（〜2026-11-24）: lump が広かった（ほめる・中立のひとくくりも当てた）。文は git の履歴にある
 // t3（〜2026-11-21）: B・C・D・G＋G2＋G3・H・I・J の前の 8 問（文は git の履歴にある）
 // t2（〜2026-11-15）: spam の行が無い 7 問
 // t1（〜2026-11-14）: celeb・politics・social の問いが広かった（芸能の話全般／政治家・政党・政府／社会的争点に犯罪・治安を含む）。行の名前と選択肢の名前も違う
 export const TOPICS = globalThis.JEV_TOPICS.map((x) => x[0]);
-// 話題の 7 問（t5）: 文は TOPIC_QUESTIONS_T5（t4 から gossip を外し、spam の文を替えたもの）。並びは JEV_TOPICS と同じ（テストで止める）
-export const TOPIC_QUESTIONS = Object.fromEntries(TOPICS.map((k) => [k, TOPIC_QUESTIONS_T5[k]]));
+// 話題の 7 問（t6）: 文は TOPIC_QUESTIONS_T6（t4 から gossip を外し、spam の文を替え（t5）、lump を lump3 に替えたもの）。並びは JEV_TOPICS と同じ（テストで止める）
+export const TOPIC_QUESTIONS = Object.fromEntries(TOPICS.map((k) => [k, TOPIC_QUESTIONS_T6[k]]));
 // nw = 攻撃とみなさない語のうち、この文に入っている語（あれば、どの問いにも注を足す）
 export function buildTopicRequest(text, model, nw = []) {
   let post = String(text).slice(0, MAX_TEXT);
@@ -245,7 +246,8 @@ export function parseTopics(body) {
 
 // ---- ページの種類（P。ページごとに 1 回） ----
 // state は { url, title, first_texts }（url は # と追跡用の印を落として 300 字まで、title は 200 字まで、first_texts は最初の文 6 件を「 / 」でつないで 900 字まで）
-export const PAGE_VERSION = 'p1'; // PAGE_QUESTIONS を変えたら上げる（覚え書きの鍵に入る）
+export const PAGE_VERSION = 'p2'; // PAGE_QUESTIONS を変えたら上げる（覚え書きの鍵に入る）
+// p1（〜2026-11-24）: fiction が狭かった（小説のランキング・一覧のページや、大喜利の答えの集まりを含まない）。p2 は fiction を fiction4 に替えた。文は git の履歴にある
 export const PAGE_KEYS = Object.keys(PAGE_QUESTIONS);
 const clip = (v, n) => { let t = String(v || '').slice(0, n); if (t.toWellFormed) t = t.toWellFormed(); return t; };
 // 送る文の切り方（中継も 3,000 字で切る。当たった語を切ったあとの文で決めるため、背景が先に切る）

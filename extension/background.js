@@ -270,8 +270,8 @@ function rollDay() {
 
 // 話題の判定を聞くか: 話題のどれかが入っているとき（無料枠でも自分のキーでも）
 const topicsWanted = () => globalThis.jevTopicsOn(settings.topics); // 3.2.0 から無料枠でも（中継が話題の 7 問を聞く）。既定は全部 切なので聞かない
-// 覚え書きの鍵。話題の答えは問いの組が違うので別の鍵。基本の 3 問は経路で組が違う（直接 = q3 / 中継 = q2）ので、版を経路で変える
-// 鍵には組の版（直接の経路は行の種類ごとに q4・q4n・q4l、中継は種類に依らず q2）を入れる。版が変わったら前の答え（q3 など）は使わない
+// 覚え書きの鍵。話題の答えは問いの組が違うので別の鍵（話題の版 T:TOPIC_VERSION を入れる。ページの種類は pageType で P:PAGE_VERSION）。
+// 基本の組は、組の版（行の種類ごとに q5・q5n・q5l など。経路に依らない）を入れる。版が変わったら前の版の答えは使わない
 // 攻撃とみなさない語が当たった文は、注を足した問いで聞くので、当たった語も鍵に入れる（当たらない文の鍵は前と同じ）
 async function keyOf(text, topic = false, key = apiKey, kind = 'site', nw = []) {
   const data = new TextEncoder().encode(`${topic ? `T:${TOPIC_VERSION}` : qvOf(key, kind)}\n${key ? settings.model : RELAY_MODEL}\n${nw.length ? `NW:${JSON.stringify(nw)}\n` : ''}${text}`);

@@ -109,6 +109,13 @@ test('無料枠の残りはヘッダから', () => {
 });
 
 // background.js を偽の chrome / fetch で動かして、経路・休止・表示用の値を確かめる
+// 覚え書きの入れ物の偽物: rows（{ k, s } の並び）を持ち、getAll・add・clear だけ答える
+function fakeIdb(rows) {
+  const store = (t) => ({ getAll() { const q = {}; queueMicrotask(() => { q.result = [...rows]; t.oncomplete && t.oncomplete(); }); return q; },
+    add(row) { rows.push(row); queueMicrotask(() => t.oncomplete && t.oncomplete()); }, clear() { rows.length = 0; queueMicrotask(() => t.oncomplete && t.oncomplete()); } });
+  const d = { close() {}, transaction() { const t = {}; t.objectStore = () => store(t); return t; } };
+  return { open() { const r = {}; queueMicrotask(() => { r.result = d; r.onsuccess && r.onsuccess(); }); return r; } };
+}
 async function boot({ apiKey = '', responder, settings = { consent: true }, stats, idb = 'error', more = {} }) {
   // 試しの設定の consent: true には、今の同意の版を足す（3.2.0 から版つき。古い同意を試すときは consentVer を渡す）
   const fixC = (v) => (v && v.consent === true && !('consentVer' in v) ? { ...v, consentVer: globalThis.JEV_CONSENT_VER } : v);
@@ -125,7 +132,7 @@ async function boot({ apiKey = '', responder, settings = { consent: true }, stat
     action: { setBadgeText(o) { act.push(['text', o.tabId ?? 'all', 'text' in o ? o.text : null]); }, setBadgeBackgroundColor() {}, setIcon(o) { act.push(['icon', o.tabId, o.path[16]]); }, setTitle(o) { act.push(['title', o.tabId ?? 'all', o.title]); } },
   };
   // 覚え書きは使わない。'hang' = 開く処理が成功も失敗も返さない
-  globalThis.indexedDB = { open() { const r = {}; if (idb === 'error') queueMicrotask(() => r.onerror && r.onerror()); return r; } };
+  globalThis.indexedDB = idb && typeof idb === 'object' ? fakeIdb(idb.rows) : { open() { const r = {}; if (idb === 'error') queueMicrotask(() => r.onerror && r.onerror()); return r; } };
   globalThis.fetch = async (url, init) => { calls.push({ url, init }); lastReq = { url, init }; return responder(url, init, calls.length); };
   await import(`../background.js?t=${Math.random()}`);
   await new Promise((r) => setTimeout(r, 0)); // 起動の読み込み（load）を終わらせてから（入れ物が返らない試しでは、終わらないまま進む）
@@ -319,7 +326,7 @@ test('話題: 問いは 7 つ（t5 で gossip を外した）、文は post の�
 // 問いの文・並びを変えたのに TOPIC_VERSION を上げ忘れると、古い問いの答え（覚え書き）と混ざる。
 // 問いを変えたら: jev.js の TOPIC_VERSION を上げ、下の表に新しい版の行を足す（古い行は消さない）。
 test('話題: 問いを変えたら版を上げる（上げ忘れを止める）', async () => {
-  const PIN = { t2: 'fe315a54058fbe95', t3: '61c9cdd6fdacc42b', t4: '8598f91800f31fe3', t5: '75f7187c9c26c539' };
+  const PIN = { t2: 'fe315a54058fbe95', t3: '61c9cdd6fdacc42b', t4: '8598f91800f31fe3', t5: '75f7187c9c26c539', t6: '079ebec474e3ec61' };
   const { TOPIC_VERSION } = await import('../jev.js');
   const { createHash } = await import('node:crypto');
   const h = createHash('sha256').update(JSON.stringify(TOPIC_QUESTIONS)).digest('hex').slice(0, 16);
@@ -981,14 +988,14 @@ test('問いの文は 1 つのファイルから写したまま。組・話題�
   const PIN = { site: '169c4a9e6486e753', nico: '099190ab18ac9ea9', live: '2255a17a709033af', nicoj: '27ac7365d32cef11', livej: 'f75dffdbd4c2ece8', fic: 'd44b13e8bc256c3d', ref: 'd555d4542a1a21dd', fan: 'a6ae520a835edcb8' };
   assert.deepEqual(Object.keys(J.QUESTIONS_SETS_Q5).sort(), Object.keys(PIN).sort());
   for (const [k, v] of Object.entries(PIN)) assert.equal(await fp(J.QUESTIONS_SETS_Q5[k]), v, k);
-  assert.equal(await fp(J.TOPIC_QUESTIONS_T5), '75f7187c9c26c539');
-  assert.equal(await fp(J.PAGE_QUESTIONS), '9dbd18101705a0a3');
-  assert.equal(J.TOPIC_QUESTIONS_T5.spam.instructions.length, 889);
+  assert.equal(await fp(J.TOPIC_QUESTIONS_T6), '079ebec474e3ec61');
+  assert.equal(await fp(J.PAGE_QUESTIONS), 'ac1761791b211bc2');
+  assert.equal(J.TOPIC_QUESTIONS_T6.spam.instructions.length, 889);
   // 鍵の並び: 基本は attack・manip・wrap。チェック切の流れるコメントと配信のチャットだけ vp も。チェック入の組に vp は無い
   for (const k of ['site', 'fic', 'ref', 'fan', 'nicoj', 'livej']) assert.deepEqual(Object.keys(J.QUESTIONS_SETS_Q5[k]), ['attack', 'manip', 'wrap'], k);
   for (const k of ['nico', 'live']) assert.deepEqual(Object.keys(J.QUESTIONS_SETS_Q5[k]), ['attack', 'manip', 'wrap', 'vp'], k);
   assert.deepEqual(Object.keys(J.PAGE_QUESTIONS), ['reference', 'fiction', 'fandom', 'discussion', 'news']);
-  assert.deepEqual(Object.keys(J.TOPIC_QUESTIONS_T5), ['celeb', 'politics', 'social', 'conspiracy', 'lewd', 'lump', 'spam']);
+  assert.deepEqual(Object.keys(J.TOPIC_QUESTIONS_T6), ['celeb', 'politics', 'social', 'conspiracy', 'lewd', 'lump', 'spam']);
   // 中継の 3 問（q2）は変えない
   assert.equal(await fp(J.QUESTIONS), 'f51b7dda6f24f0c1');
 });
@@ -1087,7 +1094,7 @@ test('ページの種類（P）。決め方の順・依頼の形・ページご�
   assert.deepEqual([r.pt, r.kind, r.src], ['fandom', 'fan', 'new']);
   const body = JSON.parse(b.calls[0].init.body);
   assert.deepEqual(body.state, { url: 'https://wiki.example.org/boss', title: 'ボスの攻略', first_texts: '最初の文 / 二つ目' });
-  assert.equal(await fp(body.questions), '9dbd18101705a0a3');
+  assert.equal(await fp(body.questions), 'ac1761791b211bc2');
   r = await send({ type: 'pagetype', url: 'https://wiki.example.org/boss', title: 'ボスの攻略', first: '別の文' }); // 同じ URL は覚え書きから（1 ページに 1 回）
   assert.deepEqual([r.kind, r.src, b.calls.length], ['fan', 'bg', 1]);
   assert.deepEqual(await send({ type: 'pagetypeOf' }, { frameId: 3 }), { url: 'https://wiki.example.org/boss', pt: 'fandom', kind: 'fan' }); // 枠の中はトップの種類を受け取る
@@ -1263,4 +1270,53 @@ test('使うサイト: Steam のストアを既定の一覧の末尾に足した
   assert.ok(!globalThis.jevSites({ sites: [...OLD], siSeen: [...D] }).includes('store.steampowered.com')); // 見たうえで外した Steam は戻さない
   const twice = globalThis.jevSites({ sites: [...OLD, 'store.steampowered.com'] });
   assert.equal(twice.filter((h) => h === 'store.steampowered.com').length, 1); // 自分で足していた人に重ねない
+});
+
+// ページの種類の問いを変えたのに PAGE_VERSION を上げ忘れると、古い問いの答え（覚え書き）と混ざる
+test('ページの種類: 問いを変えたら版を上げる（p2 = fiction を fiction4 にした）。話題は t6（lump を lump3 にした）', async () => {
+  const J = await import('../jev.js');
+  const { createHash } = await import('node:crypto');
+  const fp = (o) => createHash('sha256').update(JSON.stringify(o)).digest('hex').slice(0, 16);
+  const PIN = { p1: '9dbd18101705a0a3', p2: 'ac1761791b211bc2' };
+  const h = fp(J.PAGE_QUESTIONS);
+  assert.equal(PIN[J.PAGE_VERSION], h, `ページの種類の問いが変わっています。PAGE_VERSION を上げて、PIN に '${h}' を足してください`);
+  assert.deepEqual([J.TOPIC_VERSION, J.PAGE_VERSION], ['t6', 'p2']);
+  assert.deepEqual(J.PAGE_KEYS, ['reference', 'fiction', 'fandom', 'discussion', 'news']);
+  // t5 → t6 で違うのは lump だけ、p1 → p2 で違うのは fiction だけ（ほかの問いの指紋は前の版と同じ）
+  assert.equal(fp(J.TOPIC_QUESTIONS.lump), '52d8454bd67e57d8');
+  assert.equal(fp(J.PAGE_QUESTIONS.fiction), 'b156a80ad97daa87');
+  assert.match(J.TOPIC_QUESTIONS.lump.instructions, /negative or belittling general claim/);
+  assert.match(J.TOPIC_QUESTIONS.lump.instructions, /Praise or a neutral or positive generalization does not count/);
+  assert.match(J.PAGE_QUESTIONS.fiction.instructions, /a ranking or list of novels or web fiction/);
+  // 覚え書きの鍵に版が入る（版が違えば、前の版の答えは使わない）
+  const bg = readFileSync(new URL('../background.js', import.meta.url), 'utf8');
+  assert.match(bg, /`T:\$\{TOPIC_VERSION\}`/);
+  assert.match(bg, /`P:\$\{PAGE_VERSION\}\\n/);
+});
+
+test('覚え書きは版の名前で分かれる: 前の版（話題 t5・ページの種類 p1）の答えは使わず聞き直し、今の版（t6・p2）の答えは使う', async () => {
+  const J = await import('../jev.js');
+  const key = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))).slice(0, 10)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const model = mergeSettings({}).model, text = '覚え書きの版の確かめ', url = 'https://example.org/story/1';
+  const base = { k: await key(`${globalThis.jevQvFor(true, 'site')}\n${model}\n${text}`), s: [0.01, 0.01, 0.01] };
+  const topicRow = (tv) => key(`T:${tv}\n${model}\n${text}`).then((k) => ({ k, s: J.TOPICS.map(() => 0.01) }));
+  const pageRow = (pv) => key(`P:${pv}\n${model}\n${url}`).then((k) => ({ k, s: J.PAGE_KEYS.map(() => 0.01) }));
+  const answer = (url0, init) => { const b = JSON.parse(init.body); return new Response(JSON.stringify({ model, answers: Object.fromEntries(Object.keys(b.questions).map((k) => [k, { type: 'noul', noul: 0.02 }])), usage: { input_tokens: 1 } }), { status: 200, headers: { 'content-type': 'application/json' } }); };
+  const settings = { consent: true, topics: { lump: 'hide' } };
+  // ページからの依頼（judge）は覚え書きを使う（「文で試す」は使わない）
+  // 前の版の鍵で覚えた答えしか無い: 話題もページの種類も聞き直す（基本の組は覚え書きのまま）
+  let b = await boot({ apiKey: 'sk-test', settings, responder: answer, idb: { rows: [base, await topicRow('t5'), await pageRow('p1')] } });
+  let r = await b.ask({ type: 'judge', text });
+  assert.equal(r.src, 'bg'); // 基本の組は覚え書きから
+  assert.equal(r.tsrc, 'new'); // 話題は聞き直した
+  await b.ask({ type: 'pagetype', url, title: 't', first: 'f' });
+  assert.equal(b.calls.length, 2);
+  assert.deepEqual(b.calls.map((c) => Object.keys(JSON.parse(c.init.body).questions).join(',')), [J.TOPICS.join(','), J.PAGE_KEYS.join(',')]);
+  // 今の版の鍵で覚えた答えがある: どちらも聞かない
+  b = await boot({ apiKey: 'sk-test', settings, responder: answer, idb: { rows: [base, await topicRow(J.TOPIC_VERSION), await pageRow(J.PAGE_VERSION)] } });
+  r = await b.ask({ type: 'judge', text });
+  assert.deepEqual([r.src, r.tsrc], ['bg', 'bg']);
+  const p = await b.ask({ type: 'pagetype', url, title: 't', first: 'f' });
+  assert.equal(p.src, 'bg');
+  assert.equal(b.calls.length, 0);
 });

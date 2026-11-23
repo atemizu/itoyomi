@@ -253,7 +253,7 @@
    }
   }
  },
- "TOPIC_VERSION": "t5",
+ "TOPIC_VERSION": "t6",
  "TOPICS": {
   "celeb": {
    "type": "noul",
@@ -277,14 +277,14 @@
   },
   "lump": {
    "type": "noul",
-   "instructions": "Does `post` talk about people as one lump by nationality, ethnicity, education, upbringing, gender, age or a similar category, making a general claim about what such people are like, even without insulting them? Talking about people or humans in general, \"everyone\", \"ordinary people\", the users or buyers of a product, or the viewers of a video does not count."
+   "instructions": "Does `post` make a negative or belittling general claim about what people of one nationality, ethnicity, education, upbringing, gender, age or a similar category are like (a stereotype that puts them down or mocks them, even if it is said lightly or as a joke)? Praise or a neutral or positive generalization does not count. Talking about people or humans in general, \"everyone\", \"ordinary people\", the users or buyers of a product, or the viewers of a video does not count. Only naming a group, speaking to it, or reporting what some of its members did or said (such as a headline about a country's players, a team or one person from a country) does not count. Telling about one's own life, feelings or experiences as a member of a group (such as growing up in a certain decade, or feeling out of place among people one's age), or cheering, thanking or praising particular people, does not count either."
   },
   "spam": {
    "type": "noul",
    "instructions": "Is `post` meaningless noise or flooding that no reader could take as a message, such as garbled or random characters, keyboard mashing, one word or sound repeated dozens of times, walls of emoji, or filler posted only to fill up or disrupt a thread? Answer no if `post` is a short conventional reaction or net slang that readers understand, such as laughter (\"ｗｗｗ\", \"草\", \"lol\"), applause (\"8888\"), or an abbreviation like \"ｋｗｓｋ\", even when it consists of repeated characters. Also answer no for a short transcription of a sound, scream, sung line or noise heard in a video (such as ｲ゛ｪ゛ｲ゛ｪ゛, ﾜﾁｮﾜﾁｮ, ﾆﾁﾆﾁ), a volume or timing marker, or an abbreviation a community understands (such as rkgk). A drawn-out cheer, scream or sound effect typed while watching (such as a long うおおお or ドドドド), a well-known keyboard-mash meme for panic, or a meme chant repeated a few times does not count either."
   }
  },
- "PAGE_VERSION": "p1",
+ "PAGE_VERSION": "p2",
  "PAGE": {
   "reference": {
    "type": "noul",
@@ -292,7 +292,7 @@
   },
   "fiction": {
    "type": "noul",
-   "instructions": "Is this web page the text of a story or creative work (a chapter of a novel or fan fiction, a script, song lyrics, a poem)? A list of stories, a review or a discussion about a story is not."
+   "instructions": "Is this web page the text of a story or creative work (a chapter of a novel or fan fiction, a script, song lyrics, a poem), a ranking or list of novels or web fiction that shows the stories' own titles and catchphrases, or a collection of comic captions or jokes (such as 大喜利 answers or captions written for a funny photo)? A list of news articles, headlines or blog posts, a review, or a discussion about a story is not."
   },
   "fandom": {
    "type": "noul",

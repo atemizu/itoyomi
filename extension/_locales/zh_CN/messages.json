@@ -392,12 +392,12 @@
   "description": "Topic row title (lewd) in the popup list."
  },
  "topic_lump": {
-  "message": "把人一概而论的话",
-  "description": "Short topic name (lump) used in scores and hidden labels."
+  "message": "一概而论地贬低某类人的话",
+  "description": "Short topic name (lump) used in scores and hidden labels. (t6: only generalizations that put down or mock a group; praise or neutral generalizations do not count.)"
  },
  "topicRow_lump": {
-  "message": "把人一概而论的话",
-  "description": "Topic row title (lump) in the popup list."
+  "message": "一概而论地贬低某类人的话",
+  "description": "Topic row title (lump) in the popup list. (t6: only generalizations that put down or mock a group; praise or neutral generalizations do not count.)"
  },
  "topic_spam": {
   "message": "捣乱、刷屏",

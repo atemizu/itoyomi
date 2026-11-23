@@ -392,12 +392,12 @@
   "description": "Topic row title (lewd) in the popup list."
  },
  "topic_lump": {
-  "message": "사람을 싸잡는 이야기",
-  "description": "Short topic name (lump) used in scores and hidden labels."
+  "message": "사람을 싸잡아 깎아내리는 이야기",
+  "description": "Short topic name (lump) used in scores and hidden labels. (t6: only generalizations that put down or mock a group; praise or neutral generalizations do not count.)"
  },
  "topicRow_lump": {
-  "message": "사람을 싸잡는 이야기",
-  "description": "Topic row title (lump) in the popup list."
+  "message": "사람을 싸잡아 깎아내리는 이야기",
+  "description": "Topic row title (lump) in the popup list. (t6: only generalizations that put down or mock a group; praise or neutral generalizations do not count.)"
  },
  "topic_spam": {
   "message": "어그로·도배",
