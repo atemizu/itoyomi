@@ -1236,13 +1236,16 @@ test('対応サイト: Reddit のコメントは本文の箱が何段か下で�
   assert.ok(m, 'Steam の規則');
   assert.equal(m[1], '#app_reviews_hash [role="list"] > div > [role="button"][tabindex]');
   assert.ok(!/\./.test(m[1]), 'クラス名を使わない');
-  // 本文: 区切りの線（hr）のすぐ前の箱から下りる。線が無い・リンクやボタンの中なら取らない
+  // 本文: 枠の中の最後の区切りの線（hr）のすぐ前の箱から下りる。線が無い・リンクやボタンの中なら取らない
   const f = c.slice(c.indexOf('const steamText'), c.indexOf('// skip = 拾わない投稿'));
-  assert.match(f, /el\.querySelector\('hr'\), box = hr && hr\.previousElementSibling/);
+  assert.match(f, /hrs = el\.querySelectorAll\('hr'\), hr = hrs\[hrs\.length - 1\], box = hr && hr\.previousElementSibling/);
   assert.match(f, /if \(!box \|\| box\.closest\('a,button'\)\) return '';/);
-  assert.match(f, /n \* 0\.9/);
+  // 下りるのは、文を直に持たない div から、文の 9 割以上（残りは 20 字まで）を持つ子の div へだけ（太字・引用の中へ下りて本人の文を落とさない）
+  assert.match(f, /e\.localName !== 'div' \|\| \[\.\.\.e\.childNodes\]\.some\(\(c\) => c\.nodeType === 3 && c\.data\.trim\(\)\)/);
+  assert.match(f, /c\.localName === 'div' && !c\.matches\('\[role="button"\]'\) && c\.textContent\.trim\(\)\.length >= n \* 0\.9/);
+  assert.match(f, /n - k\.textContent\.trim\(\)\.length > 20/);
   // ブラウザでの確かめの道具がある（本物には fixture と live で確かめる）
   const t = readFileSync(new URL('../tools/sites-check.mjs', import.meta.url), 'utf8');
-  for (const w of ['fixture', 'live', '127.0.0.1:9', 'store.steampowered.com', 'www.reddit.com']) assert.ok(t.includes(w), w);
+  for (const w of ['fixture', 'live', '127.0.0.1:9', 'store.steampowered.com', 'www.reddit.com', '--no-proxy-server']) assert.ok(t.includes(w), w);
   assert.ok(!/itoyomi-notes|browser-stress-bench|\/Users\//.test(t), '私的な道を入れない');
 });

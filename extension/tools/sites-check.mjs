@@ -2,7 +2,7 @@
 //   node tools/sites-check.mjs <ブラウザの実行ファイル> <新しい空のフォルダ> [fixture|live|all]
 //   例: node tools/sites-check.mjs "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" /tmp/itoyomi-check all
 // - フォルダは、試しのためだけの新しいプロファイルになる（空でないフォルダは使わない。ふだんのプロファイルを渡さないこと）。
-// - jev と中継のホストは 127.0.0.1:9 に向け、拡張機能の背景の fetch を偽の答えに替える（本物の jev には何も送らない）。
+// - プロキシは使わない（--no-proxy-server。プロキシ越しだとホストの向け先が効かない）。jev と中継のホストは 127.0.0.1:9 に向け、拡張機能の背景の fetch を偽の答えに替える（本物の jev には何も送らない）。
 //   偽の答えは、どの文も「攻撃的 0.9」（文に NOHIDE が入っていれば 0.05）。だから、拾って判定した投稿には目隠しの印（data-jevh）が付く。
 // - fixture: 手元の https の見本（下の FIXTURE。本物と同じ入れ子の形で、文は作りもの）を本物のホスト名に向けて開き、
 //   本文の取り方（投稿者・日付・「参考になりましたか」を入れない）と、返信を巻き込まないことを、きっちり確かめる。
@@ -10,7 +10,7 @@
 // 失敗があれば終了コード 1。openssl（見本の証明書を作る）と Node 22 以上が要る。
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:https';
-import { existsSync, readdirSync, mkdirSync, readFileSync, mkdtempSync } from 'node:fs';
+import { existsSync, readdirSync, mkdirSync, readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,7 +41,7 @@ class CDP {
 
 async function withBrowser(profile, port, rules, extra, fn) {
   const proc = spawn(bin, [`--user-data-dir=${profile}`, `--remote-debugging-port=${port}`, '--remote-allow-origins=*', '--no-first-run', '--no-default-browser-check', '--mute-audio',
-    `--host-resolver-rules=${rules}`, `--load-extension=${EXT}`, `--disable-extensions-except=${EXT}`, '--window-size=1400,1000', ...extra, 'about:blank'], { stdio: 'ignore' });
+    `--host-resolver-rules=${rules}`, '--no-proxy-server', `--load-extension=${EXT}`, `--disable-extensions-except=${EXT}`, '--window-size=1400,1000', ...extra, 'about:blank'], { stdio: 'ignore' });
   try {
     for (let i = 0; i < 400; i++) { try { await fetch(`http://127.0.0.1:${port}/json/version`); break; } catch { await sleep(50); } }
     const cdp = await CDP.open(port);
@@ -54,17 +54,19 @@ async function setup(cdp) { // 背景の fetch を偽の答えに替え、同意
   for (let i = 0; i < 200 && !sw; i++) { const t = (await targets(cdp)).find((x) => x.type === 'service_worker' && x.url.startsWith('chrome-extension://') && x.url.endsWith('/background.js')); if (t) { const s = await cdp.attach(t.targetId); try { await cdp.eval(s, 'chrome.runtime.id'); sw = s; } catch {} } if (!sw) await sleep(150); }
   if (!sw) throw new Error('拡張機能の背景が見つからない');
   await cdp.eval(sw, `(() => { const KEYS = ${JSON.stringify(KEYS)}, HOSTS = ${JSON.stringify([RELAY_HOST, API_HOST])};
-    globalThis.__chk = { n: 0, pages: 0, leak: 0, lens: [] }; const f0 = globalThis.__f0 || (globalThis.__f0 = globalThis.fetch);
+    globalThis.__chk = { n: 0, pages: 0, leak: 0, lens: [], nohide: 0, own: 0, after: 0 }; const f0 = globalThis.__f0 || (globalThis.__f0 = globalThis.fetch);
     globalThis.fetch = async (url, init) => { const u = new URL(String(url)); if (!HOSTS.includes(u.host)) return f0(url, init);
       const b = JSON.parse(init && init.body || '{}'), page = b.kind === 'page' || (b.state && typeof b.state === 'object' && 'url' in b.state);
       const text = typeof b.text === 'string' ? b.text : typeof b.state === 'string' ? b.state : (b.state && b.state.post) || '';
-      if (page) globalThis.__chk.pages++; else { globalThis.__chk.n++; globalThis.__chk.lens.push(text.length); (globalThis.__texts ||= []).push(text); if (/AUTHOR|DATELINE|HELPFULQ|MORELINK/.test(text)) globalThis.__chk.leak++; }
+      if (page) globalThis.__chk.pages++; else { globalThis.__chk.n++; globalThis.__chk.lens.push(text.length); (globalThis.__texts ||= []).push(text); if (/AUTHOR|DATELINE|HELPFULQ|MORELINK/.test(text)) globalThis.__chk.leak++;
+        if (/NOHIDE/.test(text)) globalThis.__chk.nohide++; if (/OWNTEXT/.test(text)) globalThis.__chk.own++; if (/HRAFTER/.test(text)) globalThis.__chk.after++; }
       const v = page || /NOHIDE/.test(text) ? 0.05 : 0.9;
       return new Response(JSON.stringify({ model: 'jev-latest', answers: Object.fromEntries(KEYS.map((k) => [k, { type: 'noul', noul: v }])), usage: { input_tokens: 10 } }), { status: 200, headers: { 'content-type': 'application/json' } }); };
     return chrome.storage.local.set({ settings: { consent: true, consentVer: globalThis.JEV_CONSENT_VER || 2, enabled: true } }); })()`);
   for (const t of (await targets(cdp)).filter((x) => x.type === 'page' && x.url.startsWith('chrome-extension://'))) await cdp.send('Target.closeTarget', { targetId: t.targetId });
   // 送った文に、投稿の枠の中の本文でない所（投稿者・日付など）の字が入っていた数（文は試しのブラウザの外へ出さない。数だけ返す）
-  const leaks = (bits) => cdp.eval(sw, `(() => { const B = ${JSON.stringify(bits)}; return (globalThis.__texts || []).filter((t) => B.some((b) => t.includes(b))).length; })()`);
+  // 空白の入り方は取り方で違うので、両方から空白を除いて照らす
+  const leaks = (bits) => cdp.eval(sw, `(() => { const W = (s) => s.replace(/\\s+/g, ''), B = ${JSON.stringify(bits)}.map(W); return (globalThis.__texts || []).map(W).filter((t) => B.some((b) => t.includes(b))).length; })()`);
   return { stats: () => cdp.eval(sw, 'globalThis.__chk'), leaks };
 }
 async function openPage(cdp, url) { const { targetId } = await cdp.send('Target.createTarget', { url }); const s = await cdp.attach(targetId); await cdp.send('Page.enable', {}, s); await cdp.send('Page.bringToFront', {}, s); return { targetId, s }; }
@@ -80,7 +82,7 @@ const COUNT_REDDIT = `(() => {
 })()`;
 // 本文でない所の字（これを試しのブラウザの中で、送った文と照らす。6 字以上のものだけ）
 const NOTBODY_STEAM = `(() => { const out = new Set(); const add = (e) => { const t = e && e.textContent.replace(/\\s+/g, ' ').trim(); if (t && t.length >= 6) out.add(t); };
-  for (const c of document.querySelectorAll('#app_reviews_hash [role="list"] > div > [role="button"][tabindex]')) { const hr = c.querySelector('hr'); if (!hr) continue;
+  for (const c of document.querySelectorAll('#app_reviews_hash [role="list"] > div > [role="button"][tabindex]')) { const hr = [...c.querySelectorAll('hr')].pop(); if (!hr) continue;
     for (const a of c.querySelectorAll('a[data-miniprofile]')) add(a); add(hr.nextElementSibling && hr.nextElementSibling.firstElementChild); add(hr.previousElementSibling && hr.previousElementSibling.previousElementSibling); }
   return [...out]; })()`;
 const NOTBODY_REDDIT = `[...new Set([...document.querySelectorAll('shreddit-comment[author]')].map((e) => e.getAttribute('author')).filter((a) => a && a.length >= 6 && !/^\\[deleted\\]$/.test(a)))]`;
@@ -88,12 +90,12 @@ const COUNT_STEAM = `(() => {
   const area = document.querySelector('#app_reviews_hash');
   const cards = area ? [...area.querySelectorAll('[role="list"] > div > [role="button"][tabindex]')] : [];
   const marked = cards.filter((e) => e.hasAttribute('data-jevh'));
-  const withBody = cards.filter((c) => { const hr = c.querySelector('hr'); return hr && hr.previousElementSibling; }).length;
+  const withBody = cards.filter((c) => { const hr = [...c.querySelectorAll('hr')].pop(); return hr && hr.previousElementSibling; }).length;
   const swallow = [...document.querySelectorAll('[data-jevh]')].filter((e) => cards.some((c) => c !== e && e.contains(c))).length;
   const generic = [...document.querySelectorAll('[data-jevh]')].filter((e) => !cards.includes(e) && cards.some((c) => c.contains(e))).length; // 枠の中の別の印（汎用検出が枠の中を拾った）
   const outside = [...document.querySelectorAll('[data-jevh]')].filter((e) => !area || !area.contains(e)).length;
   // 印の無い枠の本文の字数（短すぎて送らない文か、読み終える前に離れたか、の見当）
-  const unmarked = cards.filter((e) => !e.hasAttribute('data-jevh')).map((c) => { const hr = c.querySelector('hr'), b = hr && hr.previousElementSibling; return b ? b.textContent.trim().length : -1; });
+  const unmarked = cards.filter((e) => !e.hasAttribute('data-jevh')).map((c) => { const hr = [...c.querySelectorAll('hr')].pop(), b = hr && hr.previousElementSibling; return b ? b.textContent.trim().length : -1; });
   return { area: !!area, cards: cards.length, withBody, marked: marked.length, swallow, generic, outside, unmarked };
 })()`;
 
@@ -117,6 +119,8 @@ const FIXTURE = {
     ${steamCard(1, BODY('一件目。<br>改行のあとの行。').repeat(8), '<div>MORELINK もっと見る</div>')}
     ${steamCard(2, '神ゲー最高')}
     ${steamCard(3, BODY('三件目 NOHIDE。'))}
+    ${steamCard(4, 'OWNTEXT 自分の短い文。<b>' + BODY('太字で引いた長い文。').repeat(10) + '</b>')}
+    ${steamCard(5, BODY('区切りの前の段落。') + '<hr>HRAFTER ' + BODY('本文の中の線のあとの段落。'))}
    </div></div></body></html>`,
   '/r/test/comments/abc/x/': `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>sample thread</title></head><body>
   <shreddit-comment depth="0"><details open><summary>AUTHOR1</summary><div><div><div slot="comment"><p>${BODY('Comment one.')}</p></div></div>
@@ -131,9 +135,14 @@ const results = [];
 const check = (name, ok, info) => { results.push({ name, ok, info }); console.log(`${ok ? '✔' : '✖'} ${name} ${JSON.stringify(info)}`); };
 
 if (which === 'fixture' || which === 'all') {
+  // 見本の証明書（1 日だけ・試しのブラウザだけが受け入れる）。読んだらすぐ消す
   const tmp = mkdtempSync(join(tmpdir(), 'itoyomi-fixture-'));
-  execFileSync('openssl', ['req', '-x509', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:prime256v1', '-nodes', '-days', '1', '-subj', '/CN=fixture', '-keyout', join(tmp, 'k.pem'), '-out', join(tmp, 'c.pem')], { stdio: 'ignore' });
-  const srv = createServer({ key: readFileSync(join(tmp, 'k.pem')), cert: readFileSync(join(tmp, 'c.pem')) }, (req, res) => {
+  let key, cert;
+  try {
+    execFileSync('openssl', ['req', '-x509', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:prime256v1', '-nodes', '-days', '1', '-subj', '/CN=fixture', '-keyout', join(tmp, 'k.pem'), '-out', join(tmp, 'c.pem')], { stdio: 'ignore' });
+    key = readFileSync(join(tmp, 'k.pem')); cert = readFileSync(join(tmp, 'c.pem'));
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+  const srv = createServer({ key, cert }, (req, res) => {
     const p = new URL(req.url, 'https://x').pathname, html = FIXTURE[p];
     res.writeHead(html ? 200 : 404, { 'content-type': 'text/html; charset=utf-8' }); res.end(html || '');
   });
@@ -147,14 +156,15 @@ if (which === 'fixture' || which === 'all') {
       const one = await cdp.eval(st.s, `(() => { const c = [...document.querySelectorAll('#app_reviews_hash [role="list"] > div > [role="button"][tabindex]')]; return c.map((e) => e.hasAttribute('data-jevh')); })()`);
       const gen = sc.outside > 0;
       const s1 = await sw.stats();
-      check('見本の Steam: 3 件の枠を拾い、NOHIDE の 1 件のほかに印が付く', sc.cards === 3 && one.join() === 'true,true,false' && sc.swallow === 0 && sc.generic === 0, { ...sc, one });
+      check('見本の Steam: 5 件の枠を拾い、NOHIDE の 1 件（送ったうえで低い点）のほかに印が付く', sc.cards === 5 && one.join() === 'true,true,false,true,true' && s1.nohide === 1 && sc.swallow === 0 && sc.generic === 0, { ...sc, one, nohide: s1.nohide });
       check('見本の Steam: 投稿者・日付・参考になりましたか・もっと見るを本文に入れない', s1.leak === 0 && s1.n > 0, { sent: s1.n, leak: s1.leak });
+      check('見本の Steam: 太字が大半でも本人の短い文を落とさない。本文の中の線（hr）のあとも取る', s1.own === 1 && s1.after === 1, { own: s1.own, after: s1.after });
       check('見本の Steam: レビューの欄の外は、汎用検出で拾う', gen, { generic: gen });
       const rd = await openPage(cdp, 'https://www.reddit.com/r/test/comments/abc/x/'); await sleep(5000); await readThrough(cdp, rd.s, 3, 700); await sleep(2500);
       const rc = await cdp.eval(rd.s, COUNT_REDDIT);
       const marks = await cdp.eval(rd.s, `[...document.querySelectorAll('[slot="comment"]')].map((e) => e.hasAttribute('data-jevh'))`);
       const s2 = await sw.stats();
-      check('見本の Reddit: 何段か下の本文の箱も、直下の箱も拾い、返信を巻き込まない', rc.slots === 4 && marks.join() === 'true,true,true,false' && rc.swallow === 0 && rc.nested === 0 && rc.generic === 0, { ...rc, marks });
+      check('見本の Reddit: 何段か下の本文の箱も、直下の箱も拾い、返信を巻き込まない', rc.slots === 4 && marks.join() === 'true,true,true,false' && s2.nohide - s1.nohide === 1 && rc.swallow === 0 && rc.nested === 0 && rc.generic === 0, { ...rc, marks, nohide: s2.nohide - s1.nohide });
       check('見本の Reddit: 投稿者の名前を本文に入れない', s2.leak - s1.leak === 0 && s2.n - s1.n >= 3, { sent: s2.n - s1.n, leak: s2.leak - s1.leak });
     });
   } finally { srv.close(); }

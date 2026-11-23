@@ -53,17 +53,19 @@
   const threadsText = (el) => [...el.querySelectorAll('span[dir="auto"]:not([translate]):not(:has(time)) > span')]
     .filter((s) => !s.closest('a,[role="button"]')).map((s) => textOf(s)).filter(Boolean).join('\n');
   // Steam のレビュー: 1 件の枠（押せる部品 role="button"）の中で、区切りの線（hr）のすぐ前の箱が本文の箱（線のあとは「参考になりましたか」の欄、
-  // 前は日付・おすすめ・遊んだ時間・投稿者）。箱から、子が文のほとんど（9 割以上）を持つあいだ下り、いちばん内側の文のかたまりを取る
-  // （「もっと見る」のような短い字を入れない）。線が無い・箱がリンクやボタンの中なら取らない（投稿者の名前などを本文として送らない）。
-  // 機械で付いたクラス名は変わりやすいので使わない
+  // 前は日付・おすすめ・遊んだ時間・投稿者）。区切りの線は枠の中の最後の hr（本文の中の [hr] は、区切りより前にある）。
+  // 箱から、文を直に持たない div の中を、子の div が文のほとんど（9 割以上、残りは 20 字まで）を持つあいだだけ下り、
+  // その内側の文のかたまりを取る（長いレビューに付く「もっと見る」のような短い字を入れない。太字や引用の中へは下りないので、本人の文を落とさない）。
+  // 線が無い・箱がリンクやボタンの中なら取らない（投稿者の名前などを本文として送らない）。機械で付いたクラス名は変わりやすいので使わない
   const steamText = (el) => {
-    const hr = el.querySelector('hr'), box = hr && hr.previousElementSibling;
+    const hrs = el.querySelectorAll('hr'), hr = hrs[hrs.length - 1], box = hr && hr.previousElementSibling;
     if (!box || box.closest('a,button')) return '';
     let e = box;
     for (;;) {
+      if (e.localName !== 'div' || [...e.childNodes].some((c) => c.nodeType === 3 && c.data.trim())) break;
       const n = e.textContent.trim().length;
-      const k = n && [...e.children].find((c) => !c.matches('a,button,[role="button"]') && c.textContent.trim().length >= n * 0.9);
-      if (!k) break;
+      const k = n && [...e.children].find((c) => c.localName === 'div' && !c.matches('[role="button"]') && c.textContent.trim().length >= n * 0.9);
+      if (!k || n - k.textContent.trim().length > 20) break;
       e = k;
     }
     return textOf(e);
