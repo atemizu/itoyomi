@@ -655,6 +655,8 @@ test('ミュートの語と許可する語の当たりは 1 つの関数（ミ�
 
 test('background: 鍵を作ったあとにモデルが変わった答えは覚え書きに入れない。同じ経路でキーが替わっただけなら入れる', async () => {
   const hold = [];
+  // 答えが来るまで、出た依頼を返し続ける（忙しいときは、後ろの依頼が解放のあとに出るので、決まった時間では待たない）
+  const drain = async (p) => { let done = false; p.then(() => { done = true; }, () => { done = true; }); for (let i = 0; i < 500 && !done; i++) { while (hold.length) hold.shift()(); await new Promise((x) => setTimeout(x, 10)); } return p; };
   const b = await boot({ apiKey: 'k', responder: (url, init) => new Promise((res) => hold.push(() => { lastReq = { url, init }; res(ok()); })), settings: { consent: true } });
   const first = Array.from({ length: 6 }, (_, i) => b.ask({ type: 'judge', text: `埋める ${i}` }));
   await new Promise((x) => setTimeout(x, 10));
@@ -664,14 +666,14 @@ test('background: 鍵を作ったあとにモデルが変わった答えは覚�
   b.setSettings({ consent: true, model: 'jev-other' }); // 順番待ちのあいだにモデルを変える
   hold.shift()(); await new Promise((x) => setTimeout(x, 10));
   while (hold.length) hold.shift()();
-  await seventh; await Promise.all(first);
+  await drain(seventh); await drain(Promise.all(first));
   b.setSettings({ consent: true }); // モデルを戻す
   const again = b.ask({ type: 'judge', text: 'モデルの確かめ' });
   let done = false; again.then(() => { done = true; });
   for (let i = 0; i < 300 && !done; i++) { while (hold.length) hold.shift()(); await new Promise((x) => setTimeout(x, 10)); } // 答えが来るまで、出た依頼を返し続ける（10 ms と決め打ちすると、重いときに止まる）
   assert.equal((await again).src, 'new'); // 別のモデルの答えは、元のモデルの鍵に入っていない
   // 同じ経路・同じモデルでキーだけ替わったら、覚え書きに入れる（順番待ちのあいだにキーを替える）
-  await eighth;
+  await drain(eighth);
   const fill = Array.from({ length: 6 }, (_, i) => b.ask({ type: 'judge', text: `埋め直し ${i}` }));
   await new Promise((x) => setTimeout(x, 10));
   assert.equal(hold.length, 6);
@@ -680,7 +682,7 @@ test('background: 鍵を作ったあとにモデルが変わった答えは覚�
   b.setKey('k2');
   hold.shift()(); await new Promise((x) => setTimeout(x, 10));
   while (hold.length) hold.shift()();
-  await ninth; await Promise.all(fill);
+  await drain(ninth); await drain(Promise.all(fill));
   assert.equal((await b.ask({ type: 'judge', text: 'キーの替わり' })).src, 'bg');
 });
 
@@ -1337,6 +1339,11 @@ test('カクヨム: 各話の本文は空行までのかたまりを作品の本
   assert.match(f, /p\.classList\.contains\('blank'\) \|\| !p\.textContent\.trim\(\)/);
   assert.match(f, /if \(cur\.length && len \+ n > KAKU_MAX\) flush\(\);/);
   assert.match(f, /setAttribute\('data-jevhead', ''\)/);
+  // 同じ回の読み取りのうちは、本文全体を数え直さない（行ごとに数えると、長い話で重くなる）
+  assert.match(f, /if \(m && m\.gen === kakuGen\) return m\.map\.get\(el\) \|\| '';/);
+  assert.match(c, /function scanSite\(\) \{\n\s+if \(!site \|\| !active\(\)\) return;\n\s+kakuGen\+\+;/);
+  // 同じ文の依頼がもう出ている行は、送る速さの枠を使わない（かたまりの行の数だけ遅くならない）
+  assert.match(c, /const dup = pending\.has\(ckey\(st\.text, kindOf\(st\.opt\)\)\);\n\s+if \(!dup\) \{ if \(tokens < 1\) \{ waiting = true; continue; \} tokens -= 1; \}/);
   // たたんだとき、かたまりの 2 行目からは札を出さない。押すと同じ文の隣の行も開く
   const css = readFileSync(new URL('../content.css', import.meta.url), 'utf8');
   assert.match(css, /\.widget-episodeBody > p\[data-jevh="collapse"\]:not\(\[data-jevhead\]\) \{ display: none !important; \}/);
@@ -1347,7 +1354,7 @@ test('カクヨム: 各話の本文は空行までのかたまりを作品の本
 
 test('1 日の上限の欄: 区切りつき・全角の数も読む。読めない値は null（黙って既定に戻さない）。ポップアップは前の値のまま「数で入れてください」と出し、保存したら欄に書き戻す', () => {
   const f = globalThis.jevParseLimit;
-  const want = { '20,000': 20000, '２０，０００': 20000, '5.000': 5000, '5 000': 5000, abc: null, '20000': 20000, ' 300 ': 300, '1_000': 1000, "1'000": 1000, '1,00,000': 100000, '5 000': 5000, '１２３４５': 12345,
+  const want = { '20,000': 20000, '２０，０００': 20000, '２０、０００': 20000, '５。０００': 5000, '5.000': 5000, '5 000': 5000, abc: null, '20000': 20000, ' 300 ': 300, '1_000': 1000, "1'000": 1000, '1,00,000': 100000, '5 000': 5000, '１２３４５': 12345,
     '5.5': null, '12,34': null, '0': null, '-5': null, '': null, '20000件': null, ['9'.repeat(20)]: null, '1e4': null, '0x10': null };
   for (const [v, n] of Object.entries(want)) assert.equal(f(v), n, JSON.stringify(v));
   assert.equal(f(undefined), null);

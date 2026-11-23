@@ -104,10 +104,10 @@ globalThis.jevExclude = (s) => {
 };
 
 // 1 日の上限の欄の読み方: 整数だけ。全角の数字・区切りは半角にそろえ、数字のあいだの , . 空白 _ ' は桁の区切りとして読む
-// （20,000・２０，０００・5.000・5 000 = 5000）。区切りは 3 桁ごと（インド式の 2 桁ごとも）のときだけ。読めない値（abc・5.5・空・0 以下）は null
+// （20,000・２０，０００・２０、０００・5.000・5 000 = 5000）。区切りは 3 桁ごと（インド式の 2 桁ごとも）のときだけ。読めない値（abc・5.5・空・0 以下）は null
 globalThis.jevParseLimit = (v) => {
   const t = String(v ?? '').normalize('NFKC').trim();
-  const sep = "[,.\\s_'\u2019]";
+  const sep = "[,.\\s_'\u2019\u3001\u3002]"; // 、。= 日本語入力のままの , .
   if (!/^\d+$/.test(t) && !new RegExp(`^\\d{1,3}(?:${sep}\\d{3})+$`).test(t) && !new RegExp(`^\\d{1,2}(?:${sep}\\d{2})*${sep}\\d{3}$`).test(t)) return null;
   const n = Number(t.replace(/\D/g, ''));
   return Number.isSafeInteger(n) && n >= 1 ? n : null;

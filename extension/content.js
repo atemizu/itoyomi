@@ -75,13 +75,16 @@
   // かたまりの行は、どれも同じ文を持つ（答えは 1 回で、行ごとに隠す）。空行の無い長いかたまりは KAKU_MAX 字で区切る。
   // かたまりの先頭の行に data-jevhead を付け、たたんだときの札はそこにだけ出す（content.css）。押すと同じかたまりの行が全部開く
   const KAKU_MAX = 800, kakuMemo = new WeakMap();
+  let kakuGen = 0; // 読み取りの回（scanSite・quick が上げる）。同じ回のうちは、本文が変わったかを確かめ直さない（行ごとに本文全体を数えない）
   const kakuBlank = (p) => p.localName !== 'p' || p.classList.contains('blank') || !p.textContent.trim();
   function kakuyomuText(el) {
     const body = el.parentElement;
     if (!body) return '';
-    const sig = `${body.childElementCount}:${body.textContent.length}`;
     let m = kakuMemo.get(body);
-    if (!m || m.sig !== sig) {
+    if (m && m.gen === kakuGen) return m.map.get(el) || '';
+    const sig = `${body.childElementCount}:${body.textContent.length}`;
+    if (m && m.sig === sig) { m.gen = kakuGen; return m.map.get(el) || ''; }
+    {
       const map = new Map();
       let cur = [], len = 0;
       const flush = () => {
@@ -97,7 +100,7 @@
         cur.push(p); len += n;
       }
       flush();
-      m = { sig, map }; kakuMemo.set(body, m);
+      m = { sig, map, gen: kakuGen }; kakuMemo.set(body, m);
     }
     return m.map.get(el) || '';
   }
@@ -426,8 +429,10 @@
       if (!st || !el.isConnected || st.sent) { due.delete(el); continue; }
       if (!allowed(st)) continue; // 設定が戻れば refresh() が回し直す
       if (ptw && !st.opt.live && !st.opt.fic) { waiting = true; if (isTop && pt.state === 'idle' && t <= now && !document.prerendering) startPt(); continue; } // ページの種類を待つ（ふつうの行だけ。先読みのあいだは聞かない）
-      if (t > now || tokens < 1) { waiting = true; continue; }
-      tokens -= 1;
+      if (t > now) { waiting = true; continue; }
+      // 同じ文の依頼がもう出ている（カクヨムの本文のかたまりの行など）: 送りはしないので、送る速さの枠を使わない
+      const dup = pending.has(ckey(st.text, kindOf(st.opt)));
+      if (!dup) { if (tokens < 1) { waiting = true; continue; } tokens -= 1; }
       due.delete(el); io.unobserve(el);
       request(el);
     }
@@ -559,6 +564,7 @@
   }
   function scanSite() {
     if (!site || !active()) return;
+    kakuGen++;
     for (const r of site.rules) {
       let list;
       try { list = document.querySelectorAll(r.post); } catch { continue; }
@@ -572,6 +578,7 @@
   // 答えを覚えている投稿が描き直されたときは、描画の前にその場で隠す（一瞬見える、を避ける）
   function quick(recs) {
     if (!scoreCache.size || !postSel || !active()) return;
+    kakuGen++;
     const els = new Set();
     for (const rec of recs) {
       if (els.size > 60) break;

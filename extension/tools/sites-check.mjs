@@ -253,8 +253,8 @@ if (which === 'live' || which === 'all') {
     const kr = await openPage(cdp, 'https://kakuyomu.jp/rankings/all/daily'); await sleep(7000); await readThrough(cdp, kr.s, 4, 900); await sleep(3000);
     const r0 = await sw.stats(), rm = await cdp.eval(kr.s, `document.querySelectorAll('[data-jevh]').length`);
     check('本物のカクヨムのランキング: 汎用検出で拾い、ページの種類を 1 回聞く', rm > 0 && r0.pages - rb.pages === 1, { marked: rm, pages: r0.pages - rb.pages });
-    const works = await cdp.eval(kr.s, `[...new Set([...document.querySelectorAll('a[href*="/works/"]')].map((a) => (a.href.match(/^https:\\/\\/kakuyomu\\.jp\\/works\\/\\d+/) || [])[0]).filter(Boolean))].slice(0, 8)`);
-    let done = 0;
+    const works = await cdp.eval(kr.s, `[...new Set([...document.querySelectorAll('a[href*="/works/"]')].map((a) => (a.href.match(/^https:\\/\\/kakuyomu\\.jp\\/works\\/\\d+/) || [])[0]).filter(Boolean))].slice(0, 10)`);
+    let done = 0, cheered = 0;
     for (const w of works) {
       if (done >= 2) break;
       await cdp.send('Page.navigate', { url: w }, kr.s); await sleep(5000);
@@ -263,19 +263,23 @@ if (which === 'live' || which === 'all') {
       const b0 = await sw.stats();
       await cdp.send('Page.navigate', { url: ep }, kr.s); await sleep(6000);
       await readThrough(cdp, kr.s, 30, 900);
-      const cc = Number(await cdp.eval(kr.s, `(document.querySelector('#episodeFooter-action-cheerCommentsButton-commentCount-count') || {}).textContent || '0'`)) || 0;
+      // 応援コメントの数（数字だけ読む）。数の要素が無ければ、ページの形が変わったので失敗にする
+      const ccRaw = await cdp.eval(kr.s, `(() => { const e = document.querySelector('#episodeFooter-action-cheerCommentsButton-commentCount-count'); return e ? e.textContent.replace(/\\D/g, '') : null; })()`);
+      const cc = ccRaw === null ? -1 : Number(ccRaw) || 0;
       if (cc > 0) { await cdp.eval(kr.s, `(document.querySelector('#episodeFooter-action-cheerCommentsButton') || { click() {} }).click(); 1`); await sleep(4000);
         await cdp.eval(kr.s, `(document.querySelector('.widget-cheerCommentList') || document.body).scrollIntoView({ block: 'start' }); 1`); await sleep(1500); await readThrough(cdp, kr.s, 6, 1200); }
       await sleep(3000);
       const c = await cdp.eval(kr.s, COUNT_KAKU), b1 = await sw.stats();
       const d = (k) => ((b1.sets[k] || 0) - (b0.sets[k] || 0));
       c.sentFic = d('fic'); c.sentSite = d('site'); c.pageReq = b1.pages - b0.pages; c.cheerCount = cc;
+      const cheerOk = cc > 0 && c.cheers > 0 && c.cheersMarked > 0 && c.sentSite > 0;
+      if (cheerOk) cheered++;
       delete c.marks;
       check(`本物のカクヨムの各話 ${done + 1}: 本文に印（作品の本文の組）。応援コメントに印（ふつうの組）。ページの種類は聞かない`,
-        c.lines > 0 && c.marked > 0 && c.heads > 0 && c.sentFic > 0 && c.pageReq === 0 && c.genericInBody === 0 && (cc === 0 || (c.cheers > 0 && c.cheersMarked > 0 && c.sentSite > 0)), c);
+        c.lines > 0 && c.marked > 0 && c.heads > 0 && c.sentFic > 0 && c.pageReq === 0 && c.genericInBody === 0 && cc >= 0 && (cc === 0 || cheerOk), c);
       done++;
     }
-    check('本物のカクヨム: 各話のページを 2 つ確かめた', done === 2, { done });
+    check('本物のカクヨム: 各話のページを 2 つ確かめ、そのうち応援コメントのある話で、コメントに印が付いた', done === 2 && cheered >= 1, { done, cheered });
     const s = await sw.stats();
     console.log('偽の jev に届いた依頼:', JSON.stringify({ texts: s.n, pages: s.pages }));
   });
