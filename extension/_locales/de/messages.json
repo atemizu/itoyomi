@@ -705,7 +705,7 @@
   "message": "Tageslimit"
  },
  "p_limitBad": {
-  "message": "Gib eine ganze Zahl ein (z. B. 20000). Das Limit wurde nicht geändert.",
+  "message": "Geben Sie eine ganze Zahl ein (z. B. 20000). Das Limit wurde nicht geändert.",
   "description": "Shown under the daily limit field when the typed value cannot be read as a whole number. The saved limit stays as it was."
  },
  "p_unit": {
@@ -805,19 +805,19 @@
   "description": "$1 = threshold percent. Appended (keep the leading space). \"攻撃的な文を隠す\" = topicModeShort_strict."
  },
  "p_limitCapped_one": {
-  "message": "Im kostenlosen Kontingent stoppt die Erweiterung bei $1 Anfrage pro Tag (du kannst weniger einstellen; das Relay zählt sein Limit nach Kosten und kann früher stoppen; mit deinem eigenen Schlüssel sind es $2).",
+  "message": "Im Gratiskontingent stoppt die Erweiterung bei $1 Anfrage pro Tag (Sie können weniger einstellen; der Relay-Server zählt sein Limit nach Kosten und kann früher stoppen; mit eigenem Schlüssel sind es $2).",
   "description": "$1 = free-tier daily cap, $2 = the user's own limit."
  },
  "p_limitCapped_other": {
-  "message": "Im kostenlosen Kontingent stoppt die Erweiterung bei $1 Anfragen pro Tag (du kannst weniger einstellen; das Relay zählt sein Limit nach Kosten und kann früher stoppen; mit deinem eigenen Schlüssel sind es $2).",
+  "message": "Im Gratiskontingent stoppt die Erweiterung bei $1 Anfragen pro Tag (Sie können weniger einstellen; der Relay-Server zählt sein Limit nach Kosten und kann früher stoppen; mit eigenem Schlüssel sind es $2).",
   "description": "$1 = free-tier daily cap, $2 = the user's own limit."
  },
  "p_limitFree_one": {
-  "message": "Im kostenlosen Kontingent stoppt die Erweiterung bei $1 Anfrage pro Tag (das Relay zählt sein Limit nach Kosten; bei vielen langen Texten kann es früher stoppen).",
+  "message": "Im Gratiskontingent stoppt die Erweiterung bei $1 Anfrage pro Tag (der Relay-Server zählt sein Limit nach Kosten; bei vielen langen Texten kann er früher stoppen).",
   "description": "$1 = free-tier daily cap."
  },
  "p_limitFree_other": {
-  "message": "Im kostenlosen Kontingent stoppt die Erweiterung bei $1 Anfragen pro Tag (das Relay zählt sein Limit nach Kosten; bei vielen langen Texten kann es früher stoppen).",
+  "message": "Im Gratiskontingent stoppt die Erweiterung bei $1 Anfragen pro Tag (der Relay-Server zählt sein Limit nach Kosten; bei vielen langen Texten kann er früher stoppen).",
   "description": "$1 = free-tier daily cap."
  },
  "p_topicHelp": {
