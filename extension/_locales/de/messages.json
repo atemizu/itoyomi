@@ -704,6 +704,10 @@
  "p_dailyLimit": {
   "message": "Tageslimit"
  },
+ "p_limitBad": {
+  "message": "Gib eine ganze Zahl ein (z. B. 20000). Das Limit wurde nicht geändert.",
+  "description": "Shown under the daily limit field when the typed value cannot be read as a whole number. The saved limit stays as it was."
+ },
  "p_unit": {
   "message": "Anfragen",
   "description": "Unit after the daily limit number field (requests)."

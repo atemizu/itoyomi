@@ -70,6 +70,37 @@
     }
     return textOf(e);
   };
+  // カクヨムの各話の本文: 1 行が 1 つの p で、空行は p.blank（か中身の無い p）。空行で区切ったかたまりを 1 件にする
+  // （作品の本文の問い F1 は「1 段落」を前提にしているので、1 行ずつでなく空行までのまとまりで聞く。依頼の数も減る）。
+  // かたまりの行は、どれも同じ文を持つ（答えは 1 回で、行ごとに隠す）。空行の無い長いかたまりは KAKU_MAX 字で区切る。
+  // かたまりの先頭の行に data-jevhead を付け、たたんだときの札はそこにだけ出す（content.css）。押すと同じかたまりの行が全部開く
+  const KAKU_MAX = 800, kakuMemo = new WeakMap();
+  const kakuBlank = (p) => p.localName !== 'p' || p.classList.contains('blank') || !p.textContent.trim();
+  function kakuyomuText(el) {
+    const body = el.parentElement;
+    if (!body) return '';
+    const sig = `${body.childElementCount}:${body.textContent.length}`;
+    let m = kakuMemo.get(body);
+    if (!m || m.sig !== sig) {
+      const map = new Map();
+      let cur = [], len = 0;
+      const flush = () => {
+        if (!cur.length) return;
+        const text = cur.map((p) => textOf(p)).join('\n');
+        cur.forEach((p, i) => { map.set(p, text); if (i === 0) { if (!p.hasAttribute('data-jevhead')) p.setAttribute('data-jevhead', ''); } else if (p.hasAttribute('data-jevhead')) p.removeAttribute('data-jevhead'); });
+        cur = []; len = 0;
+      };
+      for (const p of body.children) {
+        if (kakuBlank(p)) { flush(); continue; }
+        const n = p.textContent.length;
+        if (cur.length && len + n > KAKU_MAX) flush();
+        cur.push(p); len += n;
+      }
+      flush();
+      m = { sig, map }; kakuMemo.set(body, m);
+    }
+    return m.map.get(el) || '';
+  }
   // skip = 拾わない投稿。ダイレクト（宛先の人だけに見える）の投稿・返信と、ダイレクトの一覧の行。
   // Mastodon は公開範囲をクラス（status-direct・status__wrapper-direct・detailed-status-direct）に出す。投稿の要素の外側か内側にあれば拾わない
   const MASTODON = [
@@ -113,6 +144,12 @@
     { host: /^news\.ycombinator\.com$/, rules: [{ post: 'tr.athing.comtr td.default', text: '.commtext' }, { post: 'table.fatitem', text: '.toptext' }] },
     { host: /(^|\.)threads\.(com|net)$/, rules: [{ post: 'div[data-pressable-container]', textFn: threadsText }] },
     { host: /^togetter\.com$/, rules: [{ post: 'div.list_box.type_tweet', text: 'p.tweet' }], generic: true },
+    // カクヨム: 各話の本文（作品の本文の組 q5f）と、応援コメント・作者の返事（ふつうの組）。各話のページは、本文の入れ物（#content）の
+    // クラス名に sidebar の語があり、汎用検出が中ごと飛ばすので規則で拾う。ランキング・作品のページ・レビューは汎用検出のまま
+    { host: /^kakuyomu\.jp$/, rules: [
+      { post: '.widget-episodeBody > p:not(.blank)', textFn: kakuyomuText, fic: true },
+      { post: '.widget-cheerComment-body', text: 'p:not(.widget-cheerComment-buttons)' },
+    ], generic: true },
     // Steam のストアのゲームのページ: レビューの欄の 1 件ずつ（汎用検出は押せる部品の中を飛ばすので、規則で拾う）。ほかの所は汎用検出のまま
     { host: /^store\.steampowered\.com$/, rules: [{ post: '#app_reviews_hash [role="list"] > div > [role="button"][tabindex]', textFn: steamText }], generic: true },
   ];
@@ -456,10 +493,10 @@
   let framePt = null; // 枠の中: トップの種類 { kind, pt, ps }
   let frameUntil = 0; // 枠の中: トップの種類をここまで待つ（背景がまだ持っていないとき）
   // 作品の本文の規則があるホスト（AO3）では、ページの種類を聞かない: 規則が先で、本文の外（前書き・あとがき・読者のコメント）はふつうの問い（査読の直し）
-  const ptOn = () => !incognito && active() && !ficBody;
+  const ptOn = () => !incognito && active() && !ficBodyNow();
   const ptUrl = () => pageUrl().slice(0, 300);
   function pageKind() {
-    if (ficBody) return 'site';
+    if (ficBodyNow()) return 'site';
     if (!isTop) return framePt ? globalThis.jevKind(framePt.kind) : 'site';
     return ptOn() && pt.state === 'done' && pt.url === ptUrl() ? globalThis.jevKind(pt.kind) : 'site';
   }
@@ -573,10 +610,14 @@
   const GENERIC_OPT = { generic: true };
   // F1: 作品の本文だと規則で分かる所（AO3 の章の本文）。汎用検出のかたまりのうち、本文の中にあるものだけ作品の本文の組で聞く（測ったのと同じ単位）。
   // 章の頭の概要・前書き・章の終わりのあとがき・読者のコメントは作者や読者の言葉なので外す（ページの種類より規則が先）
-  const FIC_BODY = [{ host: /(^|\.)archiveofourown\.org$/, body: '#chapters > div.userstuff, #chapters div.userstuff.module[role="article"]', not: '.preface, #summary, #notes, .end.notes, .notes, #comments_placeholder, #feedback' }];
-  const ficBody = FIC_BODY.find((f) => f.host.test(host)) || null;
+  // path があるものは、その道のページだけ（カクヨムは各話のページだけ。ランキングなどはページの種類で決める）。本文はカクヨムでは規則（fic: true）で拾う
+  const FIC_BODY = [
+    { host: /(^|\.)archiveofourown\.org$/, body: '#chapters > div.userstuff, #chapters div.userstuff.module[role="article"]', not: '.preface, #summary, #notes, .end.notes, .notes, #comments_placeholder, #feedback' },
+    { host: /^kakuyomu\.jp$/, path: /^\/works\/[^/]+\/episodes\/[^/]+/, body: '.widget-episodeBody', not: '.widget-cheerComment, #episodeFooter' },
+  ];
+  const ficBodyNow = () => FIC_BODY.find((f) => f.host.test(host) && (!f.path || f.path.test(location.pathname))) || null;
   const GENERIC_FIC_OPT = { generic: true, fic: true };
-  const inFic = (el) => { try { return !!ficBody && !!el.closest(ficBody.body) && !el.closest(ficBody.not); } catch { return false; } };
+  const inFic = (el) => { try { const f = ficBodyNow(); return !!f && !!el.closest(f.body) && !el.closest(f.not); } catch { return false; } };
   // 打っている最中の文（とその写し = プレビュー）は送らない。打った欄を覚えておき、欄の今の値と照らす（時間では切らない）
   const fieldVal = (f) => (typeof f.value === 'string' ? f.value : f.isContentEditable ? f.textContent : '');
   const drafts = new Map(); // 打った欄 -> [今の値, その字と数字]（値が変わったときだけ作り直す）
@@ -863,6 +904,8 @@
     const st = state.get(el);
     if (st) revealed.add(st.text);
     apply(el);
+    // 同じ文を持つ隣の行（カクヨムの本文のかたまり）も一緒に開く
+    if (st && el.parentElement) for (const sib of el.parentElement.children) { const s2 = sib !== el && state.get(sib); if (s2 && s2.text === st.text) apply(sib); }
     if (site && site.nico && isTop) nicoPostBlock();
   }, true);
 
@@ -877,7 +920,7 @@
     for (const k of ['label_mute', 'label_jev', 'label_topicHide', 'label_topicStrict', 'pluralLocale']) globalThis.jevT(k);
     for (const [qv, q] of Object.entries(globalThis.JEV_QSETS)) for (const k of q.keys) globalThis.jevCatName(qv, k);
     for (const [k] of globalThis.JEV_TOPICS) globalThis.jevTopicLabel(k);
-    if (!isTop && !ficBody) { frameUntil = Date.now() + PT_WAIT; send({ type: 'pagetypeOf' }).then((r) => { if (r && r.kind && !framePt) { framePt = { kind: r.kind, pt: r.pt, ps: null }; syncKinds(); } kick(); }); }
+    if (!isTop && !ficBodyNow()) { frameUntil = Date.now() + PT_WAIT; send({ type: 'pagetypeOf' }).then((r) => { if (r && r.kind && !framePt) { framePt = { kind: r.kind, pt: r.pt, ps: null }; syncKinds(); } kick(); }); }
     booted = true; announce(true);
   });
   chrome.storage.onChanged.addListener((ch, area) => {

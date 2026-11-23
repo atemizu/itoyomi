@@ -10,6 +10,8 @@
 [data-jevh="collapse"][data-jevc]::before { padding: 2px 10px !important; font-size: 11px !important; }
 
 /* サイト別の後始末（跡形なく消すとき、殻や見出しが残らないように） */
+/* カクヨムの本文: かたまりの 2 行目からは、たたんでも札を出さない（札はかたまりの先頭の行だけ。押すとかたまりの行が全部開く） */
+.widget-episodeBody > p[data-jevh="collapse"]:not([data-jevhead]) { display: none !important; }
 shreddit-comment:has(> [slot="comment"][data-jevh="remove"]) > :not(shreddit-comment):not([slot^="children"]) { display: none !important; }
 dt:has(+ dd[data-jevh="remove"]), dd.st-bbs_resbody[data-jevh="remove"] + dd.res_reaction { display: none !important; }
 tr.athing.comtr:has(td.default[data-jevh="remove"]) { display: none !important; }

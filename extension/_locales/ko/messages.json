@@ -704,6 +704,10 @@
  "p_dailyLimit": {
   "message": "하루 한도"
  },
+ "p_limitBad": {
+  "message": "정수로 입력해 주세요(예: 20000). 한도는 이전 값 그대로입니다.",
+  "description": "Shown under the daily limit field when the typed value cannot be read as a whole number. The saved limit stays as it was."
+ },
  "p_unit": {
   "message": "건",
   "description": "Unit after the daily limit number field (requests)."

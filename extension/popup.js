@@ -163,10 +163,23 @@ $('model').oninput = (e) => later('model', () => { const v = e.target.value.trim
 $('model').onchange = (e) => now('model') || save({ model: e.target.value.trim() || DEFAULTS.model }).then(show);
 $('threshold').oninput = (e) => { save({ threshold: Number(e.target.value), thUser: true }); $('thv').textContent = `${Math.round(e.target.value * 100)}%`; };
 $('mode').onchange = (e) => save({ mode: e.target.value });
-const limitOf = (v) => { const n = Math.floor(Number(v)); return v.trim() !== '' && Number.isFinite(n) && n > 0 ? n : DEFAULTS.dailyLimit; };
-const keepLimit = (v) => freeTier && limitOf(v) >= RELAY_DAILY_CAP && settings.dailyLimit >= RELAY_DAILY_CAP; // 無料枠で上限以上を打った: 自分のキー用に取ってある数は変えない
-$('dailyLimit').oninput = (e) => later('limit', () => { if (e.target.value.trim() && !keepLimit(e.target.value)) save({ dailyLimit: limitOf(e.target.value) }); });
-$('dailyLimit').onchange = (e) => now('limit') || (keepLimit(e.target.value) ? Promise.resolve() : save({ dailyLimit: limitOf(e.target.value) })).then(show);
+// 1 日の上限: 読めない値は保存せず、前の値のまま欄の下に「数で入れてください」と出す（黙って既定に戻さない）。
+// 打ち終えたら（change）、読んだ数を欄に書き戻す（20,000 → 20000。何件になったかが見える）
+const keepLimit = (n) => freeTier && n >= RELAY_DAILY_CAP && settings.dailyLimit >= RELAY_DAILY_CAP; // 無料枠で上限以上を打った: 自分のキー用に取ってある数は変えない
+const limitBad = (bad) => { $('limitBad').hidden = !bad; };
+$('dailyLimit').oninput = (e) => later('limit', () => {
+  if (!e.target.value.trim()) { limitBad(false); return; } // 消しただけ（打ちかけ）: 何もしない
+  const n = globalThis.jevParseLimit(e.target.value);
+  limitBad(n === null);
+  if (n !== null && !keepLimit(n)) save({ dailyLimit: n });
+});
+$('dailyLimit').onchange = (e) => {
+  now('limit');
+  const n = globalThis.jevParseLimit(e.target.value);
+  limitBad(n === null);
+  const done = n === null || keepLimit(n) ? Promise.resolve() : save({ dailyLimit: n });
+  return done.then(() => { e.target.value = ''; e.target.blur(); show(); }); // 欄を空にしてから出し直す: 今の上限（読んだ数・前の値）が入る
+};
 $('generic').onchange = (e) => save({ generic: e.target.checked });
 $('nicoDanmaku').onchange = (e) => save({ nicoDanmaku: e.target.checked });
 $('joke').onchange = (e) => save({ joke: e.target.checked });

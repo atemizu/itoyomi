@@ -704,6 +704,10 @@
  "p_dailyLimit": {
   "message": "每日上限"
  },
+ "p_limitBad": {
+  "message": "请输入整数（例如 20000）。上限保持不变。",
+  "description": "Shown under the daily limit field when the typed value cannot be read as a whole number. The saved limit stays as it was."
+ },
  "p_unit": {
   "message": "条",
   "description": "Unit after the daily limit number field (requests)."

@@ -1,5 +1,5 @@
 // 対応サイトの規則（Reddit のコメント・Steam のレビュー）が、ページの形の変化で外れていないかを、ブラウザで確かめる。
-//   node tools/sites-check.mjs <ブラウザの実行ファイル> <新しい空のフォルダ> [fixture|live|all]
+//   node tools/sites-check.mjs <ブラウザの実行ファイル> <新しい空のフォルダ> [fixture|live|all] [direct]
 //   例: node tools/sites-check.mjs "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" /tmp/itoyomi-check all
 // - フォルダは、試しのためだけの新しいプロファイルになる（空でないフォルダは使わない。ふだんのプロファイルを渡さないこと）。
 // - プロキシは使わない（--no-proxy-server。プロキシ越しだとホストの向け先が効かない）。jev と中継のホストは 127.0.0.1:9 に向け、拡張機能の背景の fetch を偽の答えに替える（本物の jev には何も送らない）。
@@ -7,6 +7,8 @@
 // - fixture: 手元の https の見本（下の FIXTURE。本物と同じ入れ子の形で、文は作りもの）を本物のホスト名に向けて開き、
 //   本文の取り方（投稿者・日付・「参考になりましたか」を入れない）と、返信を巻き込まないことを、きっちり確かめる。
 // - live: 本物の Reddit のスレッド（2 つ）と Steam のゲームのページ（2 つ）を開き、印の数を数える。ページの文は書き出さない（数だけ）。
+// - direct: 自分のキーの経路で試す（試しのプロファイルに、本物でない作りもののキーを入れる。送り先は 127.0.0.1:9 のまま）。
+//   無料枠で組を選ばない版（記録版）で、作品の本文の組で聞いているかを確かめるため。
 // 失敗があれば終了コード 1。openssl（見本の証明書を作る）と Node 22 以上が要る。
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:https';
@@ -15,8 +17,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const [bin, dirArg, which = 'all'] = process.argv.slice(2);
-if (!bin || !dirArg || !['fixture', 'live', 'all'].includes(which)) { console.error('使い方: node tools/sites-check.mjs <ブラウザ> <新しい空のフォルダ> [fixture|live|all]'); process.exit(2); }
+const [bin, dirArg, which = 'all', route = 'relay'] = process.argv.slice(2);
+if (!bin || !dirArg || !['fixture', 'live', 'all'].includes(which) || !['relay', 'direct'].includes(route)) { console.error('使い方: node tools/sites-check.mjs <ブラウザ> <新しい空のフォルダ> [fixture|live|all]'); process.exit(2); }
 const dir = resolve(dirArg);
 if (existsSync(dir) && readdirSync(dir).length) { console.error('フォルダが空ではありません（試し用の新しいフォルダを渡してください）'); process.exit(2); }
 if (/BraveSoftware|Google\/Chrome|Chromium|Vivaldi|Helium/.test(dir)) { console.error('ブラウザのふだんのプロファイルの場所は使いません'); process.exit(2); }
@@ -54,15 +56,20 @@ async function setup(cdp) { // 背景の fetch を偽の答えに替え、同意
   for (let i = 0; i < 200 && !sw; i++) { const t = (await targets(cdp)).find((x) => x.type === 'service_worker' && x.url.startsWith('chrome-extension://') && x.url.endsWith('/background.js')); if (t) { const s = await cdp.attach(t.targetId); try { await cdp.eval(s, 'chrome.runtime.id'); sw = s; } catch {} } if (!sw) await sleep(150); }
   if (!sw) throw new Error('拡張機能の背景が見つからない');
   await cdp.eval(sw, `(() => { const KEYS = ${JSON.stringify(KEYS)}, HOSTS = ${JSON.stringify([RELAY_HOST, API_HOST])};
-    globalThis.__chk = { n: 0, pages: 0, leak: 0, lens: [], nohide: 0, own: 0, after: 0 }; const f0 = globalThis.__f0 || (globalThis.__f0 = globalThis.fetch);
+    globalThis.__chk = { n: 0, pages: 0, leak: 0, lens: [], nohide: 0, own: 0, after: 0, sets: {}, mk: {} };
+    // 基本の組の名前: 中継なら set、直接なら問いの頭の文で見分ける（作品の本文の組 = fic）
+    const setOf = (b) => (typeof b.set === 'string' ? b.set : b.questions && /a work of fiction \\(a novel or fan fiction\\)/.test(JSON.stringify(b.questions)) ? 'fic' : 'site'); const f0 = globalThis.__f0 || (globalThis.__f0 = globalThis.fetch);
     globalThis.fetch = async (url, init) => { const u = new URL(String(url)); if (!HOSTS.includes(u.host)) return f0(url, init);
       const b = JSON.parse(init && init.body || '{}'), page = b.kind === 'page' || (b.state && typeof b.state === 'object' && 'url' in b.state);
       const text = typeof b.text === 'string' ? b.text : typeof b.state === 'string' ? b.state : (b.state && b.state.post) || '';
       if (page) globalThis.__chk.pages++; else { globalThis.__chk.n++; globalThis.__chk.lens.push(text.length); (globalThis.__texts ||= []).push(text); if (/AUTHOR|DATELINE|HELPFULQ|MORELINK/.test(text)) globalThis.__chk.leak++;
+        const topicReq = b.kind === 'topic' || (b.state && typeof b.state === 'object' && 'post' in b.state);
+        if (!topicReq) { const st = setOf(b); globalThis.__chk.sets[st] = (globalThis.__chk.sets[st] || 0) + 1;
+          for (const m of ['BODYTEXT', 'CHEERTEXT', 'REPLYTEXT']) if (text.includes(m)) { const o = (globalThis.__chk.mk[m] ||= {}); o[st] = (o[st] || 0) + 1; } }
         if (/NOHIDE/.test(text)) globalThis.__chk.nohide++; if (/OWNTEXT/.test(text)) globalThis.__chk.own++; if (/HRAFTER/.test(text)) globalThis.__chk.after++; }
       const v = page || /NOHIDE/.test(text) ? 0.05 : 0.9;
       return new Response(JSON.stringify({ model: 'jev-latest', answers: Object.fromEntries(KEYS.map((k) => [k, { type: 'noul', noul: v }])), usage: { input_tokens: 10 } }), { status: 200, headers: { 'content-type': 'application/json' } }); };
-    return chrome.storage.local.set({ settings: { consent: true, consentVer: globalThis.JEV_CONSENT_VER || 2, enabled: true } }); })()`);
+    return chrome.storage.local.set({ settings: { consent: true, consentVer: globalThis.JEV_CONSENT_VER || 2, enabled: true }, ...(${JSON.stringify(route === 'direct')} ? { apiKey: 'not-a-real-key-for-local-check' } : {}) }); })()`);
   for (const t of (await targets(cdp)).filter((x) => x.type === 'page' && x.url.startsWith('chrome-extension://'))) await cdp.send('Target.closeTarget', { targetId: t.targetId });
   // 送った文に、投稿の枠の中の本文でない所（投稿者・日付など）の字が入っていた数（文は試しのブラウザの外へ出さない。数だけ返す）
   // 空白の入り方は取り方で違うので、両方から空白を除いて照らす
@@ -131,6 +138,36 @@ const FIXTURE = {
   </body></html>`,
 };
 
+// カクヨム: 各話のページ（本文の入れ物に sidebar のクラス）と、ランキング
+const KAKU_EP = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>見本の各話</title></head><body>
+  <div id="content" class="js-viewer-sidebar-container js-viewer-read-counter"><div id="contentMain"><div id="contentMain-inner" class="js-page-scroller-container">
+  <div class="widget-episode js-episode-body-container"><div class="widget-episode-inner"><div class="widget-episodeBody js-episode-body">
+   <p>　BODYTEXT 一つ目のかたまりの一行目です。少し長めに書いておきます。</p><p>　BODYTEXT 一つ目のかたまりの二行目です。</p><p class="blank"><br></p>
+   <p>　BODYTEXT 二つ目のかたまり NOHIDE です。</p><p class="blank"><br></p>
+   <p>「BODYTEXT 三つ目のかたまりの台詞です。」</p><p>　BODYTEXT 三つ目のかたまりの二行目です。</p><p>　BODYTEXT 三つ目のかたまりの三行目です。</p>
+  </div></div></div>
+  <div id="episodeFooter"><ul class="widget-cheerCommentList"><li><div id="comment-1" class="widget-cheerComment"><div class="widget-cheerComment-inner">
+   <div class="widget-cheerComment-signature"><p class="widget-cheerComment-datePublished"><time><span>AUTHOR 2026年11月1日</span></time></p></div>
+   <div class="widget-cheerComment-content"><div id="comment-1-body" class="widget-cheerComment-body isShown"><p class="js-vertical-composition-item">CHEERTEXT 応援コメントの本文です。とても面白かったです。</p></div></div></div>
+   <div id="comment-1-reply" class="widget-cheerComment-reply"><div class="widget-cheerComment-reply-inner"><div id="comment-1-reply-body" class="widget-cheerComment-body isShown">
+    <p class="js-vertical-composition-item">REPLYTEXT 作者の返事です。読んでくださってありがとうございます。</p><p class="widget-cheerComment-buttons"><span><a class="widget-cheerComment-buttons-author">AUTHOR 作者</a></span></p></div></div></div>
+  </div></li></ul></div></div></div></div></body></html>`;
+const KAKU_RANK = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>見本のランキング</title></head><body><main>
+  <div><h3>見本の作品の題 その一</h3><div>${BODY('作品のキャッチコピーの見本。')}</div></div>
+  <div><h3>見本の作品の題 その二</h3><div>${BODY('もう一つのキャッチコピーの見本。')}</div></div></main></body></html>`;
+FIXTURE['/works/1/episodes/2'] = KAKU_EP;
+FIXTURE['/rankings/all/daily'] = KAKU_RANK;
+const COUNT_KAKU = `(() => {
+  const body = document.querySelector('.widget-episodeBody');
+  const lines = body ? [...body.querySelectorAll(':scope > p:not(.blank)')] : [];
+  const marks = lines.map((p) => p.hasAttribute('data-jevh'));
+  const heads = lines.filter((p) => p.hasAttribute('data-jevhead')).length;
+  const shownLabels = lines.filter((p) => p.hasAttribute('data-jevh') && getComputedStyle(p).display !== 'none').length; // 見えている札の数
+  const contHidden = lines.filter((p) => p.hasAttribute('data-jevh') && !p.hasAttribute('data-jevhead') && getComputedStyle(p).display === 'none').length;
+  const cheers = [...document.querySelectorAll('.widget-cheerComment-body')];
+  const genericInBody = body ? [...body.querySelectorAll('[data-jevh]')].filter((e) => !lines.includes(e)).length : 0;
+  return { lines: lines.length, marked: marks.filter(Boolean).length, marks, heads, shownLabels, contHidden, cheers: cheers.length, cheersMarked: cheers.filter((e) => e.hasAttribute('data-jevh')).length, genericInBody };
+})()`;
 const results = [];
 const check = (name, ok, info) => { results.push({ name, ok, info }); console.log(`${ok ? '✔' : '✖'} ${name} ${JSON.stringify(info)}`); };
 
@@ -149,7 +186,7 @@ if (which === 'fixture' || which === 'all') {
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));
   const port = srv.address().port;
   try {
-    await withBrowser(join(dir, 'fixture'), 9531, `MAP store.steampowered.com 127.0.0.1:${port}, MAP www.reddit.com 127.0.0.1:${port}, MAP ${API_HOST} 127.0.0.1:9, MAP ${RELAY_HOST} 127.0.0.1:9`, ['--ignore-certificate-errors'], async (cdp) => {
+    await withBrowser(join(dir, 'fixture'), 9531, `MAP store.steampowered.com 127.0.0.1:${port}, MAP www.reddit.com 127.0.0.1:${port}, MAP kakuyomu.jp 127.0.0.1:${port}, MAP ${API_HOST} 127.0.0.1:9, MAP ${RELAY_HOST} 127.0.0.1:9`, ['--ignore-certificate-errors'], async (cdp) => {
       const sw = await setup(cdp);
       const st = await openPage(cdp, 'https://store.steampowered.com/app/1/'); await sleep(5000); await readThrough(cdp, st.s, 4, 700); await sleep(2500);
       const sc = await cdp.eval(st.s, COUNT_STEAM);
@@ -166,6 +203,18 @@ if (which === 'fixture' || which === 'all') {
       const s2 = await sw.stats();
       check('見本の Reddit: 何段か下の本文の箱も、直下の箱も拾い、返信を巻き込まない', rc.slots === 4 && marks.join() === 'true,true,true,false' && s2.nohide - s1.nohide === 1 && rc.swallow === 0 && rc.nested === 0 && rc.generic === 0, { ...rc, marks, nohide: s2.nohide - s1.nohide });
       check('見本の Reddit: 投稿者の名前を本文に入れない', s2.leak - s1.leak === 0 && s2.n - s1.n >= 3, { sent: s2.n - s1.n, leak: s2.leak - s1.leak });
+      // カクヨムの各話: 本文は空行までのかたまりで、作品の本文の組。応援コメントと作者の返事はふつうの組。ページの種類は聞かない
+      const ke = await openPage(cdp, 'https://kakuyomu.jp/works/1/episodes/2'); await sleep(5000); await readThrough(cdp, ke.s, 3, 700); await sleep(2500);
+      const kc = await cdp.eval(ke.s, COUNT_KAKU), s3 = await sw.stats();
+      check('見本のカクヨム: 本文の行に印。空行までのかたまりを 1 件にし、札はかたまりの先頭だけ', kc.lines === 6 && kc.marks.join() === 'true,true,false,true,true,true' && kc.heads === 3 && kc.shownLabels === 2 && kc.contHidden === 3 && kc.genericInBody === 0, kc);
+      check('見本のカクヨム: 本文は作品の本文の組（fic）でかたまりごとに 1 回、応援コメントと作者の返事はふつうの組（site）', JSON.stringify(s3.mk) === JSON.stringify({ BODYTEXT: { fic: 3 }, CHEERTEXT: { site: 1 }, REPLYTEXT: { site: 1 } }) && kc.cheersMarked === 2, { mk: s3.mk, cheersMarked: kc.cheersMarked });
+      check('見本のカクヨム: 各話のページでは、ページの種類を聞かない。投稿者・日付を本文に入れない', s3.pages === s2.pages && s3.leak === s2.leak, { pages: s3.pages - s2.pages, leak: s3.leak - s2.leak });
+      await cdp.eval(ke.s, `document.querySelectorAll('.widget-episodeBody > p:not(.blank)')[3].click(); 1`); await sleep(500);
+      const opened = await cdp.eval(ke.s, `[...document.querySelectorAll('.widget-episodeBody > p:not(.blank)')].map((p) => p.hasAttribute('data-jevh'))`);
+      check('見本のカクヨム: かたまりの札を押すと、そのかたまりの行が全部開く（ほかのかたまりはそのまま）', opened.join() === 'true,true,false,false,false,false', { opened });
+      const kr = await openPage(cdp, 'https://kakuyomu.jp/rankings/all/daily'); await sleep(5000); await readThrough(cdp, kr.s, 2, 700); await sleep(2500);
+      const rk = await cdp.eval(kr.s, `document.querySelectorAll('main [data-jevh]').length`), s4 = await sw.stats();
+      check('見本のカクヨム: ランキングは今までどおり汎用検出で拾い、ページの種類を聞く', rk > 0 && s4.pages > s3.pages, { marked: rk, pages: s4.pages - s3.pages });
     });
   } finally { srv.close(); }
 }
@@ -199,6 +248,34 @@ if (which === 'live' || which === 'all') {
       check(`本物の Steam の app ${app}: レビューの枠に印が付き、枠の外や中を巻き込まない`, c.area && c.cards > 0 && c.withBody === c.cards && c.marked > 0 && c.swallow === 0 && c.generic === 0 && c.notBodyBits > 0 && c.notBodyInText === 0, c);
       await cdp.send('Target.closeTarget', { targetId: p.targetId });
     }
+    // カクヨム: ランキングから作品を選び、各話のページ 2 つ（応援コメントがあれば開く）
+    const rb = await sw.stats();
+    const kr = await openPage(cdp, 'https://kakuyomu.jp/rankings/all/daily'); await sleep(7000); await readThrough(cdp, kr.s, 4, 900); await sleep(3000);
+    const r0 = await sw.stats(), rm = await cdp.eval(kr.s, `document.querySelectorAll('[data-jevh]').length`);
+    check('本物のカクヨムのランキング: 汎用検出で拾い、ページの種類を 1 回聞く', rm > 0 && r0.pages - rb.pages === 1, { marked: rm, pages: r0.pages - rb.pages });
+    const works = await cdp.eval(kr.s, `[...new Set([...document.querySelectorAll('a[href*="/works/"]')].map((a) => (a.href.match(/^https:\\/\\/kakuyomu\\.jp\\/works\\/\\d+/) || [])[0]).filter(Boolean))].slice(0, 8)`);
+    let done = 0;
+    for (const w of works) {
+      if (done >= 2) break;
+      await cdp.send('Page.navigate', { url: w }, kr.s); await sleep(5000);
+      const ep = await cdp.eval(kr.s, `[...document.querySelectorAll('a[href*="/episodes/"]')].map((a) => a.href).find((h) => /\\/works\\/\\d+\\/episodes\\/\\d+$/.test(h)) || ''`);
+      if (!ep) continue;
+      const b0 = await sw.stats();
+      await cdp.send('Page.navigate', { url: ep }, kr.s); await sleep(6000);
+      await readThrough(cdp, kr.s, 30, 900);
+      const cc = Number(await cdp.eval(kr.s, `(document.querySelector('#episodeFooter-action-cheerCommentsButton-commentCount-count') || {}).textContent || '0'`)) || 0;
+      if (cc > 0) { await cdp.eval(kr.s, `(document.querySelector('#episodeFooter-action-cheerCommentsButton') || { click() {} }).click(); 1`); await sleep(4000);
+        await cdp.eval(kr.s, `(document.querySelector('.widget-cheerCommentList') || document.body).scrollIntoView({ block: 'start' }); 1`); await sleep(1500); await readThrough(cdp, kr.s, 6, 1200); }
+      await sleep(3000);
+      const c = await cdp.eval(kr.s, COUNT_KAKU), b1 = await sw.stats();
+      const d = (k) => ((b1.sets[k] || 0) - (b0.sets[k] || 0));
+      c.sentFic = d('fic'); c.sentSite = d('site'); c.pageReq = b1.pages - b0.pages; c.cheerCount = cc;
+      delete c.marks;
+      check(`本物のカクヨムの各話 ${done + 1}: 本文に印（作品の本文の組）。応援コメントに印（ふつうの組）。ページの種類は聞かない`,
+        c.lines > 0 && c.marked > 0 && c.heads > 0 && c.sentFic > 0 && c.pageReq === 0 && c.genericInBody === 0 && (cc === 0 || (c.cheers > 0 && c.cheersMarked > 0 && c.sentSite > 0)), c);
+      done++;
+    }
+    check('本物のカクヨム: 各話のページを 2 つ確かめた', done === 2, { done });
     const s = await sw.stats();
     console.log('偽の jev に届いた依頼:', JSON.stringify({ texts: s.n, pages: s.pages }));
   });

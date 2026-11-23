@@ -1112,7 +1112,7 @@ test('ページの種類（P）。決め方の順・依頼の形・ページご�
   const c = readFileSync(new URL('../content.js', import.meta.url), 'utf8');
   assert.match(c, /const kindOf = \(opt\) => \(opt && opt\.live \? \(settings\.joke \? 'livej' : 'live'\) : opt && opt\.fic \? 'fic' : pageKind\(\)\);/); // 配信のチャットの joke は T7
   assert.match(c, /if \(ptw && !st\.opt\.live && !st\.opt\.fic\)/);
-  assert.match(c, /const ptOn = \(\) => !incognito && active\(\) && !ficBody;/); // 作品の本文の規則のあるホスト（AO3）では聞かない。3.2.0 から無料枠でも聞く
+  assert.match(c, /const ptOn = \(\) => !incognito && active\(\) && !ficBodyNow\(\);/); // 作品の本文の規則のあるホスト（AO3）では聞かない。3.2.0 から無料枠でも聞く
 });
 
 test('ほかの視聴者への罵り（vp 0.7 以上で隠す。流れるコメント・配信のチャットのチェック切の組だけ）と、チェック「冗談を表示させやすくする」', async () => {
@@ -1319,4 +1319,44 @@ test('覚え書きは版の名前で分かれる: 前の版（話題 t5・ペー
   const p = await b.ask({ type: 'pagetype', url, title: 't', first: 'f' });
   assert.equal(p.src, 'bg');
   assert.equal(b.calls.length, 0);
+});
+
+test('カクヨム: 各話の本文は空行までのかたまりを作品の本文の組で、応援コメントはふつうの組で聞く。各話のページではページの種類を聞かない', () => {
+  const c = readFileSync(new URL('../content.js', import.meta.url), 'utf8');
+  const sites = c.slice(c.indexOf('const SITES'), c.indexOf('function privateHost'));
+  assert.match(sites, /\{ host: \/\^kakuyomu\\\.jp\$\/, rules: \[\n\s+\{ post: '\.widget-episodeBody > p:not\(\.blank\)', textFn: kakuyomuText, fic: true \},\n\s+\{ post: '\.widget-cheerComment-body', text: 'p:not\(\.widget-cheerComment-buttons\)' \},\n\s+\], generic: true \}/);
+  // 規則の行の種類: fic: true は作品の本文の組。ほかのふつうの行は、作品の本文のあるページでは site（ページの種類を聞かない）
+  assert.match(c, /const kindOf = \(opt\) => \(opt && opt\.live \? \(settings\.joke \? 'livej' : 'live'\) : opt && opt\.fic \? 'fic' : pageKind\(\)\);/);
+  assert.match(c, /\{ host: \/\^kakuyomu\\\.jp\$\/, path: \/\^\\\/works\\\/\[\^\/\]\+\\\/episodes\\\/\[\^\/\]\+\/, body: '\.widget-episodeBody'/);
+  assert.match(c, /const ficBodyNow = \(\) => FIC_BODY\.find\(\(f\) => f\.host\.test\(host\) && \(!f\.path \|\| f\.path\.test\(location\.pathname\)\)\) \|\| null;/);
+  assert.match(c, /if \(ficBodyNow\(\)\) return 'site';/);
+  assert.ok(!/\bficBody\b(?!Now)/.test(c), '道を見ない ficBody が残っている');
+  // かたまり: 空行で区切り、長いものは KAKU_MAX で分ける。先頭の行に data-jevhead
+  const f = c.slice(c.indexOf('const KAKU_MAX'), c.indexOf('// skip = 拾わない投稿'));
+  assert.match(f, /KAKU_MAX = 800/);
+  assert.match(f, /p\.classList\.contains\('blank'\) \|\| !p\.textContent\.trim\(\)/);
+  assert.match(f, /if \(cur\.length && len \+ n > KAKU_MAX\) flush\(\);/);
+  assert.match(f, /setAttribute\('data-jevhead', ''\)/);
+  // たたんだとき、かたまりの 2 行目からは札を出さない。押すと同じ文の隣の行も開く
+  const css = readFileSync(new URL('../content.css', import.meta.url), 'utf8');
+  assert.match(css, /\.widget-episodeBody > p\[data-jevh="collapse"\]:not\(\[data-jevhead\]\) \{ display: none !important; \}/);
+  assert.match(c, /for \(const sib of el\.parentElement\.children\) \{ const s2 = sib !== el && state\.get\(sib\); if \(s2 && s2\.text === st\.text\) apply\(sib\); \}/);
+  const t = readFileSync(new URL('../tools/sites-check.mjs', import.meta.url), 'utf8');
+  for (const w of ['kakuyomu.jp', '/works/1/episodes/2', 'BODYTEXT', 'CHEERTEXT', 'REPLYTEXT']) assert.ok(t.includes(w), w);
+});
+
+test('1 日の上限の欄: 区切りつき・全角の数も読む。読めない値は null（黙って既定に戻さない）。ポップアップは前の値のまま「数で入れてください」と出し、保存したら欄に書き戻す', () => {
+  const f = globalThis.jevParseLimit;
+  const want = { '20,000': 20000, '２０，０００': 20000, '5.000': 5000, '5 000': 5000, abc: null, '20000': 20000, ' 300 ': 300, '1_000': 1000, "1'000": 1000, '1,00,000': 100000, '5 000': 5000, '１２３４５': 12345,
+    '5.5': null, '12,34': null, '0': null, '-5': null, '': null, '20000件': null, ['9'.repeat(20)]: null, '1e4': null, '0x10': null };
+  for (const [v, n] of Object.entries(want)) assert.equal(f(v), n, JSON.stringify(v));
+  assert.equal(f(undefined), null);
+  const p = readFileSync(new URL('../popup.js', import.meta.url), 'utf8');
+  assert.ok(!/Number\(v\)|limitOf/.test(p), 'Number() で読む古い作りが残っている');
+  assert.match(p, /const n = globalThis\.jevParseLimit\(e\.target\.value\);\n\s+limitBad\(n === null\);\n\s+if \(n !== null && !keepLimit\(n\)\) save\(\{ dailyLimit: n \}\);/);
+  assert.match(p, /const done = n === null \|\| keepLimit\(n\) \? Promise\.resolve\(\) : save\(\{ dailyLimit: n \}\);/);
+  assert.match(p, /e\.target\.value = ''; e\.target\.blur\(\); show\(\);/);
+  const h = readFileSync(new URL('../popup.html', import.meta.url), 'utf8');
+  assert.match(h, /<div id="limitBad"[^>]*data-i18n="p_limitBad" hidden>/);
+  for (const l of ['ja', 'en', 'zh_CN', 'zh_TW', 'ko', 'es', 'pt_BR', 'fr', 'de']) assert.ok(JSON.parse(readFileSync(new URL(`../_locales/${l}/messages.json`, import.meta.url))).p_limitBad.message, l);
 });
