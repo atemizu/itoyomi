@@ -1224,3 +1224,25 @@ test('3.2.0: 背景は文を 3,000 字で切ってから語を当てる（中継
   const bg = readFileSync(new URL('../background.js', import.meta.url), 'utf8');
   assert.match(bg, /judge\(clipText\(msg\.text\)/);
 });
+
+test('対応サイト: Reddit のコメントは本文の箱が何段か下でも拾う。Steam のレビューは規則で拾い、ほかの所は汎用検出のまま', () => {
+  const c = readFileSync(new URL('../content.js', import.meta.url), 'utf8');
+  const sites = c.slice(c.indexOf('const SITES'), c.indexOf('function privateHost'));
+  // 直下（>）に限らない形。直下に限ると、今の Reddit ではコメントに 1 件も当たらない（本文の箱は details > div > div の下）
+  assert.match(sites, /post: 'shreddit-comment \[slot="comment"\], shreddit-comment-lite \[slot="comment"\]', self: true/);
+  assert.ok(!/shreddit-comment > \[slot="comment"\]/.test(sites));
+  // Steam: ストアのホストだけ。generic: true で、レビューの欄の外は汎用検出が拾う。機械で付いたクラス名を使わない
+  const m = sites.match(/\{ host: \/\^store\\\.steampowered\\\.com\$\/, rules: \[\{ post: '([^']+)', textFn: steamText \}\], generic: true \}/);
+  assert.ok(m, 'Steam の規則');
+  assert.equal(m[1], '#app_reviews_hash [role="list"] > div > [role="button"][tabindex]');
+  assert.ok(!/\./.test(m[1]), 'クラス名を使わない');
+  // 本文: 区切りの線（hr）のすぐ前の箱から下りる。線が無い・リンクやボタンの中なら取らない
+  const f = c.slice(c.indexOf('const steamText'), c.indexOf('// skip = 拾わない投稿'));
+  assert.match(f, /el\.querySelector\('hr'\), box = hr && hr\.previousElementSibling/);
+  assert.match(f, /if \(!box \|\| box\.closest\('a,button'\)\) return '';/);
+  assert.match(f, /n \* 0\.9/);
+  // ブラウザでの確かめの道具がある（本物には fixture と live で確かめる）
+  const t = readFileSync(new URL('../tools/sites-check.mjs', import.meta.url), 'utf8');
+  for (const w of ['fixture', 'live', '127.0.0.1:9', 'store.steampowered.com', 'www.reddit.com']) assert.ok(t.includes(w), w);
+  assert.ok(!/itoyomi-notes|browser-stress-bench|\/Users\//.test(t), '私的な道を入れない');
+});

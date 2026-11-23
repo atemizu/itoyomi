@@ -52,6 +52,22 @@
   //       fixedRow = 1 行の高さが決まっている一覧（消さずにたたむ）
   const threadsText = (el) => [...el.querySelectorAll('span[dir="auto"]:not([translate]):not(:has(time)) > span')]
     .filter((s) => !s.closest('a,[role="button"]')).map((s) => textOf(s)).filter(Boolean).join('\n');
+  // Steam のレビュー: 1 件の枠（押せる部品 role="button"）の中で、区切りの線（hr）のすぐ前の箱が本文の箱（線のあとは「参考になりましたか」の欄、
+  // 前は日付・おすすめ・遊んだ時間・投稿者）。箱から、子が文のほとんど（9 割以上）を持つあいだ下り、いちばん内側の文のかたまりを取る
+  // （「もっと見る」のような短い字を入れない）。線が無い・箱がリンクやボタンの中なら取らない（投稿者の名前などを本文として送らない）。
+  // 機械で付いたクラス名は変わりやすいので使わない
+  const steamText = (el) => {
+    const hr = el.querySelector('hr'), box = hr && hr.previousElementSibling;
+    if (!box || box.closest('a,button')) return '';
+    let e = box;
+    for (;;) {
+      const n = e.textContent.trim().length;
+      const k = n && [...e.children].find((c) => !c.matches('a,button,[role="button"]') && c.textContent.trim().length >= n * 0.9);
+      if (!k) break;
+      e = k;
+    }
+    return textOf(e);
+  };
   // skip = 拾わない投稿。ダイレクト（宛先の人だけに見える）の投稿・返信と、ダイレクトの一覧の行。
   // Mastodon は公開範囲をクラス（status-direct・status__wrapper-direct・detailed-status-direct）に出す。投稿の要素の外側か内側にあれば拾わない
   const MASTODON = [
@@ -84,7 +100,8 @@
     { host: /^dic\.nicovideo\.jp$/, rules: [{ post: 'dd.st-bbs_resbody', text: '.bbs_resbody_inner' }], generic: true },
     { host: /(^|\.)reddit\.com$/, rules: [
       { post: 'article:has(> shreddit-post), shreddit-post:not(article > shreddit-post)', text: 'shreddit-post > [slot="title"], [id^="t3_"][id$="-post-rtjson-content"]' },
-      { post: 'shreddit-comment > [slot="comment"], shreddit-comment-lite > [slot="comment"]', self: true }, // 返信は兄弟なので巻き込まない
+      // コメントの本文の箱は、コメントの要素の何段か下にある（直下とは限らない）。返信は本文の箱の外（兄弟の側）なので巻き込まない
+      { post: 'shreddit-comment [slot="comment"], shreddit-comment-lite [slot="comment"]', self: true },
       { post: 'div.thing.link', text: 'a.title, .expando .usertext-body .md' }, // old.reddit.com
       { post: 'div.thing.comment > .entry', text: '.usertext-body .md' },
     ] },
@@ -94,6 +111,8 @@
     { host: /^news\.ycombinator\.com$/, rules: [{ post: 'tr.athing.comtr td.default', text: '.commtext' }, { post: 'table.fatitem', text: '.toptext' }] },
     { host: /(^|\.)threads\.(com|net)$/, rules: [{ post: 'div[data-pressable-container]', textFn: threadsText }] },
     { host: /^togetter\.com$/, rules: [{ post: 'div.list_box.type_tweet', text: 'p.tweet' }], generic: true },
+    // Steam のストアのゲームのページ: レビューの欄の 1 件ずつ（汎用検出は押せる部品の中を飛ばすので、規則で拾う）。ほかの所は汎用検出のまま
+    { host: /^store\.steampowered\.com$/, rules: [{ post: '#app_reviews_hash [role="list"] > div > [role="button"][tabindex]', textFn: steamText }], generic: true },
   ];
 
   // 汎用検出を自動では使わないホスト（個人的な文面が出やすい所）。設定の「使わないサイト」とは別の安全側の網。

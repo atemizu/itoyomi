@@ -37,7 +37,8 @@ TypeSafe 社とは無関係の非公式の拡張機能。コードは AI (Claude
 - **対応サイト**（投稿 1 件を正確に取る。`content.js` の `SITES`）:
   X、Bluesky、YouTube（コメント・返信・ライブチャット・コミュニティ投稿・動画タイトル）、
   ニコニコ動画（コメント一覧・流れるコメント・動画カード）、ニコニコ生放送（コメント欄）、ニコニコ大百科、
-  Reddit（新旧）、Yahoo!ニュースのコメント、5ch、おーぷん2ch、Hacker News、Mastodon（画面で見分ける。ダイレクトは拾わない）、Threads、Togetter。
+  Reddit（新旧）、Yahoo!ニュースのコメント、5ch、おーぷん2ch、Hacker News、Mastodon（画面で見分ける。ダイレクトは拾わない）、Threads、Togetter、
+  Steam のストアのゲームのページのレビュー（ほかの所は汎用検出）。
   AO3 の章の本文は、作品の本文用の問いで聞く（前書き・あとがき・コメントは外す）。
 - **それ以外の全ページ**（`generic.js` の汎用検出）: 文字のかたまり（段落・コメント・見出しなど）を自動で拾う。
   入力欄・エディタ・コード・メニュー類・打ちかけの文の写しは拾わない。設定で切れる。
@@ -99,6 +100,14 @@ TypeSafe 社とは無関係の非公式の拡張機能。コードは AI (Claude
 ```sh
 node --test test/jev.test.mjs
 ```
+
+対応サイトの規則がページの形の変化で外れていないかは、ブラウザで確かめる（試し用の新しい空のフォルダをプロファイルにする。本物の jev には送らない）:
+
+```sh
+node tools/sites-check.mjs "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" /tmp/itoyomi-check-1 all
+```
+
+`fixture` は手元の見本（本物と同じ入れ子の形）で本文の取り方と返信を巻き込まないことを、`live` は本物の Reddit のスレッド 2 つと Steam のゲームのページ 2 つで印の数を確かめる（書き出すのは数だけ）。
 
 ストアに出す zip は `tools/pack.sh`（出力は `~/Downloads/<名前>-<版>.zip`。名前は `_locales` の `extName`）。
 `_locales` と、アイコン（色つき `icons/icon{16,32,48,128}.png`・灰色 `icons/grey{16,32,48,128}.png`）を入れる。足りなければ止まる。
