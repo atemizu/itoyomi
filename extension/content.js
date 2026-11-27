@@ -172,7 +172,7 @@
   const hostIsPrivate = privateHost(host) || privateHost(topHost);
 
   // 基本の問いの組は点数の束の札 qv で決まる（q2 = 無料枠の今の 3 問 / q3 = 自分のキーの新しい 3 問。鍵と名前は defaults.js の JEV_QSETS）
-  const DEFAULTS = { joke: false, enabled: true, consent: false, threshold: globalThis.JEV_THRESHOLD, mode: 'collapse', cats: globalThis.jevCats(), generic: true, nicoDanmaku: true, mute: [], allow: [], topics: globalThis.jevTopicSet(), exclude: globalThis.JEV_DEFAULT_EXCLUDE, sites: globalThis.JEV_DEFAULT_SITES };
+  const DEFAULTS = { joke: false, enabled: true, consent: false, threshold: globalThis.JEV_THRESHOLD, mode: globalThis.JEV_MODE, cats: globalThis.jevCats(), generic: true, nicoDanmaku: true, mute: [], allow: [], topics: globalThis.jevTopicSet(), exclude: globalThis.JEV_DEFAULT_EXCLUDE, sites: globalThis.JEV_DEFAULT_SITES };
   const MAX_TEXT = 3000;
   const DWELL_MS = 400; // 画面の近くにこれだけ留まったら送る（勢いよく通り過ぎた分は送らない）
   const SETTLE_MS = 1500; // 文が書き換わった要素は、これだけ落ち着いてから送る
@@ -247,7 +247,7 @@
   const allowed = (st) => (st.opt.generic ? genericOk() : active());
 
   // 隠すかの決まりは defaults.js の jevVerdict の 1 か所（ふつうの決まり → 包み紙 → 話題の行。ポップアップの「文で試す」も同じ）
-  const verdict = (scores) => globalThis.jevVerdict(scores, scores.topics, settings);
+  const verdict = (scores) => globalThis.jevVerdict(scores, scores.topics, settings, pagePt());
   // 目隠しの札の文は鍵から（ページの言語でなく、ブラウザの言語）。日本語は今の並びのまま
   // ミュートの語と許可する語。許可する語が入っている文は AI の判定（3 問・話題・荒らし）では隠さない。ミュートの語には勝たない（ミュートが先）
   // 当たりは defaults.js の jevWordStop の 1 か所（ポップアップの「文で試す」も同じ）。語の小文字の写しは、設定が変わったときに 1 回だけ作る
@@ -260,9 +260,9 @@
   // 話題で隠した所は、短い呼び名で。「攻撃的な文を隠す」で隠したときは、当たった分類と点数も出す（例: 政治の話・口論 31%）
   const labelOf = (v) => (v.by === 'topic'
     ? (v.th.mode === 'strict'
-      ? globalThis.jevT('label_topicStrict', globalThis.jevTopicLabel(v.th.topic), globalThis.jevCatName(v.th.qv, v.th.cat), Math.round(v.th.max * 100))
+      ? globalThis.jevT('label_topicStrict', globalThis.jevTopicLabel(v.th.topic), globalThis.jevCatName(v.th.qv, v.th.cat, false, settings.customQuestions), Math.round(v.th.max * 100))
       : globalThis.jevT('label_topicHide', globalThis.jevTopicLabel(v.th.topic)))
-    : globalThis.jevT('label_jev', globalThis.jevCatName(v.qv, v.top), Math.round(v.score * 100))); // 包み紙・ほかの視聴者への罵りも、その分類の名前と点数で出す
+    : globalThis.jevT('label_jev', globalThis.jevCatName(v.qv, v.top, false, settings.customQuestions), Math.round(v.score * 100))); // 包み紙・ほかの視聴者への罵りも、その分類の名前と点数で出す
 
   // ---- このタブの件数（背景がタブごとに足す。アイコンの件数とポップアップに出る）: 調べた文と隠した文。同じ文は 1 つ ----
   const looked = new Set(); // 調べた（点数が付いた・ミュートの語に当たった）本文
@@ -500,6 +500,11 @@
   // 作品の本文の規則があるホスト（AO3）では、ページの種類を聞かない: 規則が先で、本文の外（前書き・あとがき・読者のコメント）はふつうの問い（査読の直し）
   const ptOn = () => !incognito && active() && !ficBodyNow();
   const ptUrl = () => pageUrl().slice(0, 300);
+  function pagePt() {
+    if (ficBodyNow()) return '';
+    if (!isTop) return framePt ? String(framePt.pt || '') : '';
+    return ptOn() && pt.state === 'done' && pt.url === ptUrl() ? String(pt.pt || '') : '';
+  }
   function pageKind() {
     if (ficBodyNow()) return 'site';
     if (!isTop) return framePt ? globalThis.jevKind(framePt.kind) : 'site';
@@ -538,7 +543,8 @@
     let n = 0;
     for (const el of [...scored]) {
       const st = state.get(el);
-      if (!st || !st.scores || !el.isConnected || st.scores.qv === curQv(kindOf(st.opt))) continue;
+      if (!st || !st.scores || !el.isConnected) continue;
+      if (st.scores.qv === curQv(kindOf(st.opt))) { apply(el); continue; }
       requeue(el, st); n++;
     }
     if (n) kick();
@@ -916,7 +922,7 @@
     if (site && site.nico && isTop) nicoPostBlock();
   }, true);
 
-  const merge = (s) => ({ ...DEFAULTS, ...(s || {}), cats: globalThis.jevCats((s || {}).cats), exclude: globalThis.jevExclude(s), sites: globalThis.jevSites(s), threshold: globalThis.jevThreshold(s), mute: globalThis.jevMuteWords((s || {}).mute), allow: globalThis.jevAllowWords((s || {}).allow), notAttack: globalThis.jevNotAttackWords((s || {}).notAttack), topics: globalThis.jevTopicSet((s || {}).topics) });
+  const merge = (s) => ({ ...DEFAULTS, ...(s || {}), cats: globalThis.jevCats((s || {}).cats), exclude: globalThis.jevExclude(s), sites: globalThis.jevSites(s), threshold: globalThis.jevThreshold(s), mode: globalThis.jevMode(s), mute: globalThis.jevMuteWords((s || {}).mute), allow: globalThis.jevAllowWords((s || {}).allow), notAttack: globalThis.jevNotAttackWords((s || {}).notAttack), topics: globalThis.jevTopicSet((s || {}).topics) });
   // キーは読まない（3.2.0 から、ページ側はキーの有無で何も変えない）
   chrome.storage.local.get(['settings']).then((s) => {
     settings = merge(s.settings);

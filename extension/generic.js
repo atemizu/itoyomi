@@ -162,6 +162,8 @@ var jevGeneric = (() => {
     for (const g of units.values()) {
       if (g.n < opt.minChars || g.n > opt.hardMax || NEVER_UNIT.has(g.el.localName)) continue;
       let text = g.texts.join('\n').replace(/[ \t]*\n[ \t\n]*/g, '\n').replace(/ {2,}/g, ' ').trim();
+      // URL や検索結果のパンくず URL（https://example.com › path）だけの行は判定対象外
+      if (/^https?:\/\/\S+(?:\s*[›>»\/]\s*\S+)*$/i.test(text)) continue;
       const letters = text.replace(/[^\p{L}]/gu, '').length;
       const cjk = CJK.test(text);
       const words = cjk ? 99 : text.split(/\s+/).length;

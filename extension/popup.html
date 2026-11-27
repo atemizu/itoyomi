@@ -4,143 +4,543 @@
 <meta charset="utf-8">
 <title></title>
 <style>
-  :root { color-scheme: light dark; --line: color-mix(in srgb, currentColor 18%, transparent); --dim: color-mix(in srgb, currentColor 60%, transparent); }
-  body { font: 13px/1.5 -apple-system, BlinkMacSystemFont, sans-serif; width: 340px; margin: 0; padding: 14px 16px; }
-  h1 { font-size: 15px; margin: 0; }
-  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  section { border-top: 1px solid var(--line); padding: 10px 0; }
-  label { display: block; }
-  .row { display: flex; gap: 8px; align-items: center; }
-  .row > input[type=text], .row > input[type=password] { flex: 1; min-width: 0; }
-  input[type=text], input[type=password], select, textarea { font: inherit; padding: 4px 6px; box-sizing: border-box; }
-  textarea { width: 100%; height: 56px; resize: vertical; }
-  input[type=range] { flex: 1; }
-  .dim { color: var(--dim); font-size: 12px; }
-  .cap { font-weight: 600; margin-bottom: 4px; }
-  .cats label { display: inline-block; margin-right: 10px; }
-  #topics .trow { margin-top: 8px; }
-  #topics select { width: 100%; margin-top: 2px; }
-  #here { padding: 0 0 10px; font-weight: 600; }
-  /* 長い選択肢・長い語（ほかの言語）で行がはみ出さない。日本語の画面は今のまま */
-  html:not(:lang(ja)) #here { overflow-wrap: anywhere; }
-  html:not(:lang(ja)) .row > select { flex: 1 1 auto; min-width: 0; max-width: 100%; }
-  #here.on { color: #2a8a4a; }
-  #here.no { color: #c60; }
-  #here .dim { font-weight: normal; }
+  :root {
+    color-scheme: light dark;
+    --line: color-mix(in srgb, currentColor 16%, transparent);
+    --dim: color-mix(in srgb, currentColor 58%, transparent);
+    --track: color-mix(in srgb, currentColor 14%, transparent);
+    --track-border: color-mix(in srgb, currentColor 32%, transparent);
+    --dot: color-mix(in srgb, currentColor 70%, transparent);
+    --thumb-bg: CanvasText;
+    --thumb-ring: Canvas;
+    --status-on: #15803d;
+    --status-no: #d97706;
+    --link: #2563eb;       /* ← ライトモード用のリンク色 */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --status-on: #6ee79c;
+      --status-no: #ffc266;
+      --link: #93c5fd;     /* ← ダークモード用のリンク色 */
+    }
+  }
+  body {
+    font: 13px/1.5 -apple-system, BlinkMacSystemFont, sans-serif;
+    width: 320px;
+    margin: 0;
+    padding: 14px 16px;
+  }
+  :lang(ja) body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+  }
+  h1 {
+    font-size: 15px;
+    margin: 0;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  section {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  label {
+    display: block;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  input[type=text], select, textarea {
+    font: inherit;
+    padding: 4px 6px;
+    box-sizing: border-box;
+  }
+  textarea {
+    width: 100%;
+    height: 56px;
+    resize: vertical;
+  }
+  .dim {
+    color: var(--dim);
+    font-size: 12px;
+  }
+  .cap {
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  #topics .trow {
+    margin-top: 8px;
+  }
+  #topics .trow:first-child {
+    margin-top: 0;
+  }
+  #topics select {
+    width: 100%;
+    margin-top: 2px;
+  }
+  #here {
+    padding: 0 0 10px;
+    font-weight: 600;
+  }
+  html:not(:lang(ja)) #here {
+    overflow-wrap: anywhere;
+  }
+  html:not(:lang(ja)) .row > select {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+  #here.on { color: var(--status-on); }
+  #here.no { color: var(--status-no); }
   #testOut { overflow-wrap: anywhere; }
-  #err { color: #d33; }
-  #off:empty { display: none; }
   button { font: inherit; }
-  :lang(ja) body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; }
+
+  /* 3-step strictness slider: chunky rounded pill track & perfectly centered thumb/labels */
+  #levelSection {
+    padding: 16px 0 12px;
+  }
+  .level-slider {
+    position: relative;
+    height: 36px;
+    display: flex;
+    align-items: center;
+  }
+  .level-slider:has(#level:focus-visible) .level-thumb {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .level-track {
+    position: relative;
+    width: 100%;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--track);
+    border: 1.5px solid var(--track-border);
+    box-sizing: border-box;
+  }
+  .level-dot {
+    position: absolute;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--dot);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .level-dot[data-stop="0"] { left: 16px; }
+  .level-dot[data-stop="1"] { left: 50%; }
+  .level-dot[data-stop="2"] { left: calc(100% - 16px); }
+  .level-thumb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    box-sizing: border-box;
+    background: var(--thumb-bg);
+    border: 3px solid var(--thumb-ring);
+    box-shadow: 0 2px 6px color-mix(in srgb, CanvasText 28%, transparent);
+    transform: translate(-50%, -50%);
+    transition: left 0.16s cubic-bezier(0.25, 0.8, 0.25, 1);
+    pointer-events: none;
+  }
+  .level-thumb[data-pos="0"] { left: 16px; }
+  .level-thumb[data-pos="1"] { left: 50%; }
+  .level-thumb[data-pos="2"] { left: calc(100% - 16px); }
+  #level {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .level-labels {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .level-btn {
+    background: none;
+    border: none;
+    padding: 2px 4px;
+    color: var(--dim);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .level-btn[data-level="0"] { justify-self: start; }
+  .level-btn[data-level="1"] { justify-self: center; }
+  .level-btn[data-level="2"] { justify-self: end; }
+  .level-btn:hover {
+    color: CanvasText;
+  }
+  .level-btn.active {
+    color: CanvasText;
+    font-weight: 600;
+  }
+
+  /* Word block list (Enter commits into a block and keeps cursor in next block) */
+  .word-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .word-items {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .word-items:empty {
+    display: none;
+  }
+  .word-block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 8px 5px 10px;
+    border-radius: 8px;
+    background: var(--track);
+    border: 1px solid var(--line);
+  }
+  .word-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .word-del {
+    background: none;
+    border: none;
+    color: var(--dim);
+    cursor: pointer;
+    padding: 0 5px;
+    font-size: 15px;
+    line-height: 1.2;
+    border-radius: 4px;
+  }
+  .word-del:hover {
+    color: CanvasText;
+    background: var(--line);
+  }
+  .word-input {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--track-border);
+    background: transparent;
+    color: inherit;
+    box-sizing: border-box;
+  }
+
+  /* Collapsible details */
+  #details {
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+  }
+  #details > summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    padding: 2px 0;
+  }
+  #details > summary::-webkit-details-marker {
+    display: none;
+  }
+  #details > summary::before {
+    content: '▷';
+    font-size: 11px;
+    line-height: 1;
+    color: var(--dim);
+  }
+  #details[open] > summary {
+    margin-bottom: 10px;
+  }
+  #details[open] > summary::before {
+    content: '▾';
+  }
+    /* hidden 属性が付いた要素を確実に隠す（同意前の「有効」チェックを消す） */
+  [hidden] {
+    display: none !important;
+  }
+
+  /* 同意画面の余白とボタンデザイン */
+  .consent-changed {
+    margin: 0 0 8px;
+    color: var(--status-no);
+    font-weight: 600;
+  }
+  .consent-lead {
+    margin: 0 0 10px;
+  }
+  .consent-list {
+    margin: 0 0 14px;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .consent-actions {
+    gap: 12px;
+  }
+  .btn-primary {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 8px;
+    background: CanvasText;
+    color: Canvas;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    opacity: 0.85;
+  }
+  a {
+    color: var(--link);
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    opacity: 0.8;
+  }
+  @media (min-width: 480px) {
+    body {
+      width: 400px;
+      margin: 64px auto;
+      font-size: 14px;
+    }
+  }
+  .consent-links {
+    margin-top: 14px;
+    padding-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  .settings-row {
+    padding-top: 10px;
+  }
+  .btn-settings {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* 鉛筆の代わりに ANSI アートで統一 */
+  :root {
+    --ansi-line: color-mix(in srgb, currentColor 45%, transparent);
+    --ansi-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* ① 区切り線 → ──── ライン */
+  section, .consent-links, .settings-row {
+    position: relative;
+    border-top: none;
+    padding-top: 16px;
+  }
+  section::before, .consent-links::before, .settings-row::before {
+    content: '──────────────────────────────────────────────';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 2px;
+    font-family: var(--ansi-mono);
+    font-size: 13px;
+    line-height: 1;
+    color: var(--ansi-line);
+    overflow: hidden;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* ② 3段階スライダー → 目盛りとレバーを ░ ▒ ▓ で質感連動 */
+  .level-track {
+    height: 14px;
+    border-radius: 0;
+    border: 1px solid var(--ansi-line);
+    background: var(--track);
+  }
+  .level-dot {
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none;
+    font-family: var(--ansi-mono);
+    font-size: 12px;
+    line-height: 1;
+    color: var(--dot);
+  }
+  .level-dot[data-stop="0"]::before { content: '░░'; color: color-mix(in srgb, CanvasText 52%, transparent); }
+  .level-dot[data-stop="1"]::before { content: '▒▒'; color: color-mix(in srgb, CanvasText 78%, transparent); }
+  .level-dot[data-stop="2"]::before { content: '▓▓'; color: color-mix(in srgb, CanvasText 90%, transparent); }
+
+  .level-thumb {
+    border-radius: 0;
+    width: 18px;
+    height: 30px;
+    background: Canvas;
+    border: 1.5px solid var(--thumb-color, CanvasText);
+    box-shadow: none;
+    overflow: hidden;
+  }
+  .level-thumb::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    background: var(--thumb-color, CanvasText);
+    -webkit-mask-image: var(--thumb-tex);
+    mask-image: var(--thumb-tex);
+  }
+  .level-thumb[data-pos="0"] {
+    --thumb-color: color-mix(in srgb, CanvasText 52%, transparent);
+    --thumb-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Ctext x='0' y='12' font-family='monospace' font-size='14'%3E░%3C/text%3E%3C/svg%3E");
+  }
+  .level-thumb[data-pos="1"] {
+    --thumb-color: color-mix(in srgb, CanvasText 78%, transparent);
+    --thumb-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Ctext x='0' y='12' font-family='monospace' font-size='14'%3E▒%3C/text%3E%3C/svg%3E");
+  }
+  .level-thumb[data-pos="2"] {
+    --thumb-color: CanvasText;
+    --thumb-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Ctext x='0' y='12' font-family='monospace' font-size='14'%3E▓%3C/text%3E%3C/svg%3E");
+  }
+
+  /* ③ ボタン → [ 保存 ] / [ 設定 ] のターミナル風 */
+  .btn-settings, #saveKey {
+    position: relative;
+    border: 1px solid var(--ansi-line);
+    border-radius: 0;
+    background: transparent;
+    padding: 5px 10px;
+    color: inherit;
+    font-family: var(--ansi-mono);
+    cursor: pointer;
+  }
+  .btn-settings::before, #saveKey::before { content: ' '; }
+  .btn-settings::after, #saveKey::after   { content: ' '; }
+  .btn-settings:hover, #saveKey:hover {
+    background: CanvasText;
+    color: Canvas;
+  }
+
+  /* ④ API キー入力欄 → 四角い ANSI 枠 */
+  .pencil-box {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--ansi-line);
+  }
+  .pencil-box > input {
+    border: none;
+    border-radius: 0;
+    width: 100%;
+    outline: none;
+    font-family: var(--ansi-mono);
+  }
+    /* ポップアップ外側の余白を少し詰めて枠を見せる */
+  body {
+    padding: 0;
+  }
+
+  /* ║（二重線）で4辺を囲む ANSI 枠 */
+  .ansi-frame {
+    --ansi-color: color-mix(in srgb, currentColor 55%, transparent);
+    position: relative;
+    padding: 0;
+    border: 4px double var(--ansi-color);
+  }
+  .ansi-mid {
+    position: relative;
+    background: Canvas;
+    padding: 12px 14px;
+  }
+  /* チェックボックスの色を白（ライトモードでは黒）に揃える */
+  input[type="checkbox"] {
+    accent-color: CanvasText;
+  }
+  /* API キーが設定済みのときだけ動作中カラーにする */
+  #keyState.on {
+    color: var(--status-on);
+  }
+
 </style>
 </head>
 <body>
+<div class="ansi-frame">
+  <div class="ansi-mid">
 <header>
   <h1 id="name"></h1>
   <label id="enabledRow"><input type="checkbox" id="enabled"> <span data-i18n="p_enabled">有効</span></label>
 </header>
 
 <section id="consent" hidden>
-  <div class="cap" data-i18n="p_consentCap">はじめに</div>
-  <p id="consentChanged" style="margin:0 0 6px;color:#c60;font-weight:600" data-i18n="p_consentChanged" hidden>説明が変わりました（ページの URL と題も送るようになりました）。読んで同意するまで、文は一切送りません。</p>
-  <p style="margin:0 0 6px" data-i18n="p_consentLead">itoyomi は、閲覧中のページに表示される文（画面の少し上下の、まだ見えていない部分も含みます）を、攻撃・煽り・口論の判定のために外部へ送ります。あわせて、ページの種類（掲示板・小説・辞書など）を見分けるために、ページごとに 1 回、ページの URL（# と追跡用の印を落としたもの）・題・最初の文 6 件も送ります。</p>
-  <ul style="margin:0 0 8px;padding-left:18px">
-    <li data-i18n="p_consentLi1">送り先: 判定を行う TypeSafe（AI の会社）。無料枠では、開発者が利用料を払うための中継サーバーを経由します（自分の API キーを入れた場合は、直接 TypeSafe に送ります）。</li>
-    <li data-i18n="p_consentLi2">使い道は判定だけです。中継は送られたものを保存もログもしない作りです。「攻撃とみなさない語」に入れた語は、その語が文に入っているときだけ送ります</li>
-    <li data-i18n="p_consentLi3">メール・銀行・AI チャットなどは既定で対象外です（設定で追加できます）</li>
-    <li data-i18n="p_consentLi4">無料枠には 1 人 1 日の上限（目安は 3,000〜4,000 件ほど。話題を入れると 1 文に 2 回分、ページの種類は 1 ページに 1 回分を使います）と、全体の 1 日の上限があり、届くとその日は止まります</li>
+  <div class="cap" data-i18n="ui_consentCap">はじめに</div>
+  <p id="consentChanged" class="consent-changed" data-i18n="ui_consentChanged" hidden>説明が更新されました。確認のうえ同意してください。</p>
+  <p class="consent-lead" data-i18n="ui_consentLead">攻撃的な文を見つけて隠すために、見ているページの文章や URL を AI（TypeSafe）へ送って判定します。</p>
+  <ul class="consent-list">
+    <li data-i18n="ui_consentLi1">判定にだけ使用（保存・ログなし）</li>
+    <li data-i18n="ui_consentLi2">メール・銀行・AI チャットは対象外</li>
+    <li data-i18n="ui_consentLi3">オフの間は一切送信しません</li>
   </ul>
-  <p class="dim" style="margin:0 0 8px" data-i18n="p_consentNote">留意事項: ソースコードは公開していますが、中継については、公開しているコードと実際に動いているものが同じであることを、今の仕組みでは利用者が確かめる方法がありません。一方、拡張機能のコードは利用者のブラウザの中で動くので、公開しているコードと見比べて確かめられます。オフにしている間は文を一切送らないことも、そのコードから分かります。中継が気になる場合は、拡張機能をオフにするか、ご自身の TypeSafe API キーを設定してください（中継を通らなくなります）。</p>
-  <div class="row"><button id="agree" data-i18n="p_agree">同意して始める</button><a href="https://atemizu.github.io/itoyomi/privacy.html" target="_blank" rel="noopener" data-i18n="p_more">くわしく</a></div>
-  <div class="dim" style="margin-top:6px" data-i18n="p_consentFoot">同意するまで、文は一切送りません。</div>
+  <div class="consent-actions">
+    <button id="agree" class="btn-primary" data-i18n="ui_consentAgree">同意して始める</button>
+  </div>
+  <div class="consent-links dim">
+    <a href="https://atemizu.github.io/itoyomi/privacy.html" target="_blank" rel="noopener" data-i18n="ui_linkItoyomiPrivacy">itoyomi プライバシー</a>
+    <a href="https://typesafe.ai/" target="_blank" rel="noopener" data-i18n="ui_linkTypesafeHome">TypeSafe 公式</a>
+    <a href="https://typesafe.ai/legal/privacy-policy" target="_blank" rel="noopener" data-i18n="ui_linkTypesafePrivacy">TypeSafe プライバシー</a>
+  </div>
 </section>
 
 <div id="main" hidden>
-<div id="here" hidden><span id="hereState"></span><div class="dim" id="hereCount"></div></div>
-<section id="siteRow" hidden>
-  <label><input type="checkbox" id="siteOff"> <span id="siteBefore"></span><b id="siteName"></b><span id="siteAfter"> では使わない</span></label>
-</section>
+  <div id="here" hidden><span id="hereState"></span></div>
 
-<section>
-  <div class="cap" data-i18n="p_today">今日</div>
-  <div id="stats" class="dim">…</div>
-  <div id="route" style="margin-top:4px"></div>
-  <div id="err" class="dim"></div>
-</section>
+  <section id="siteRow" hidden>
+    <label><input type="checkbox" id="siteOff"> <span id="siteBefore"></span><b id="siteName"></b><span id="siteAfter"> では使わない</span></label>
+  </section>
 
-<section>
-  <div class="cap" data-i18n="p_keyCap">TypeSafe の API キー（任意）</div>
-  <div class="row"><input type="password" id="key" placeholder="未設定（無料枠を使用）" data-i18n-placeholder="p_keyPh" autocomplete="off"><button id="saveKey" data-i18n="p_save">保存</button><button id="forget" hidden data-i18n="p_forget">消す</button></div>
-  <div class="dim" id="keyState"></div>
-  <div class="row" style="margin-top:6px"><span data-i18n="p_model">モデル</span><input type="text" id="model"></div>
-</section>
+  <section id="levelSection">
+    <div class="level-slider">
+      <div class="level-track" aria-hidden="true">
+        <span class="level-dot" data-stop="0"></span>
+        <span class="level-dot" data-stop="1"></span>
+        <span class="level-dot" data-stop="2"></span>
+      </div>
+      <div class="level-thumb" id="levelThumb" data-pos="1" aria-hidden="true"></div>
+      <input type="range" id="level" min="0" max="2" step="1" value="1" aria-label="判定の厳しさ">
+    </div>
+    <div class="level-labels">
+      <button type="button" class="level-btn" data-level="0" data-i18n="ui_levelLoose">緩い</button>
+      <button type="button" class="level-btn active" data-level="1" data-i18n="ui_levelStd">標準</button>
+      <button type="button" class="level-btn" data-level="2" data-i18n="ui_levelStrict">厳しい</button>
+    </div>
+  </section>
 
-<section>
-  <div class="cap" data-i18n="p_criteria">隠す基準</div>
-  <div class="row"><span data-i18n="p_threshold">しきい値</span><input type="range" id="threshold" min="0.3" max="0.95" step="0.05"><span id="thv"></span></div>
-  <div class="dim" data-i18n="p_thHelp">低いほど多く隠します（疑わしいだけの投稿も隠れます）。</div>
-  <div class="cats" id="cats" style="margin-top:6px"></div>
-  <div class="dim" id="catsNote"></div>
-  <div class="row" style="margin-top:6px"><span data-i18n="p_mode">隠し方</span>
-    <select id="mode"><option value="collapse" data-i18n="p_modeCollapse">1 行にたたむ（クリックで開く）</option><option value="remove" data-i18n="p_modeRemove">跡形なく消す</option></select>
+  <section>
+    <div class="cap" data-i18n="ui_apiKeyCap">TypeSafe API キー（任意）</div>
+    <div class="row">
+      <div class="pencil-box">
+        <input type="password" class="word-input" id="apiKey" autocomplete="off" spellcheck="false">
+      </div>
+      <button type="button" id="saveKey" data-i18n="ui_save">保存</button>
+    </div>
+    <div id="keyState" class="dim" style="margin-top:4px"></div>
+  </section>
+
+  <div class="settings-row">
+    <button type="button" id="openSettings" class="btn-settings" data-i18n="ui_settingsBtn">設定 ▶</button>
   </div>
-  <label style="margin-top:6px"><input type="checkbox" id="badge"> <span data-i18n="p_badge">隠した件数をアイコンに出す</span></label>
-  <div class="dim" data-i18n="p_badgeHelp">このページを読み込んでから隠した文の数です（同じ文は 1 つ）。ニコニコ動画の流れるコメントは、止める一覧に入れた数なので大きくなります。</div>
-  <div class="row" style="margin-top:6px"><span data-i18n="p_dailyLimit">1 日の上限</span><input type="text" id="dailyLimit" style="width:70px"><span data-i18n="p_unit">件</span></div>
-  <div id="limitBad" style="color:#d33;font-size:12px" role="alert" data-i18n="p_limitBad" hidden>数で入れてください（例: 20000）。上限は前の値のままです。</div>
-  <div class="dim" id="limitNote"></div>
-</section>
-
-<section>
-  <div class="cap" data-i18n="p_scope">適用する範囲</div>
-  <div class="cap" style="font-weight:normal" data-i18n="p_sitesCap" data-i18n-args="nameSites">使うサイト（1 行に 1 ホスト。自由に足せます）</div>
-  <textarea id="sites" spellcheck="false" style="height:72px"></textarea>
-  <div class="dim" data-i18n="p_sitesHelp">はじめから入っているのは、投稿を 1 件ずつ正確に拾える対応サイトです（Mastodon は画面で見分けます）。足したサイトでは、本文らしい段落を自動で拾います。</div>
-  <label style="margin-top:6px"><input type="checkbox" id="generic"> <span data-i18n="p_generic">上の一覧以外の全ページにも適用する</span></label>
-  <div class="dim" data-i18n="p_genericHelp" data-i18n-args="nameExclude">パスワード欄が見えるページと、名前が銀行・ログインらしいサイトは自動では拾いませんが、これは推測なので漏れがあります。人に見せたくない文面が出るサイトは「使わないサイト」に足してください。</div>
-  <label style="margin-top:6px"><input type="checkbox" id="nicoDanmaku"> <span data-i18n="p_nico">ニコニコ動画の流れるコメントも判定する</span></label>
-  <label style="margin-top:6px"><input type="checkbox" id="joke"> <span data-i18n="p_joke">冗談を表示させやすくする（流れるコメント・配信のチャット）</span></label>
-  <div class="dim" data-i18n="p_jokeHelp">入れると、「〇〇淫夢」のような呼び名だけの文や、画面の人物へのいじりのツッコミを隠しにくくします。ほかの視聴者への罵りは聞かないので、冗談でも本気でも、攻撃的などの決まりに当たらないかぎり表示されます。</div>
-  <div class="cap" style="margin-top:8px" data-i18n="p_excludeCap" data-i18n-args="nameExclude">使わないサイト（1 行に 1 ホスト）</div>
-  <textarea id="exclude" spellcheck="false" style="height:72px"></textarea>
-</section>
-
-<section>
-  <div class="cap" data-i18n="p_topicsCap">話題で隠す（試作）</div>
-  <div class="dim" id="topicNote"></div>
-  <div id="topics" style="margin-top:4px"></div>
-  <div class="dim" style="margin-top:8px" id="topicHelp"></div>
-</section>
-
-<section>
-  <div class="cap" data-i18n="p_muteCap">ミュートする語（1 行に 1 語）</div>
-  <textarea id="mute" spellcheck="false" style="height:56px"></textarea>
-  <div class="dim" data-i18n="p_muteHelp">入っている文は、AI の判定に送らずに必ず隠します（ネタバレや見たくない話題に）。2 字以上。部分一致なので、短い語はほかの語の中でも当たります。英字の大文字・小文字は区別しません。</div>
-</section>
-
-<section>
-  <div class="cap" data-i18n="p_allowCap">許可する語（1 行に 1 語）</div>
-  <textarea id="allow" spellcheck="false" style="height:56px"></textarea>
-  <div class="dim" data-i18n="p_allowHelp">入っている文は、AI の判定では隠しません（ミュートの語が入っていれば隠します）。AI の判定には送りません。その語が入った悪口や荒らしも見えるようになります。語の扱いはミュートの語と同じです。</div>
-</section>
-
-<section>
-  <div class="cap" data-i18n="p_notAttackCap">攻撃とみなさない語（1 行に 1 語）</div>
-  <textarea id="notAttack" spellcheck="false" style="height:56px"></textarea>
-  <div class="dim" data-i18n="p_notAttackHelp">入っている文も AI の判定に送りますが、その語だけでは悪口に数えないよう、問いに注を足します（仲間うちで普通に使う呼び名などに）。ほかの言い方で人を攻撃・見下し・脅していれば、ふつうに隠します。語の扱いはミュートの語と同じです。</div>
-</section>
-
-<section>
-  <div class="cap" data-i18n="p_testCap">文で試す</div>
-  <textarea id="testText" placeholder="投稿の文を貼ると、jev の点数を出します（キャッシュは使いません）" data-i18n-placeholder="p_testPh"></textarea>
-  <div class="row"><button id="test" data-i18n="p_testBtn">判定</button><span id="testOut" class="dim"></span></div>
-</section>
-
-<section class="dim">
-  <a href="https://atemizu.github.io/itoyomi/privacy.html" target="_blank" rel="noopener" data-i18n="p_privacy">送られる文とその扱い</a><span data-i18n="p_unofficial"> ・ TypeSafe 社とは無関係の非公式の拡張機能です。</span>
-  <div><button id="clear" style="margin-top:6px" data-i18n="p_clearCache">判定のキャッシュを消す</button></div>
-</section>
 </div>
+  </div>
 <script type="module" src="popup.js"></script>
 </body>
 </html>

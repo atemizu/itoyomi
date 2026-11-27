@@ -82,17 +82,13 @@ globalThis.JEV_DEFAULT_SITES = [
 ];
 // 前の版は siSeen を「使うサイト」の欄を触ったときだけ保存していた。siSeen の無い保存済みの設定は、ここまで（はじめの 14 件）を見たものとして扱う
 globalThis.JEV_SITES_BASE = 14;
-globalThis.jevSites = (s) => {
-  const D = globalThis.JEV_DEFAULT_SITES;
-  if (!s || !Array.isArray(s.sites)) return D;
-  const seen = new Set(Array.isArray(s.siSeen) ? s.siSeen : D.slice(0, globalThis.JEV_SITES_BASE));
-  const add = D.filter((h) => !seen.has(h) && !s.sites.includes(h));
-  return add.length ? [...s.sites, ...add] : s.sites;
-};
+globalThis.jevSites = (s) => (s && s.sitesUser && Array.isArray(s.sites) ? s.sites : []);
 // 既定のしきい値。3.0.1 までは 0.7 だった。設定は丸ごと保存されるので、保存済みの 0.7 が「既定のまま」か「自分で選んだ」かは
 // 区別できない。3.0.2 からは、つまみを動かしたときに thUser の印を付ける。印の無い 0.7 は既定のままと見なして、新しい既定に合わせる。
 globalThis.JEV_THRESHOLD = 0.5;
 globalThis.jevThreshold = (s) => (s && typeof s.threshold === 'number' && (s.thUser || s.threshold !== 0.7) ? s.threshold : globalThis.JEV_THRESHOLD);
+globalThis.JEV_MODE = 'remove';
+globalThis.jevMode = (s) => (s && (s.mode === 'collapse' || s.mode === 'remove') && (s.modeUser || s.mode !== 'collapse') ? s.mode : globalThis.JEV_MODE);
 globalThis.JEV_DEFAULT_BASE = 34; // 2.x までの既定の数（exSeen を持たない古い設定は、ここまでを見たものとして扱う）
 // 保存された一覧に、その人がまだ見ていない既定を足す（自分で外した既定は戻さない）
 globalThis.jevExclude = (s) => {
@@ -219,10 +215,45 @@ globalThis.jevQset = (qv) => globalThis.JEV_QSETS[globalThis.jevQvNorm(qv)];
 globalThis.jevMainKeys = (qv) => { const q = globalThis.jevQset(qv); return q.main || q.keys; };
 // 組の中の鍵 → 名前（短い名前は short: true）
 // 画面の名前は鍵（cat_<版>_<鍵>・catS_<版>_<鍵>）から引く。表の日本語は書き出しと、鍵が引けないときのため
-globalThis.jevCatName = (qv, k, short = false) => {
+globalThis.jevCatName = (qv, k, short = false, custom = null) => {
+  if (qv === 'custom') {
+    const hit = Array.isArray(custom) && custom.find((q) => q.key === k);
+    return (hit && hit.label) || k;
+  }
   const v = globalThis.jevQvNorm(qv), t = globalThis.jevT(`${short ? 'catS' : 'cat'}_${v}_${k}`);
   if (t) return t;
   const q = globalThis.jevQset(v), i = q.keys.indexOf(k); return i < 0 ? k : (short ? q.short : q.names)[i];
+};
+// カスタム問い（高度な設定）の正規化。空や不正なら null（既定の問いを使う）
+globalThis.jevCustomQuestions = (list) => {
+  if (!Array.isArray(list) || !list.length) return null;
+  const out = [], seen = new Set();
+  for (const item of list) {
+    if (!item || typeof item !== 'object') continue;
+    const key = String(item.key || '').trim().replace(/[^a-zA-Z0-9_]/g, '');
+    const instructions = String(item.instructions || '').trim();
+    if (!key || !instructions || seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      key,
+      label: String(item.label || '').trim() || key,
+      instructions,
+      trueCriteria: String(item.trueCriteria || '').trim(),
+      falseCriteria: String(item.falseCriteria || '').trim(),
+    });
+  }
+  return out.length ? out : null;
+};
+// 話題・ページ種類のカスタム質問文（{ [key]: instructions }）を正規化
+globalThis.jevCustomInstructions = (map, allowedKeys) => {
+  if (!map || typeof map !== 'object' || Array.isArray(map)) return null;
+  const out = {};
+  let has = false;
+  for (const k of allowedKeys || []) {
+    const v = typeof map[k] === 'string' ? map[k].trim() : '';
+    if (v) { out[k] = v; has = true; }
+  }
+  return has ? out : null;
 };
 // 分類のチェックの保存値を読む。知っている鍵だけ（今の組で外した contempt は読まない）。既定は全部 入
 globalThis.JEV_CAT_KEYS = ['attack', 'divisive', 'quarrel', 'manip', 'wrap', 'vp'];
@@ -261,10 +292,12 @@ globalThis.jevTopicsOn = (set) => !!set && Object.values(set).some((v) => v !== 
 globalThis.jevTopicHit = (scores, topics, set) => {
   if (!scores || !topics || !set) return null;
   const { hit, base } = globalThis.JEV_TOPIC;
-  const qv = globalThis.jevQvNorm(scores.qv), keys = globalThis.jevMainKeys(qv); // 門は attack・manip（q5 系。wrap・vp は入れない）
+  const isCustom = scores.qv === 'custom';
+  const qv = isCustom ? 'custom' : globalThis.jevQvNorm(scores.qv);
+  const keys = isCustom ? Object.keys(scores).filter((k) => k !== 'qv' && typeof scores[k] === 'number') : globalThis.jevMainKeys(qv);
   let cat = keys[0];
   for (const c of keys.slice(1)) if (scores[c] > scores[cat]) cat = c;
-  const max = scores[cat]; // 分類のチェックを外していても、組の 3 つ全部で見る
+  const max = cat ? scores[cat] : 0; // 分類のチェックを外していても、組の 3 つ全部で見る
   let best = null;
   for (const [k] of globalThis.JEV_TOPICS) {
     const mode = set[k], v = topics[k];
@@ -291,7 +324,17 @@ globalThis.jevWrapHit = (scores, topics, settings) => {
   return { score: scores.wrap, partner, lump: lump !== null };
 };
 // 隠すか: { hide, by, top, score, qv, … }。by は jev（ふつうの決まり）・wrap（包み紙）・vp（ほかの視聴者への罵り）・topic（話題の行。th に jevTopicHit の答え）
-globalThis.jevVerdict = (scores, topics, settings) => {
+globalThis.jevVerdict = (scores, topics, settings, pt = '') => {
+  if (scores && scores.qv === 'custom') {
+    let top = null, score = 0;
+    for (const [c, v] of Object.entries(scores)) {
+      if (c !== 'qv' && typeof v === 'number' && v > score) { top = c; score = v; }
+    }
+    if (top !== null && score >= settings.threshold) return { hide: true, by: 'jev', top, score, qv: 'custom' };
+    const h = globalThis.jevTopicHit(scores, topics, settings.topics);
+    if (h) return { hide: true, by: 'topic', top, score: h.score, topic: h.topic, th: h, qv: 'custom' };
+    return { hide: false, by: 'jev', top, score, qv: 'custom' };
+  }
   const qv = globalThis.jevQvNorm(scores && scores.qv);
   let top = null, score = 0;
   for (const c of globalThis.jevMainKeys(qv)) if (settings.cats[c] && scores[c] > score) { top = c; score = scores[c]; }
@@ -299,13 +342,21 @@ globalThis.jevVerdict = (scores, topics, settings) => {
   const w = globalThis.jevWrapHit(scores, topics, settings);
   if (w) return { hide: true, by: 'wrap', top: 'wrap', score: w.score, qv, partner: w.partner };
   if (globalThis.jevQset(qv).keys.includes('vp') && !(settings.cats && settings.cats.vp === false) && scores.vp >= globalThis.JEV_VP.vp) return { hide: true, by: 'vp', top: 'vp', score: scores.vp, qv };
-  const h = globalThis.jevTopicHit(scores, topics, settings.topics);
-  if (h) return { hide: true, by: 'topic', top, score: h.score, topic: h.topic, th: h, qv };
+  // 辞書・百科事典（q5r）や小説本文（q5f）を自分で開いて読んでいるときは、「話題で隠す」で記事が穴あきにならないようにする
+  if (qv !== 'q5r' && qv !== 'q5f') {
+    // ニュース記事・ニュース見出し一覧（pt === 'news'）では、事実報道（スパイ・企業計画・諜報など）が「陰謀論」で誤爆しやすいため、
+    // ニュースページ上の conspiracy は「攻撃的な文を隠す（strict）」相当として扱う
+    const tset = pt === 'news' && settings.topics && settings.topics.conspiracy === 'hide'
+      ? { ...settings.topics, conspiracy: 'strict' }
+      : settings.topics;
+    const h = globalThis.jevTopicHit(scores, topics, tset);
+    if (h) return { hide: true, by: 'topic', top, score: h.score, topic: h.topic, th: h, qv };
+  }
   return { hide: false, by: 'jev', top, score, qv };
 };
 // ---- ページの種類（P）: 種類の点数 → { pt: 種類の名前, kind: 基本の組の種類 }。この順で見る（いちばん先に掲示板・コメント欄・SNS） ----
-// discussion 0.6 以上 → ふつうの問い / fiction → 作品の本文（F1）/ fandom → wiki・ファンの百科事典（FAN）/ reference → 辞書・百科事典（REF）/ どれでもない（news を含む）→ ふつうの問い
-globalThis.JEV_PAGE = { hit: 0.6, order: [['discussion', 'site'], ['fiction', 'fic'], ['fandom', 'fan'], ['reference', 'ref']] };
+// discussion 0.6 以上 → ふつうの問い / fiction → 作品の本文（F1）/ fandom → wiki・ファンの百科事典（FAN）/ reference → 辞書・百科事典（REF）/ news → ニュース（ふつうの問い＋pt='news'）
+globalThis.JEV_PAGE = { hit: 0.6, order: [['discussion', 'site'], ['fiction', 'fic'], ['fandom', 'fan'], ['reference', 'ref'], ['news', 'site']] };
 globalThis.jevPageKind = (ps) => {
   if (!ps || typeof ps !== 'object') return { pt: '', kind: 'site' };
   for (const [k, kind] of globalThis.JEV_PAGE.order) if (ps[k] >= globalThis.JEV_PAGE.hit) return { pt: k, kind };

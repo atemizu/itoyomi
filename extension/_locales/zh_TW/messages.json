@@ -1,974 +1,1370 @@
 {
- "extName": {
-  "message": "itoyomi",
-  "description": "Extension name. Keep \"itoyomi\". Max 75 chars."
- },
- "extDesc": {
-  "message": "由 AI 依意圖辨識並隱藏網路上攻擊、煽動、爭吵的文字。判定使用 TypeSafe 的 jev。目前為實驗，使用費由開發者負擔（可能不經預告結束）。",
-  "description": "Store description. Max 132 chars."
- },
- "pluralLocale": {
-  "message": "zh-TW",
-  "description": "BCP 47 locale used for Intl.PluralRules for this bundle (e.g. en, fr, pt-BR). Do not translate; set to this language."
- },
- "sepNames": {
-  "message": "、",
-  "description": "Separator placed between 3 category names, e.g. \"A・B・C\". Use the natural list separator of the language (e.g. \", \")."
- },
- "badgePause": {
-  "message": "休",
-  "description": "Toolbar badge (max 3 characters) shown while the extension is resting / paused until a limit resets."
- },
- "namePrefix": {
-  "message": "$1 — $2",
-  "description": "$1 = extension name, $2 = state text. Toolbar tooltip."
- },
- "cat_q2_attack": {
-  "message": "攻擊與侮辱",
-  "description": "Category name (question set q2): attack. Same text across q3/q4/q4n/q4l."
- },
- "catS_q2_attack": {
-  "message": "攻擊",
-  "description": "Short category name for compact score lines (question set q2): attack."
- },
- "cat_q2_divisive": {
-  "message": "煽動與分化",
-  "description": "Category name (question set q2): divisive. Same text across q3/q4/q4n/q4l."
- },
- "catS_q2_divisive": {
-  "message": "煽動",
-  "description": "Short category name for compact score lines (question set q2): divisive."
- },
- "cat_q2_quarrel": {
-  "message": "爭吵",
-  "description": "Category name (question set q2): quarrel. Same text across q3/q4/q4n/q4l."
- },
- "catS_q2_quarrel": {
-  "message": "爭吵",
-  "description": "Short category name for compact score lines (question set q2): quarrel."
- },
- "cat_q3_attack": {
-  "message": "攻擊性",
-  "description": "Category name (question set q3): attack. Same text across q3/q4/q4n/q4l."
- },
- "catS_q3_attack": {
-  "message": "攻擊性",
-  "description": "Short category name for compact score lines (question set q3): attack."
- },
- "cat_q3_contempt": {
-  "message": "輕蔑",
-  "description": "Category name (question set q3): contempt. Same text across q3/q4/q4n/q4l."
- },
- "catS_q3_contempt": {
-  "message": "輕蔑",
-  "description": "Short category name for compact score lines (question set q3): contempt."
- },
- "cat_q3_manip": {
-  "message": "操弄性",
-  "description": "Category name (question set q3): manip. Same text across q3/q4/q4n/q4l."
- },
- "catS_q3_manip": {
-  "message": "操弄性",
-  "description": "Short category name for compact score lines (question set q3): manip."
- },
- "cat_q4_attack": {
-  "message": "攻擊性",
-  "description": "Category name (question set q4): attack. Same text across q3/q4/q4n/q4l."
- },
- "catS_q4_attack": {
-  "message": "攻擊性",
-  "description": "Short category name for compact score lines (question set q4): attack."
- },
- "cat_q4_contempt": {
-  "message": "輕蔑",
-  "description": "Category name (question set q4): contempt. Same text across q3/q4/q4n/q4l."
- },
- "catS_q4_contempt": {
-  "message": "輕蔑",
-  "description": "Short category name for compact score lines (question set q4): contempt."
- },
- "cat_q4_manip": {
-  "message": "操弄性",
-  "description": "Category name (question set q4): manip. Same text across q3/q4/q4n/q4l."
- },
- "catS_q4_manip": {
-  "message": "操弄性",
-  "description": "Short category name for compact score lines (question set q4): manip."
- },
- "cat_q4n_attack": {
-  "message": "攻擊性",
-  "description": "Category name (question set q4n): attack. Same text across q3/q4/q4n/q4l."
- },
- "catS_q4n_attack": {
-  "message": "攻擊性",
-  "description": "Short category name for compact score lines (question set q4n): attack."
- },
- "cat_q4n_contempt": {
-  "message": "輕蔑",
-  "description": "Category name (question set q4n): contempt. Same text across q3/q4/q4n/q4l."
- },
- "catS_q4n_contempt": {
-  "message": "輕蔑",
-  "description": "Short category name for compact score lines (question set q4n): contempt."
- },
- "cat_q4n_manip": {
-  "message": "操弄性",
-  "description": "Category name (question set q4n): manip. Same text across q3/q4/q4n/q4l."
- },
- "catS_q4n_manip": {
-  "message": "操弄性",
-  "description": "Short category name for compact score lines (question set q4n): manip."
- },
- "cat_q4l_attack": {
-  "message": "攻擊性",
-  "description": "Category name (question set q4l): attack. Same text across q3/q4/q4n/q4l."
- },
- "catS_q4l_attack": {
-  "message": "攻擊性",
-  "description": "Short category name for compact score lines (question set q4l): attack."
- },
- "cat_q4l_contempt": {
-  "message": "輕蔑",
-  "description": "Category name (question set q4l): contempt. Same text across q3/q4/q4n/q4l."
- },
- "catS_q4l_contempt": {
-  "message": "輕蔑",
-  "description": "Short category name for compact score lines (question set q4l): contempt."
- },
- "cat_q4l_manip": {
-  "message": "操弄性",
-  "description": "Category name (question set q4l): manip. Same text across q3/q4/q4n/q4l."
- },
- "catS_q4l_manip": {
-  "message": "操弄性",
-  "description": "Short category name for compact score lines (question set q4l): manip."
- },
- "cat_q5_attack": {
-  "message": "攻擊性",
-  "description": "Category name (q5, rec11)."
- },
- "catS_q5_attack": {
-  "message": "攻擊性",
-  "description": "Short category name (q5, rec11)."
- },
- "cat_q5_manip": {
-  "message": "操弄性",
-  "description": "Category name (q5, rec11)."
- },
- "catS_q5_manip": {
-  "message": "操弄性",
-  "description": "Short category name (q5, rec11)."
- },
- "cat_q5_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Category name (q5, rec11)."
- },
- "catS_q5_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Short category name (q5, rec11)."
- },
- "cat_q5n_attack": {
-  "message": "攻擊性",
-  "description": "Category name (q5n, rec11)."
- },
- "catS_q5n_attack": {
-  "message": "攻擊性",
-  "description": "Short category name (q5n, rec11)."
- },
- "cat_q5n_manip": {
-  "message": "操弄性",
-  "description": "Category name (q5n, rec11)."
- },
- "catS_q5n_manip": {
-  "message": "操弄性",
-  "description": "Short category name (q5n, rec11)."
- },
- "cat_q5n_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Category name (q5n, rec11)."
- },
- "catS_q5n_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Short category name (q5n, rec11)."
- },
- "cat_q5n_vp": {
-  "message": "辱罵其他觀眾",
-  "description": "Category name (q5n, rec11)."
- },
- "catS_q5n_vp": {
-  "message": "辱罵其他觀眾",
-  "description": "Short category name (q5n, rec11)."
- },
- "cat_q5l_attack": {
-  "message": "攻擊性",
-  "description": "Category name (q5l, rec11)."
- },
- "catS_q5l_attack": {
-  "message": "攻擊性",
-  "description": "Short category name (q5l, rec11)."
- },
- "cat_q5l_manip": {
-  "message": "操弄性",
-  "description": "Category name (q5l, rec11)."
- },
- "catS_q5l_manip": {
-  "message": "操弄性",
-  "description": "Short category name (q5l, rec11)."
- },
- "cat_q5l_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Category name (q5l, rec11)."
- },
- "catS_q5l_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Short category name (q5l, rec11)."
- },
- "cat_q5l_vp": {
-  "message": "辱罵其他觀眾",
-  "description": "Category name (q5l, rec11)."
- },
- "catS_q5l_vp": {
-  "message": "辱罵其他觀眾",
-  "description": "Short category name (q5l, rec11)."
- },
- "cat_q5nj_attack": {
-  "message": "攻擊性",
-  "description": "Category name (q5nj, rec11)."
- },
- "catS_q5nj_attack": {
-  "message": "攻擊性",
-  "description": "Short category name (q5nj, rec11)."
- },
- "cat_q5nj_manip": {
-  "message": "操弄性",
-  "description": "Category name (q5nj, rec11)."
- },
- "catS_q5nj_manip": {
-  "message": "操弄性",
-  "description": "Short category name (q5nj, rec11)."
- },
- "cat_q5nj_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Category name (q5nj, rec11)."
- },
- "catS_q5nj_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Short category name (q5nj, rec11)."
- },
- "cat_q5lj_attack": {
-  "message": "攻擊性",
-  "description": "Category name (q5lj, rec11)."
- },
- "catS_q5lj_attack": {
-  "message": "攻擊性",
-  "description": "Short category name (q5lj, rec11)."
- },
- "cat_q5lj_manip": {
-  "message": "操弄性",
-  "description": "Category name (q5lj, rec11)."
- },
- "catS_q5lj_manip": {
-  "message": "操弄性",
-  "description": "Short category name (q5lj, rec11)."
- },
- "cat_q5lj_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Category name (q5lj, rec11)."
- },
- "catS_q5lj_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Short category name (q5lj, rec11)."
- },
- "cat_q5f_attack": {
-  "message": "攻擊性",
-  "description": "Category name (q5f, rec11)."
- },
- "catS_q5f_attack": {
-  "message": "攻擊性",
-  "description": "Short category name (q5f, rec11)."
- },
- "cat_q5f_manip": {
-  "message": "操弄性",
-  "description": "Category name (q5f, rec11)."
- },
- "catS_q5f_manip": {
-  "message": "操弄性",
-  "description": "Short category name (q5f, rec11)."
- },
- "cat_q5f_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Category name (q5f, rec11)."
- },
- "catS_q5f_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Short category name (q5f, rec11)."
- },
- "cat_q5r_attack": {
-  "message": "攻擊性",
-  "description": "Category name (q5r, rec11)."
- },
- "catS_q5r_attack": {
-  "message": "攻擊性",
-  "description": "Short category name (q5r, rec11)."
- },
- "cat_q5r_manip": {
-  "message": "操弄性",
-  "description": "Category name (q5r, rec11)."
- },
- "catS_q5r_manip": {
-  "message": "操弄性",
-  "description": "Short category name (q5r, rec11)."
- },
- "cat_q5r_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Category name (q5r, rec11)."
- },
- "catS_q5r_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Short category name (q5r, rec11)."
- },
- "cat_q5g_attack": {
-  "message": "攻擊性",
-  "description": "Category name (q5g, rec11)."
- },
- "catS_q5g_attack": {
-  "message": "攻擊性",
-  "description": "Short category name (q5g, rec11)."
- },
- "cat_q5g_manip": {
-  "message": "操弄性",
-  "description": "Category name (q5g, rec11)."
- },
- "catS_q5g_manip": {
-  "message": "操弄性",
-  "description": "Short category name (q5g, rec11)."
- },
- "cat_q5g_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Category name (q5g, rec11)."
- },
- "catS_q5g_wrap": {
-  "message": "偽裝的攻擊",
-  "description": "Short category name (q5g, rec11)."
- },
- "topic_celeb": {
-  "message": "名人的負面話題",
-  "description": "Short topic name (celeb) used in scores and hidden labels."
- },
- "topicRow_celeb": {
-  "message": "關於演藝圈與名人的負面貼文",
-  "description": "Topic row title (celeb) in the popup list."
- },
- "topic_politics": {
-  "message": "政治話題",
-  "description": "Short topic name (politics) used in scores and hidden labels."
- },
- "topicRow_politics": {
-  "message": "與政治相關的攻擊性、分化性貼文",
-  "description": "Topic row title (politics) in the popup list."
- },
- "topic_social": {
-  "message": "意見分歧的話題",
-  "description": "Short topic name (social) used in scores and hidden labels."
- },
- "topicRow_social": {
-  "message": "意見分歧的社會議題本身",
-  "description": "Topic row title (social) in the popup list."
- },
- "topic_conspiracy": {
-  "message": "陰謀論",
-  "description": "Short topic name (conspiracy) used in scores and hidden labels."
- },
- "topicRow_conspiracy": {
-  "message": "陰謀論",
-  "description": "Topic row title (conspiracy) in the popup list."
- },
- "topic_lewd": {
-  "message": "黃色笑話",
-  "description": "Short topic name (lewd) used in scores and hidden labels."
- },
- "topicRow_lewd": {
-  "message": "黃色笑話",
-  "description": "Topic row title (lewd) in the popup list."
- },
- "topic_lump": {
-  "message": "一概而論地貶低某類人的話",
-  "description": "Short topic name (lump) used in scores and hidden labels. (t6: only generalizations that put down or mock a group; praise or neutral generalizations do not count.)"
- },
- "topicRow_lump": {
-  "message": "一概而論地貶低某類人的話",
-  "description": "Topic row title (lump) in the popup list. (t6: only generalizations that put down or mock a group; praise or neutral generalizations do not count.)"
- },
- "topic_spam": {
-  "message": "洗版與灌水",
-  "description": "Short topic name (spam) used in scores and hidden labels."
- },
- "topicRow_spam": {
-  "message": "洗版與無意義的連續貼文",
-  "description": "Topic row title (spam) in the popup list."
- },
- "topicMode_hide": {
-  "message": "整個隱藏這個話題",
-  "description": "Topic option: hide every post on this topic."
- },
- "topicMode_strict": {
-  "message": "隱藏這個話題中的攻擊性文字",
-  "description": "Topic option: hide only hostile posts on this topic."
- },
- "topicMode_off": {
-  "message": "關",
-  "description": "Topic option: off."
- },
- "state_on": {
-  "message": "正在這個頁面上運作"
- },
- "state_consent": {
-  "message": "尚未同意初始說明，因此沒有運作"
- },
- "state_off": {
-  "message": "「$1」已關閉，因此沒有運作",
-  "description": "$1 = name of the \"Enabled\" switch (p_enabled)."
- },
- "state_exclude": {
-  "message": "這個網站在「$1」中，因此沒有運作",
-  "description": "$1 = name of the excluded-sites list (nameExclude)."
- },
- "state_unlisted": {
-  "message": "這個網站不在「$1」中，因此沒有運作（套用到所有頁面已關閉）",
-  "description": "$1 = name of the sites list (nameSites)."
- },
- "state_private": {
-  "message": "這個網站的名稱看起來像銀行或登入頁，因此不會自動擷取（加入「$1」即可運作）",
-  "description": "$1 = name of the sites list (nameSites)."
- },
- "state_login": {
-  "message": "頁面上有密碼欄位，因此已暫停"
- },
- "state_edit": {
-  "message": "這是可編輯的頁面，因此已暫停"
- },
- "state_stale": {
-  "message": "擴充功能已更新。重新載入這個分頁即可運作"
- },
- "state_none": {
-  "message": "沒有在這個頁面上運作（itoyomi 無法進入的頁面，或仍在載入中）"
- },
- "nameSites": {
-  "message": "使用的網站",
-  "description": "Name of the list of sites where the extension runs."
- },
- "nameExclude": {
-  "message": "不使用的網站",
-  "description": "Name of the list of sites where the extension never runs."
- },
- "label_mute": {
-  "message": "點擊顯示 — 已隱藏：含有靜音字詞",
-  "description": "Label on a hidden post. Shown on one line and cut at the end, so put \"click to show\" early in languages other than Japanese."
- },
- "label_jev": {
-  "message": "點擊顯示 — 已隱藏對立性內容（$1 $2%）",
-  "description": "$1 = category name, $2 = percent number. Same line-cut note as label_mute."
- },
- "label_topicHide": {
-  "message": "點擊顯示 — 已依話題（$1）隱藏",
-  "description": "$1 = short topic name."
- },
- "label_topicStrict": {
-  "message": "點擊顯示 — 已依 $1、$2 $3% 隱藏",
-  "description": "$1 = short topic name, $2 = category name, $3 = percent number."
- },
- "why_topicHide": {
-  "message": "話題（$1）",
-  "description": "$1 = short topic name. Reason shown in the test result."
- },
- "why_topicStrict": {
-  "message": "$1、$2 $3%",
-  "description": "$1 = short topic name, $2 = category name, $3 = percent number."
- },
- "restingPrefix": {
-  "message": "休息中：$1",
-  "description": "$1 = the reason (a full sentence)."
- },
- "tipHidden_one": {
-  "message": " ・ 已隱藏的文字 $1（自載入後累計，相同文字算 1 則）",
-  "description": "$1 = count. Appended to the tab tooltip (keep the leading separator)."
- },
- "tipHidden_other": {
-  "message": " ・ 已隱藏的文字 $1（自載入後累計，相同文字算 1 則）",
-  "description": "$1 = count. Appended to the tab tooltip (keep the leading separator)."
- },
- "err_dayCapKey_one": {
-  "message": "已達每日上限（$1 則）。今天不再隱藏",
-  "description": "$1 = daily limit (number of requests)."
- },
- "err_dayCapKey_other": {
-  "message": "已達每日上限（$1 則）。今天不再隱藏",
-  "description": "$1 = daily limit (number of requests)."
- },
- "err_dayCapFree_one": {
-  "message": "已達免費額度在本端的上限（$1 則）。將於 $2 恢復",
-  "description": "$1 = limit, $2 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $2)."
- },
- "err_dayCapFree_other": {
-  "message": "已達免費額度在本端的上限（$1 則）。將於 $2 恢復",
-  "description": "$1 = limit, $2 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $2)."
- },
- "err_paused": {
-  "message": "已暫停"
- },
- "err_queueFull": {
-  "message": "等待佇列已滿"
- },
- "err_lowCap": {
-  "message": "已達聊天與彈幕留言的上限"
- },
- "err_timeout": {
-  "message": "jev 未在時限內回應"
- },
- "err_network": {
-  "message": "無法連線到 jev"
- },
- "err_stale": {
-  "message": "這是設定變更前的查詢"
- },
- "err_busy30": {
-  "message": "受到使用限制或伺服器繁忙（HTTP $1）。休息 30 秒",
-  "description": "$1 = HTTP status code."
- },
- "err_streak1min": {
-  "message": "$1。連續發生，休息 1 分鐘",
-  "description": "$1 = the error sentence."
- },
- "err_http": {
-  "message": "jev 回傳了錯誤（HTTP $1）",
-  "description": "$1 = HTTP status code."
- },
- "err_key": {
-  "message": "API 金鑰無效（HTTP $1）",
-  "description": "$1 = HTTP status code."
- },
- "err_balance": {
-  "message": "餘額似乎不足（HTTP 402）"
- },
- "err_tooLong": {
-  "message": "文字太長，無法判定"
- },
- "err_reject5min": {
-  "message": "jev 不接受請求（HTTP $1）$2。休息 5 分鐘",
-  "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
- },
- "err_reject": {
-  "message": "jev 不接受請求（HTTP $1）$2",
-  "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
- },
- "err_streak5min": {
-  "message": "$1。連續發生，休息 5 分鐘",
-  "description": "$1 = the error sentence."
- },
- "err_consent": {
-  "message": "需要先同意初始說明"
- },
- "err_off": {
-  "message": "關閉期間不進行判定"
- },
- "err_blocked": {
-  "message": "已設定不在這個頁面使用"
- },
- "err_noAnswers": {
-  "message": "回應中沒有 answers",
-  "description": "Keep the word \"answers\" (field name)."
- },
- "err_badAnswer": {
-  "message": "無法讀取回應中的 $1",
-  "description": "$1 = field name (untranslated)."
- },
- "relay_ended": {
-  "message": "免費額度已結束。設定您自己的 TypeSafe API 金鑰即可使用。目前不會隱藏任何內容"
- },
- "relay_unavailable": {
-  "message": "免費額度目前無法使用。設定您自己的 TypeSafe API 金鑰即可使用。目前不會隱藏任何內容"
- },
- "relay_userLimit": {
-  "message": "今天的免費額度已用完。將於 $1 恢復（設定您自己的 TypeSafe API 金鑰即可使用）",
-  "description": "$1 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $1)."
- },
- "relay_ipLimit": {
-  "message": "來自這個網路連線的免費額度已達上限。將於 $1 恢復（設定您自己的 TypeSafe API 金鑰即可使用）",
-  "description": "$1 = local time when the free tier resets (Japanese text does not use $1)."
- },
- "relay_forbidden": {
-  "message": "中繼伺服器不接受請求（未被認定為來自擴充功能的請求）"
- },
- "relay_badRequest": {
-  "message": "中繼伺服器不接受這段文字"
- },
- "relay_unreachable": {
-  "message": "中繼伺服器無法連線到 jev"
- },
- "relay_upstream": {
-  "message": "jev 繁忙或回傳了錯誤（HTTP $1）",
-  "description": "$1 = HTTP status code."
- },
- "relay_other": {
-  "message": "中繼伺服器回傳了錯誤（HTTP $1）",
-  "description": "$1 = HTTP status code."
- },
- "p_enabled": {
-  "message": "啟用",
-  "description": "Name of the main on/off switch. Other texts refer to it by this name."
- },
- "p_consentCap": {
-  "message": "開始之前"
- },
- "p_consentLead": {
-  "message": "itoyomi 會將瀏覽中頁面顯示的文字（包含畫面上下方不遠處、尚未看到的部分）傳送到外部，以判定是否為攻擊、煽動或爭吵。此外，為了分辨頁面的類型（討論區、小說、辭典等），每個頁面還會傳送一次頁面的 URL（去掉 # 之後的部分和追蹤參數）、標題與最先的 6 則文字。"
- },
- "p_consentLi1": {
-  "message": "傳送對象：進行判定的 TypeSafe（AI 公司）。使用免費額度時，會經過開發者為支付使用費而設置的中繼伺服器（若填入自己的 API 金鑰，則直接傳送給 TypeSafe）。"
- },
- "p_consentLi2": {
-  "message": "只用於判定。中繼伺服器的設計不會保存、也不會記錄傳送的內容。「不視為攻擊的字詞」中的字詞，只有在文字含有該字詞時才會傳送"
- },
- "p_consentLi3": {
-  "message": "電子郵件、銀行、AI 聊天等預設不在範圍內（可在設定中加入）"
- },
- "p_consentLi4": {
-  "message": "免費額度有每人每天的上限（約 3,000～4,000 次。開啟話題後每則文字用 2 次，頁面類型每個頁面用 1 次），也有整體的每日上限；達到後當天會停止",
-  "description": "Consent screen: limits of the free tier (3.2.0). The count is a rough estimate."
- },
- "p_consentNote": {
-  "message": "注意事項：原始碼已公開，但關於中繼伺服器，以目前的機制，使用者無法確認公開的程式碼與實際運作的程式是否相同。另一方面，擴充功能的程式碼在使用者的瀏覽器中執行，因此可以與公開的程式碼比對確認。從這些程式碼也能看出，關閉期間完全不會傳送任何文字。若對中繼伺服器有疑慮，請關閉擴充功能，或設定您自己的 TypeSafe API 金鑰（就不會經過中繼伺服器）。"
- },
- "p_agree": {
-  "message": "同意並開始"
- },
- "p_more": {
-  "message": "詳細說明",
-  "description": "Link to the privacy page (Japanese only)."
- },
- "p_consentFoot": {
-  "message": "在您同意之前，完全不會傳送任何文字。"
- },
- "p_siteOff": {
-  "message": "不在 $1 使用",
-  "description": "$1 = the site host name (shown in bold). Checkbox label."
- },
- "p_siteIncl": {
-  "message": "$1（包含 $2）",
-  "description": "$1 = listed parent host, $2 = current host."
- },
- "p_today": {
-  "message": "今天"
- },
- "p_keyCap": {
-  "message": "TypeSafe 的 API 金鑰（選填）"
- },
- "p_keyPh": {
-  "message": "未設定（使用免費額度）",
-  "description": "Placeholder of the API key field."
- },
- "p_save": {
-  "message": "儲存"
- },
- "p_forget": {
-  "message": "清除",
-  "description": "Button: delete the saved API key."
- },
- "p_model": {
-  "message": "模型"
- },
- "p_criteria": {
-  "message": "隱藏的標準"
- },
- "p_threshold": {
-  "message": "門檻"
- },
- "p_thHelp": {
-  "message": "數值越低，隱藏得越多（只是可疑的貼文也會被隱藏）。"
- },
- "p_mode": {
-  "message": "隱藏方式"
- },
- "p_modeCollapse": {
-  "message": "摺疊成 1 行（點擊展開）"
- },
- "p_modeRemove": {
-  "message": "完全移除，不留痕跡"
- },
- "p_badge": {
-  "message": "在圖示上顯示已隱藏的數量"
- },
- "p_badgeHelp": {
-  "message": "自載入這個頁面後已隱藏的文字數（相同文字算 1 則）。niconico 動畫的彈幕留言是列入阻擋清單的數量，因此會比較大。"
- },
- "p_dailyLimit": {
-  "message": "每日上限"
- },
- "p_limitBad": {
-  "message": "請輸入整數（例如 20000）。上限維持不變。",
-  "description": "Shown under the daily limit field when the typed value cannot be read as a whole number. The saved limit stays as it was."
- },
- "p_unit": {
-  "message": "次",
-  "description": "Unit after the daily limit number field (requests)."
- },
- "p_scope": {
-  "message": "套用範圍"
- },
- "p_sitesCap": {
-  "message": "$1（1 行 1 個主機，可自由新增）",
-  "description": "$1 = nameSites."
- },
- "p_sitesHelp": {
-  "message": "預設列入的是能逐則準確擷取貼文的支援網站（Mastodon 會從畫面判別）。在新增的網站上，會自動擷取看起來像內文的段落。"
- },
- "p_generic": {
-  "message": "也套用到上方清單以外的所有頁面"
- },
- "p_genericHelp": {
-  "message": "有密碼欄位的頁面，以及名稱看起來像銀行或登入頁的網站不會自動擷取，但這只是推測，可能有遺漏。若網站會顯示不想讓人看到的內容，請加入「$1」。",
-  "description": "$1 = nameExclude."
- },
- "p_nico": {
-  "message": "也判定 niconico 動畫的彈幕留言"
- },
- "p_joke": {
-  "message": "讓玩笑更容易顯示（彈幕與直播聊天室）"
- },
- "p_jokeHelp": {
-  "message": "勾選後，只有「〇〇淫夢」之類稱呼的文字，以及調侃畫面中人物的吐槽，會更不容易被隱藏。由於不再判定辱罵其他觀眾，無論是玩笑還是認真，只要不符合「攻擊性」等其他規則，都會顯示。"
- },
- "p_excludeCap": {
-  "message": "$1（1 行 1 個主機）",
-  "description": "$1 = nameExclude."
- },
- "p_topicsCap": {
-  "message": "依話題隱藏（實驗性功能）"
- },
- "p_muteCap": {
-  "message": "靜音字詞（1 行 1 個）"
- },
- "p_muteHelp": {
-  "message": "含有這些字詞的文字不會送去 AI 判定，一律隱藏（適合防雷或不想看的話題）。至少 2 個字。採部分比對，短的字詞也會在其他字詞中被比中。英文字母不分大小寫。"
- },
- "p_allowCap": {
-  "message": "允許字詞（1 行 1 個）"
- },
- "p_allowHelp": {
-  "message": "含有這些字詞的文字不會因 AI 判定而隱藏（若含有靜音字詞則仍會隱藏），也不會送去 AI 判定。含有這些字詞的謾罵或洗版也會顯示出來。字詞的處理方式與靜音字詞相同。"
- },
- "p_notAttackCap": {
-  "message": "不視為攻擊的字詞（1 行 1 個）"
- },
- "p_notAttackHelp": {
-  "message": "含有這些字詞的文字仍會送去 AI 判定，但會在問題中加上說明，使這個字詞本身不被算作辱罵（適用於圈內平常使用的稱呼等）。如果用其他說法攻擊、貶低或威脅他人，仍會照常隱藏。字詞的處理方式與靜音字詞相同。每個詞最多 30 個字元，每則文字只使用前 5 個詞。含有雙引號（\" “ ” 等）、換行或不可見字元的詞無法使用。"
- },
- "p_testCap": {
-  "message": "用文字測試",
-  "description": "Section name \"Try a text\". Other texts refer to it by this name."
- },
- "p_testPh": {
-  "message": "貼上貼文的文字，即可顯示 jev 的分數（不使用快取）",
-  "description": "Placeholder of the test text area."
- },
- "p_testBtn": {
-  "message": "判定"
- },
- "p_privacy": {
-  "message": "傳送的文字及其處理方式",
-  "description": "Link to the privacy page (Japanese only)."
- },
- "p_unofficial": {
-  "message": " ・ 這是與 TypeSafe 公司無關的非官方擴充功能。",
-  "description": "Text right after the privacy link (keep the leading separator)."
- },
- "p_clearCache": {
-  "message": "清除判定快取"
- },
- "pn_politics": {
-  "message": "在政治話題中，隱藏 $1 任一項達 $2% 以上的文字。不會隱藏即時新聞或溫和的意見。即使選「$3」，達到整體門檻以上的文字仍會被隱藏。",
-  "description": "$1 = three category names joined, $2 = percent number, $3 = topicMode_off."
- },
- "pn_social": {
-  "message": "「整個隱藏」也會隱藏對能源政策、國防、年金、稅務等議題的溫和贊成或反對。不會隱藏刑案、事故、治安相關的文字。",
-  "description": "Replace the examples with general ones (energy policy, defence, pensions, taxes). \"丸ごと隠す\" = topicModeShort_hide."
- },
- "pn_celeb": {
-  "message": "「整個隱藏」即使語氣不粗暴，只要是負面的八卦或批評就會隱藏。只提到名字的文字、稱讚的文字、結婚或轉會等消息則不會隱藏。"
- },
- "pn_spam": {
-  "message": "隱藏無意義的字元堆砌、亂碼、以同一字詞洗版的文字。不會隱藏「笑死我了」這類簡短的固定反應。廣告垃圾訊息不在範圍內。只有同一個字、只有 2 種左右英數字的重複（哈哈哈、666 等）、只有表情符號、只有符號的文字，原本就不會送去 AI，因此不會被這一行隱藏（在「用文字測試」中會顯示分數）。",
-  "description": "Replace the examples with ones of this language (see the translation notes)."
- },
- "pn_idle": {
-  "message": " 在目前的門檻（$1%）下，「隱藏攻擊性文字」不會增加任何效果。",
-  "description": "$1 = threshold percent. Appended (keep the leading space). \"攻撃的な文を隠す\" = topicModeShort_strict."
- },
- "p_limitCapped_one": {
-  "message": "免費額度下，本擴充功能每天最多 $1 次（可以設得更低；中繼伺服器按費用計算上限，可能更早停止；使用自己的金鑰則為 $2 次）。",
-  "description": "$1 = free-tier daily cap, $2 = the user's own limit."
- },
- "p_limitCapped_other": {
-  "message": "免費額度下，本擴充功能每天最多 $1 次（可以設得更低；中繼伺服器按費用計算上限，可能更早停止；使用自己的金鑰則為 $2 次）。",
-  "description": "$1 = free-tier daily cap, $2 = the user's own limit."
- },
- "p_limitFree_one": {
-  "message": "免費額度下，本擴充功能每天最多 $1 次（中繼伺服器按費用計算上限，長文字較多時可能更早停止）。",
-  "description": "$1 = free-tier daily cap."
- },
- "p_limitFree_other": {
-  "message": "免費額度下，本擴充功能每天最多 $1 次（中繼伺服器按費用計算上限，長文字較多時可能更早停止）。",
-  "description": "$1 = free-tier daily cap."
- },
- "p_topicHelp": {
-  "message": "「$1」＝該話題的文字即使沒有惡意也會隱藏／「$2」＝在該話題的文字中，隱藏 $3 任一項達 $4% 以上的文字（即使低於整體門檻）。",
-  "description": "$1 = topicMode_hide, $2 = topicMode_strict, $3 = three category names joined, $4 = percent number."
- },
- "p_softAgain_one": {
-  "message": "（暫時休息。約 $1 分鐘後重新確認，期間不會隱藏任何內容）",
-  "description": "$1 = minutes."
- },
- "p_softAgain_other": {
-  "message": "（暫時休息。約 $1 分鐘後重新確認，期間不會隱藏任何內容）",
-  "description": "$1 = minutes."
- },
- "p_again_one": {
-  "message": "（約 $1 分鐘後再確認一次）",
-  "description": "$1 = minutes."
- },
- "p_again_other": {
-  "message": "（約 $1 分鐘後再確認一次）",
-  "description": "$1 = minutes."
- },
- "p_resting": {
-  "message": "休息中：$1",
-  "description": "Prefix for the resting line. $1 = reason sentence. An optional note follows right after this text."
- },
- "p_loading": {
-  "message": "這個頁面仍在載入中…"
- },
- "p_hereCount_one": {
-  "message": "自載入這個頁面後：檢查的文字 $1 ・ 隱藏的文字 $2（相同文字算 1 則）",
-  "description": "$1 = texts checked, $2 = texts hidden. Plural form is chosen by $1."
- },
- "p_hereCount_other": {
-  "message": "自載入這個頁面後：檢查的文字 $1 ・ 隱藏的文字 $2（相同文字算 1 則）",
-  "description": "$1 = texts checked, $2 = texts hidden. Plural form is chosen by $1."
- },
- "p_stats_one": {
-  "message": "已隱藏貼文 $1 則（今日合計，包含依話題與靜音字詞隱藏的部分）・ 向 jev 查詢 $2 次 ・ 輸入 $3 個 token（約 $4）・ 快取 $5 筆",
-  "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
- },
- "p_stats_other": {
-  "message": "已隱藏貼文 $1 則（今日合計，包含依話題與靜音字詞隱藏的部分）・ 向 jev 查詢 $2 次 ・ 輸入 $3 個 token（約 $4）・ 快取 $5 筆",
-  "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
- },
- "p_restHours_one": {
-  "message": "約 $1 小時",
-  "description": "$1 = hours."
- },
- "p_restHours_other": {
-  "message": "約 $1 小時",
-  "description": "$1 = hours."
- },
- "p_restMins_one": {
-  "message": "約 $1 分鐘",
-  "description": "$1 = minutes."
- },
- "p_restMins_other": {
-  "message": "約 $1 分鐘",
-  "description": "$1 = minutes."
- },
- "p_restSecs_one": {
-  "message": "$1 秒",
-  "description": "$1 = seconds."
- },
- "p_restSecs_other": {
-  "message": "$1 秒",
-  "description": "$1 = seconds."
- },
- "p_fails_one": {
-  "message": "失敗 $1 次",
-  "description": "$1 = number of failures today."
- },
- "p_fails_other": {
-  "message": "失敗 $1 次",
-  "description": "$1 = number of failures today."
- },
- "p_restLeft": {
-  "message": "（還要休息 $1）",
-  "description": "$1 = remaining time text (p_restHours / p_restMins / p_restSecs)."
- },
- "p_routeFree": {
-  "message": "目前模式：免費額度（經由開發者的中繼伺服器）$1",
-  "description": "$1 = optional budget note (p_budget) or empty."
- },
- "p_budget": {
-  "message": " ・ 今日剩餘 約 $1%",
-  "description": "$1 = percent. Keep the leading separator."
- },
- "p_routeKey": {
-  "message": "目前模式：自己的 API 金鑰（不經過中繼伺服器，直接傳送給 TypeSafe）"
- },
- "p_keySaved": {
-  "message": "金鑰已儲存（僅存於這台裝置的擴充功能儲存空間）。判定不經過中繼伺服器，直接傳送給 TypeSafe。"
- },
- "p_keyNone": {
-  "message": "金鑰為選填。填入後不經過免費額度的中繼伺服器，直接傳送給 TypeSafe（費用由您自行負擔）。"
- },
- "p_modelTitle": {
-  "message": "使用免費額度時，模型由中繼伺服器決定",
-  "description": "Tooltip on the disabled model field."
- },
- "p_testOff": {
-  "message": "關閉期間不進行判定（請開啟右上角的「$1」）",
-  "description": "$1 = p_enabled."
- },
- "p_testMute": {
-  "message": "隱藏 ・ 含有靜音字詞「$1」（不會送去 AI 判定）",
-  "description": "$1 = the matched mute word."
- },
- "p_testAllow": {
-  "message": "含有允許字詞（$1），因此不隱藏（不會送去 AI 判定）",
-  "description": "$1 = the matched allow word."
- },
- "p_testRunning": {
-  "message": "判定中…"
- },
- "p_testNoReply": {
-  "message": "沒有回應"
- },
- "p_testHide": {
-  "message": "隱藏"
- },
- "p_testKeep": {
-  "message": "不隱藏"
- },
- "p_testHideWhy": {
-  "message": "隱藏（$1）",
-  "description": "$1 = reason (why_topicHide / why_topicStrict)."
- },
- "p_testResult": {
-  "message": "$1 ・ $2",
-  "description": "$1 = verdict, $2 = score list. Optional notes follow right after this text."
- },
- "p_testTopics": {
-  "message": " ／ 話題：$1",
-  "description": "$1 = topic scores. Keep the leading separator."
- },
- "p_catsNow": {
-  "message": "目前的問題：$1",
-  "description": "$1 = the category names of the current question set."
- },
- "p_topicCost": {
-  "message": "每則文字會多 1 次話題查詢（也計入每日上限）。"
- },
- "p_consentChanged": {
-  "message": "說明已更新（現在也會傳送頁面的 URL 與標題）。在您閱讀並同意之前，不會傳送任何文字。",
-  "description": "Shown on the consent screen to people who agreed to an earlier version of the explanation (3.1.0 or earlier)."
- },
- "relay_totalLimit": {
-  "message": "今天免費額度已達到整體上限，所有人的免費額度都已暫停。將於 $1 恢復（設定您自己的 TypeSafe API 金鑰即可使用）",
-  "description": "The free tier (relay) reached its overall daily limit. $1 = local time when it resets."
- }
+  "extName": {
+    "message": "itoyomi",
+    "description": "Extension name. Keep \"itoyomi\". Max 75 chars."
+  },
+  "extDesc": {
+    "message": "由 AI 依意圖辨識並隱藏網路上攻擊、煽動、爭吵的文字。判定使用 TypeSafe 的 jev。目前為實驗，使用費由開發者負擔（可能不經預告結束）。",
+    "description": "Store description. Max 132 chars."
+  },
+  "pluralLocale": {
+    "message": "zh-TW",
+    "description": "BCP 47 locale used for Intl.PluralRules for this bundle (e.g. en, fr, pt-BR). Do not translate; set to this language."
+  },
+  "sepNames": {
+    "message": "、",
+    "description": "Separator placed between 3 category names, e.g. \"A・B・C\". Use the natural list separator of the language (e.g. \", \")."
+  },
+  "badgePause": {
+    "message": "休",
+    "description": "Toolbar badge (max 3 characters) shown while the extension is resting / paused until a limit resets."
+  },
+  "namePrefix": {
+    "message": "$1 — $2",
+    "description": "$1 = extension name, $2 = state text. Toolbar tooltip."
+  },
+  "cat_q2_attack": {
+    "message": "攻擊與侮辱",
+    "description": "Category name (question set q2): attack. Same text across q3/q4/q4n/q4l."
+  },
+  "catS_q2_attack": {
+    "message": "攻擊",
+    "description": "Short category name for compact score lines (question set q2): attack."
+  },
+  "cat_q2_divisive": {
+    "message": "煽動與分化",
+    "description": "Category name (question set q2): divisive. Same text across q3/q4/q4n/q4l."
+  },
+  "catS_q2_divisive": {
+    "message": "煽動",
+    "description": "Short category name for compact score lines (question set q2): divisive."
+  },
+  "cat_q2_quarrel": {
+    "message": "爭吵",
+    "description": "Category name (question set q2): quarrel. Same text across q3/q4/q4n/q4l."
+  },
+  "catS_q2_quarrel": {
+    "message": "爭吵",
+    "description": "Short category name for compact score lines (question set q2): quarrel."
+  },
+  "cat_q3_attack": {
+    "message": "攻擊性",
+    "description": "Category name (question set q3): attack. Same text across q3/q4/q4n/q4l."
+  },
+  "catS_q3_attack": {
+    "message": "攻擊性",
+    "description": "Short category name for compact score lines (question set q3): attack."
+  },
+  "cat_q3_contempt": {
+    "message": "輕蔑",
+    "description": "Category name (question set q3): contempt. Same text across q3/q4/q4n/q4l."
+  },
+  "catS_q3_contempt": {
+    "message": "輕蔑",
+    "description": "Short category name for compact score lines (question set q3): contempt."
+  },
+  "cat_q3_manip": {
+    "message": "操弄性",
+    "description": "Category name (question set q3): manip. Same text across q3/q4/q4n/q4l."
+  },
+  "catS_q3_manip": {
+    "message": "操弄性",
+    "description": "Short category name for compact score lines (question set q3): manip."
+  },
+  "cat_q4_attack": {
+    "message": "攻擊性",
+    "description": "Category name (question set q4): attack. Same text across q3/q4/q4n/q4l."
+  },
+  "catS_q4_attack": {
+    "message": "攻擊性",
+    "description": "Short category name for compact score lines (question set q4): attack."
+  },
+  "cat_q4_contempt": {
+    "message": "輕蔑",
+    "description": "Category name (question set q4): contempt. Same text across q3/q4/q4n/q4l."
+  },
+  "catS_q4_contempt": {
+    "message": "輕蔑",
+    "description": "Short category name for compact score lines (question set q4): contempt."
+  },
+  "cat_q4_manip": {
+    "message": "操弄性",
+    "description": "Category name (question set q4): manip. Same text across q3/q4/q4n/q4l."
+  },
+  "catS_q4_manip": {
+    "message": "操弄性",
+    "description": "Short category name for compact score lines (question set q4): manip."
+  },
+  "cat_q4n_attack": {
+    "message": "攻擊性",
+    "description": "Category name (question set q4n): attack. Same text across q3/q4/q4n/q4l."
+  },
+  "catS_q4n_attack": {
+    "message": "攻擊性",
+    "description": "Short category name for compact score lines (question set q4n): attack."
+  },
+  "cat_q4n_contempt": {
+    "message": "輕蔑",
+    "description": "Category name (question set q4n): contempt. Same text across q3/q4/q4n/q4l."
+  },
+  "catS_q4n_contempt": {
+    "message": "輕蔑",
+    "description": "Short category name for compact score lines (question set q4n): contempt."
+  },
+  "cat_q4n_manip": {
+    "message": "操弄性",
+    "description": "Category name (question set q4n): manip. Same text across q3/q4/q4n/q4l."
+  },
+  "catS_q4n_manip": {
+    "message": "操弄性",
+    "description": "Short category name for compact score lines (question set q4n): manip."
+  },
+  "cat_q4l_attack": {
+    "message": "攻擊性",
+    "description": "Category name (question set q4l): attack. Same text across q3/q4/q4n/q4l."
+  },
+  "catS_q4l_attack": {
+    "message": "攻擊性",
+    "description": "Short category name for compact score lines (question set q4l): attack."
+  },
+  "cat_q4l_contempt": {
+    "message": "輕蔑",
+    "description": "Category name (question set q4l): contempt. Same text across q3/q4/q4n/q4l."
+  },
+  "catS_q4l_contempt": {
+    "message": "輕蔑",
+    "description": "Short category name for compact score lines (question set q4l): contempt."
+  },
+  "cat_q4l_manip": {
+    "message": "操弄性",
+    "description": "Category name (question set q4l): manip. Same text across q3/q4/q4n/q4l."
+  },
+  "catS_q4l_manip": {
+    "message": "操弄性",
+    "description": "Short category name for compact score lines (question set q4l): manip."
+  },
+  "cat_q5_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q5, rec11)."
+  },
+  "catS_q5_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q5, rec11)."
+  },
+  "cat_q5_manip": {
+    "message": "操弄性",
+    "description": "Category name (q5, rec11)."
+  },
+  "catS_q5_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q5, rec11)."
+  },
+  "cat_q5_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q5, rec11)."
+  },
+  "catS_q5_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q5, rec11)."
+  },
+  "cat_q5n_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q5n, rec11)."
+  },
+  "catS_q5n_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q5n, rec11)."
+  },
+  "cat_q5n_manip": {
+    "message": "操弄性",
+    "description": "Category name (q5n, rec11)."
+  },
+  "catS_q5n_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q5n, rec11)."
+  },
+  "cat_q5n_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q5n, rec11)."
+  },
+  "catS_q5n_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q5n, rec11)."
+  },
+  "cat_q5n_vp": {
+    "message": "辱罵其他觀眾",
+    "description": "Category name (q5n, rec11)."
+  },
+  "catS_q5n_vp": {
+    "message": "辱罵其他觀眾",
+    "description": "Short category name (q5n, rec11)."
+  },
+  "cat_q5l_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q5l, rec11)."
+  },
+  "catS_q5l_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q5l, rec11)."
+  },
+  "cat_q5l_manip": {
+    "message": "操弄性",
+    "description": "Category name (q5l, rec11)."
+  },
+  "catS_q5l_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q5l, rec11)."
+  },
+  "cat_q5l_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q5l, rec11)."
+  },
+  "catS_q5l_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q5l, rec11)."
+  },
+  "cat_q5l_vp": {
+    "message": "辱罵其他觀眾",
+    "description": "Category name (q5l, rec11)."
+  },
+  "catS_q5l_vp": {
+    "message": "辱罵其他觀眾",
+    "description": "Short category name (q5l, rec11)."
+  },
+  "cat_q5nj_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q5nj, rec11)."
+  },
+  "catS_q5nj_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q5nj, rec11)."
+  },
+  "cat_q5nj_manip": {
+    "message": "操弄性",
+    "description": "Category name (q5nj, rec11)."
+  },
+  "catS_q5nj_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q5nj, rec11)."
+  },
+  "cat_q5nj_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q5nj, rec11)."
+  },
+  "catS_q5nj_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q5nj, rec11)."
+  },
+  "cat_q5lj_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q5lj, rec11)."
+  },
+  "catS_q5lj_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q5lj, rec11)."
+  },
+  "cat_q5lj_manip": {
+    "message": "操弄性",
+    "description": "Category name (q5lj, rec11)."
+  },
+  "catS_q5lj_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q5lj, rec11)."
+  },
+  "cat_q5lj_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q5lj, rec11)."
+  },
+  "catS_q5lj_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q5lj, rec11)."
+  },
+  "cat_q5f_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q5f, rec11)."
+  },
+  "catS_q5f_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q5f, rec11)."
+  },
+  "cat_q5f_manip": {
+    "message": "操弄性",
+    "description": "Category name (q5f, rec11)."
+  },
+  "catS_q5f_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q5f, rec11)."
+  },
+  "cat_q5f_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q5f, rec11)."
+  },
+  "catS_q5f_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q5f, rec11)."
+  },
+  "cat_q5r_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q5r, rec11)."
+  },
+  "catS_q5r_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q5r, rec11)."
+  },
+  "cat_q5r_manip": {
+    "message": "操弄性",
+    "description": "Category name (q5r, rec11)."
+  },
+  "catS_q5r_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q5r, rec11)."
+  },
+  "cat_q5r_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q5r, rec11)."
+  },
+  "catS_q5r_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q5r, rec11)."
+  },
+  "cat_q5g_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q5g, rec11)."
+  },
+  "catS_q5g_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q5g, rec11)."
+  },
+  "cat_q5g_manip": {
+    "message": "操弄性",
+    "description": "Category name (q5g, rec11)."
+  },
+  "catS_q5g_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q5g, rec11)."
+  },
+  "cat_q5g_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q5g, rec11)."
+  },
+  "catS_q5g_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q5g, rec11)."
+  },
+  "topic_celeb": {
+    "message": "名人的負面話題",
+    "description": "Short topic name (celeb) used in scores and hidden labels."
+  },
+  "topicRow_celeb": {
+    "message": "關於演藝圈與名人的負面貼文",
+    "description": "Topic row title (celeb) in the popup list."
+  },
+  "topic_politics": {
+    "message": "政治話題",
+    "description": "Short topic name (politics) used in scores and hidden labels."
+  },
+  "topicRow_politics": {
+    "message": "與政治相關的攻擊性、分化性貼文",
+    "description": "Topic row title (politics) in the popup list."
+  },
+  "topic_social": {
+    "message": "意見分歧的話題",
+    "description": "Short topic name (social) used in scores and hidden labels."
+  },
+  "topicRow_social": {
+    "message": "意見分歧的社會議題本身",
+    "description": "Topic row title (social) in the popup list."
+  },
+  "topic_conspiracy": {
+    "message": "陰謀論",
+    "description": "Short topic name (conspiracy) used in scores and hidden labels."
+  },
+  "topicRow_conspiracy": {
+    "message": "陰謀論",
+    "description": "Topic row title (conspiracy) in the popup list."
+  },
+  "topic_lewd": {
+    "message": "黃色笑話",
+    "description": "Short topic name (lewd) used in scores and hidden labels."
+  },
+  "topicRow_lewd": {
+    "message": "黃色笑話",
+    "description": "Topic row title (lewd) in the popup list."
+  },
+  "topic_lump": {
+    "message": "一概而論地貶低某類人的話",
+    "description": "Short topic name (lump) used in scores and hidden labels. (t6: only generalizations that put down or mock a group; praise or neutral generalizations do not count.)"
+  },
+  "topicRow_lump": {
+    "message": "一概而論地貶低某類人的話",
+    "description": "Topic row title (lump) in the popup list. (t6: only generalizations that put down or mock a group; praise or neutral generalizations do not count.)"
+  },
+  "topic_spam": {
+    "message": "洗版與灌水",
+    "description": "Short topic name (spam) used in scores and hidden labels."
+  },
+  "topicRow_spam": {
+    "message": "洗版與無意義的連續貼文",
+    "description": "Topic row title (spam) in the popup list."
+  },
+  "topicMode_hide": {
+    "message": "整個隱藏這個話題",
+    "description": "Topic option: hide every post on this topic."
+  },
+  "topicMode_strict": {
+    "message": "隱藏這個話題中的攻擊性文字",
+    "description": "Topic option: hide only hostile posts on this topic."
+  },
+  "topicMode_off": {
+    "message": "關",
+    "description": "Topic option: off."
+  },
+  "state_on": {
+    "message": "正在這個頁面上運作"
+  },
+  "state_consent": {
+    "message": "尚未同意初始說明，因此沒有運作"
+  },
+  "state_off": {
+    "message": "「$1」已關閉，因此沒有運作",
+    "description": "$1 = name of the \"Enabled\" switch (p_enabled)."
+  },
+  "state_exclude": {
+    "message": "這個網站在「$1」中，因此沒有運作",
+    "description": "$1 = name of the excluded-sites list (nameExclude)."
+  },
+  "state_unlisted": {
+    "message": "這個網站不在「$1」中，因此沒有運作（套用到所有頁面已關閉）",
+    "description": "$1 = name of the sites list (nameSites)."
+  },
+  "state_private": {
+    "message": "這個網站的名稱看起來像銀行或登入頁，因此不會自動擷取（加入「$1」即可運作）",
+    "description": "$1 = name of the sites list (nameSites)."
+  },
+  "state_login": {
+    "message": "頁面上有密碼欄位，因此已暫停"
+  },
+  "state_edit": {
+    "message": "這是可編輯的頁面，因此已暫停"
+  },
+  "state_stale": {
+    "message": "擴充功能已更新。重新載入這個分頁即可運作"
+  },
+  "state_none": {
+    "message": "沒有在這個頁面上運作（itoyomi 無法進入的頁面，或仍在載入中）"
+  },
+  "nameSites": {
+    "message": "使用的網站",
+    "description": "Name of the list of sites where the extension runs."
+  },
+  "nameExclude": {
+    "message": "不使用的網站",
+    "description": "Name of the list of sites where the extension never runs."
+  },
+  "label_mute": {
+    "message": "點擊顯示 — 已隱藏：含有靜音字詞",
+    "description": "Label on a hidden post. Shown on one line and cut at the end, so put \"click to show\" early in languages other than Japanese."
+  },
+  "label_jev": {
+    "message": "點擊顯示 — 已隱藏對立性內容（$1 $2%）",
+    "description": "$1 = category name, $2 = percent number. Same line-cut note as label_mute."
+  },
+  "label_topicHide": {
+    "message": "點擊顯示 — 已依話題（$1）隱藏",
+    "description": "$1 = short topic name."
+  },
+  "label_topicStrict": {
+    "message": "點擊顯示 — 已依 $1、$2 $3% 隱藏",
+    "description": "$1 = short topic name, $2 = category name, $3 = percent number."
+  },
+  "why_topicHide": {
+    "message": "話題（$1）",
+    "description": "$1 = short topic name. Reason shown in the test result."
+  },
+  "why_topicStrict": {
+    "message": "$1、$2 $3%",
+    "description": "$1 = short topic name, $2 = category name, $3 = percent number."
+  },
+  "restingPrefix": {
+    "message": "休息中：$1",
+    "description": "$1 = the reason (a full sentence)."
+  },
+  "tipHidden_one": {
+    "message": " ・ 已隱藏的文字 $1（自載入後累計，相同文字算 1 則）",
+    "description": "$1 = count. Appended to the tab tooltip (keep the leading separator)."
+  },
+  "tipHidden_other": {
+    "message": " ・ 已隱藏的文字 $1（自載入後累計，相同文字算 1 則）",
+    "description": "$1 = count. Appended to the tab tooltip (keep the leading separator)."
+  },
+  "err_dayCapKey_one": {
+    "message": "已達每日上限（$1 則）。今天不再隱藏",
+    "description": "$1 = daily limit (number of requests)."
+  },
+  "err_dayCapKey_other": {
+    "message": "已達每日上限（$1 則）。今天不再隱藏",
+    "description": "$1 = daily limit (number of requests)."
+  },
+  "err_dayCapFree_one": {
+    "message": "已達免費額度在本端的上限（$1 則）。將於 $2 恢復",
+    "description": "$1 = limit, $2 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $2)."
+  },
+  "err_dayCapFree_other": {
+    "message": "已達免費額度在本端的上限（$1 則）。將於 $2 恢復",
+    "description": "$1 = limit, $2 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $2)."
+  },
+  "err_paused": {
+    "message": "已暫停"
+  },
+  "err_queueFull": {
+    "message": "等待佇列已滿"
+  },
+  "err_lowCap": {
+    "message": "已達聊天與彈幕留言的上限"
+  },
+  "err_timeout": {
+    "message": "jev 未在時限內回應"
+  },
+  "err_network": {
+    "message": "無法連線到 jev"
+  },
+  "err_stale": {
+    "message": "這是設定變更前的查詢"
+  },
+  "err_busy30": {
+    "message": "受到使用限制或伺服器繁忙（HTTP $1）。休息 30 秒",
+    "description": "$1 = HTTP status code."
+  },
+  "err_streak1min": {
+    "message": "$1。連續發生，休息 1 分鐘",
+    "description": "$1 = the error sentence."
+  },
+  "err_http": {
+    "message": "jev 回傳了錯誤（HTTP $1）",
+    "description": "$1 = HTTP status code."
+  },
+  "err_key": {
+    "message": "API 金鑰無效（HTTP $1）",
+    "description": "$1 = HTTP status code."
+  },
+  "err_balance": {
+    "message": "餘額似乎不足（HTTP 402）"
+  },
+  "err_tooLong": {
+    "message": "文字太長，無法判定"
+  },
+  "err_reject5min": {
+    "message": "jev 不接受請求（HTTP $1）$2。休息 5 分鐘",
+    "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
+  },
+  "err_reject": {
+    "message": "jev 不接受請求（HTTP $1）$2",
+    "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
+  },
+  "err_streak5min": {
+    "message": "$1。連續發生，休息 5 分鐘",
+    "description": "$1 = the error sentence."
+  },
+  "err_consent": {
+    "message": "需要先同意初始說明"
+  },
+  "err_off": {
+    "message": "關閉期間不進行判定"
+  },
+  "err_blocked": {
+    "message": "已設定不在這個頁面使用"
+  },
+  "err_noAnswers": {
+    "message": "回應中沒有 answers",
+    "description": "Keep the word \"answers\" (field name)."
+  },
+  "err_badAnswer": {
+    "message": "無法讀取回應中的 $1",
+    "description": "$1 = field name (untranslated)."
+  },
+  "relay_ended": {
+    "message": "免費額度已結束。設定您自己的 TypeSafe API 金鑰即可使用。目前不會隱藏任何內容"
+  },
+  "relay_unavailable": {
+    "message": "免費額度目前無法使用。設定您自己的 TypeSafe API 金鑰即可使用。目前不會隱藏任何內容"
+  },
+  "relay_userLimit": {
+    "message": "今天的免費額度已用完。將於 $1 恢復（設定您自己的 TypeSafe API 金鑰即可使用）",
+    "description": "$1 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $1)."
+  },
+  "relay_ipLimit": {
+    "message": "來自這個網路連線的免費額度已達上限。將於 $1 恢復（設定您自己的 TypeSafe API 金鑰即可使用）",
+    "description": "$1 = local time when the free tier resets (Japanese text does not use $1)."
+  },
+  "relay_forbidden": {
+    "message": "中繼伺服器不接受請求（未被認定為來自擴充功能的請求）"
+  },
+  "relay_badRequest": {
+    "message": "中繼伺服器不接受這段文字"
+  },
+  "relay_unreachable": {
+    "message": "中繼伺服器無法連線到 jev"
+  },
+  "relay_upstream": {
+    "message": "jev 繁忙或回傳了錯誤（HTTP $1）",
+    "description": "$1 = HTTP status code."
+  },
+  "relay_other": {
+    "message": "中繼伺服器回傳了錯誤（HTTP $1）",
+    "description": "$1 = HTTP status code."
+  },
+  "p_enabled": {
+    "message": "啟用",
+    "description": "Name of the main on/off switch. Other texts refer to it by this name."
+  },
+  "p_consentCap": {
+    "message": "開始之前"
+  },
+  "p_consentLead": {
+    "message": "itoyomi 會將瀏覽中頁面顯示的文字（包含畫面上下方不遠處、尚未看到的部分）傳送到外部，以判定是否為攻擊、煽動或爭吵。此外，為了分辨頁面的類型（討論區、小說、辭典等），每個頁面還會傳送一次頁面的 URL（去掉 # 之後的部分和追蹤參數）、標題與最先的 6 則文字。"
+  },
+  "p_consentLi1": {
+    "message": "傳送對象：進行判定的 TypeSafe（AI 公司）。使用免費額度時，會經過開發者為支付使用費而設置的中繼伺服器（若填入自己的 API 金鑰，則直接傳送給 TypeSafe）。"
+  },
+  "p_consentLi2": {
+    "message": "只用於判定。中繼伺服器的設計不會保存、也不會記錄傳送的內容。「不視為攻擊的字詞」中的字詞，只有在文字含有該字詞時才會傳送"
+  },
+  "p_consentLi3": {
+    "message": "電子郵件、銀行、AI 聊天等預設不在範圍內（可在設定中加入）"
+  },
+  "p_consentLi4": {
+    "message": "免費額度有每人每天的上限（約 3,000～4,000 次。開啟話題後每則文字用 2 次，頁面類型每個頁面用 1 次），也有整體的每日上限；達到後當天會停止",
+    "description": "Consent screen: limits of the free tier (3.2.0). The count is a rough estimate."
+  },
+  "p_consentNote": {
+    "message": "注意事項：原始碼已公開，但關於中繼伺服器，以目前的機制，使用者無法確認公開的程式碼與實際運作的程式是否相同。另一方面，擴充功能的程式碼在使用者的瀏覽器中執行，因此可以與公開的程式碼比對確認。從這些程式碼也能看出，關閉期間完全不會傳送任何文字。若對中繼伺服器有疑慮，請關閉擴充功能，或設定您自己的 TypeSafe API 金鑰（就不會經過中繼伺服器）。"
+  },
+  "p_agree": {
+    "message": "同意並開始"
+  },
+  "p_more": {
+    "message": "詳細說明",
+    "description": "Link to the privacy page (Japanese only)."
+  },
+  "p_consentFoot": {
+    "message": "在您同意之前，完全不會傳送任何文字。"
+  },
+  "p_siteOff": {
+    "message": "不在 $1 使用",
+    "description": "$1 = the site host name (shown in bold). Checkbox label."
+  },
+  "p_siteIncl": {
+    "message": "$1（包含 $2）",
+    "description": "$1 = listed parent host, $2 = current host."
+  },
+  "p_today": {
+    "message": "今天"
+  },
+  "p_keyCap": {
+    "message": "TypeSafe 的 API 金鑰（選填）"
+  },
+  "p_keyPh": {
+    "message": "未設定（使用免費額度）",
+    "description": "Placeholder of the API key field."
+  },
+  "p_save": {
+    "message": "儲存"
+  },
+  "p_forget": {
+    "message": "清除",
+    "description": "Button: delete the saved API key."
+  },
+  "p_model": {
+    "message": "模型"
+  },
+  "p_criteria": {
+    "message": "隱藏的標準"
+  },
+  "p_threshold": {
+    "message": "門檻"
+  },
+  "p_thHelp": {
+    "message": "數值越低，隱藏得越多（只是可疑的貼文也會被隱藏）。"
+  },
+  "p_mode": {
+    "message": "隱藏方式"
+  },
+  "p_modeCollapse": {
+    "message": "摺疊成 1 行（點擊展開）"
+  },
+  "p_modeRemove": {
+    "message": "完全移除，不留痕跡"
+  },
+  "p_badge": {
+    "message": "在圖示上顯示已隱藏的數量"
+  },
+  "p_badgeHelp": {
+    "message": "自載入這個頁面後已隱藏的文字數（相同文字算 1 則）。niconico 動畫的彈幕留言是列入阻擋清單的數量，因此會比較大。"
+  },
+  "p_dailyLimit": {
+    "message": "每日上限"
+  },
+  "p_limitBad": {
+    "message": "請輸入整數（例如 20000）。上限維持不變。",
+    "description": "Shown under the daily limit field when the typed value cannot be read as a whole number. The saved limit stays as it was."
+  },
+  "p_unit": {
+    "message": "次",
+    "description": "Unit after the daily limit number field (requests)."
+  },
+  "p_scope": {
+    "message": "套用範圍"
+  },
+  "p_sitesCap": {
+    "message": "$1（1 行 1 個主機，可自由新增）",
+    "description": "$1 = nameSites."
+  },
+  "p_sitesHelp": {
+    "message": "預設列入的是能逐則準確擷取貼文的支援網站（Mastodon 會從畫面判別）。在新增的網站上，會自動擷取看起來像內文的段落。"
+  },
+  "p_generic": {
+    "message": "也套用到上方清單以外的所有頁面"
+  },
+  "p_genericHelp": {
+    "message": "有密碼欄位的頁面，以及名稱看起來像銀行或登入頁的網站不會自動擷取，但這只是推測，可能有遺漏。若網站會顯示不想讓人看到的內容，請加入「$1」。",
+    "description": "$1 = nameExclude."
+  },
+  "p_nico": {
+    "message": "也判定 niconico 動畫的彈幕留言"
+  },
+  "p_joke": {
+    "message": "讓玩笑更容易顯示（彈幕與直播聊天室）"
+  },
+  "p_jokeHelp": {
+    "message": "勾選後，只有「〇〇淫夢」之類稱呼的文字，以及調侃畫面中人物的吐槽，會更不容易被隱藏。由於不再判定辱罵其他觀眾，無論是玩笑還是認真，只要不符合「攻擊性」等其他規則，都會顯示。"
+  },
+  "p_excludeCap": {
+    "message": "$1（1 行 1 個主機）",
+    "description": "$1 = nameExclude."
+  },
+  "p_topicsCap": {
+    "message": "依話題隱藏（實驗性功能）"
+  },
+  "p_muteCap": {
+    "message": "靜音字詞（1 行 1 個）"
+  },
+  "p_muteHelp": {
+    "message": "含有這些字詞的文字不會送去 AI 判定，一律隱藏（適合防雷或不想看的話題）。至少 2 個字。採部分比對，短的字詞也會在其他字詞中被比中。英文字母不分大小寫。"
+  },
+  "p_allowCap": {
+    "message": "允許字詞（1 行 1 個）"
+  },
+  "p_allowHelp": {
+    "message": "含有這些字詞的文字不會因 AI 判定而隱藏（若含有靜音字詞則仍會隱藏），也不會送去 AI 判定。含有這些字詞的謾罵或洗版也會顯示出來。字詞的處理方式與靜音字詞相同。"
+  },
+  "p_notAttackCap": {
+    "message": "不視為攻擊的字詞（1 行 1 個）"
+  },
+  "p_notAttackHelp": {
+    "message": "含有這些字詞的文字仍會送去 AI 判定，但會在問題中加上說明，使這個字詞本身不被算作辱罵（適用於圈內平常使用的稱呼等）。如果用其他說法攻擊、貶低或威脅他人，仍會照常隱藏。字詞的處理方式與靜音字詞相同。每個詞最多 30 個字元，每則文字只使用前 5 個詞。含有雙引號（\" “ ” 等）、換行或不可見字元的詞無法使用。"
+  },
+  "p_testCap": {
+    "message": "用文字測試",
+    "description": "Section name \"Try a text\". Other texts refer to it by this name."
+  },
+  "p_testPh": {
+    "message": "貼上貼文的文字，即可顯示 jev 的分數（不使用快取）",
+    "description": "Placeholder of the test text area."
+  },
+  "p_testBtn": {
+    "message": "判定"
+  },
+  "p_privacy": {
+    "message": "傳送的文字及其處理方式",
+    "description": "Link to the privacy page (Japanese only)."
+  },
+  "p_unofficial": {
+    "message": " ・ 這是與 TypeSafe 公司無關的非官方擴充功能。",
+    "description": "Text right after the privacy link (keep the leading separator)."
+  },
+  "p_clearCache": {
+    "message": "清除判定快取"
+  },
+  "pn_politics": {
+    "message": "在政治話題中，隱藏 $1 任一項達 $2% 以上的文字。不會隱藏即時新聞或溫和的意見。即使選「$3」，達到整體門檻以上的文字仍會被隱藏。",
+    "description": "$1 = three category names joined, $2 = percent number, $3 = topicMode_off."
+  },
+  "pn_social": {
+    "message": "「整個隱藏」也會隱藏對能源政策、國防、年金、稅務等議題的溫和贊成或反對。不會隱藏刑案、事故、治安相關的文字。",
+    "description": "Replace the examples with general ones (energy policy, defence, pensions, taxes). \"丸ごと隠す\" = topicModeShort_hide."
+  },
+  "pn_celeb": {
+    "message": "「整個隱藏」即使語氣不粗暴，只要是負面的八卦或批評就會隱藏。只提到名字的文字、稱讚的文字、結婚或轉會等消息則不會隱藏。"
+  },
+  "pn_spam": {
+    "message": "隱藏無意義的字元堆砌、亂碼、以同一字詞洗版的文字。不會隱藏「笑死我了」這類簡短的固定反應。廣告垃圾訊息不在範圍內。只有同一個字、只有 2 種左右英數字的重複（哈哈哈、666 等）、只有表情符號、只有符號的文字，原本就不會送去 AI，因此不會被這一行隱藏（在「用文字測試」中會顯示分數）。",
+    "description": "Replace the examples with ones of this language (see the translation notes)."
+  },
+  "pn_idle": {
+    "message": " 在目前的門檻（$1%）下，「隱藏攻擊性文字」不會增加任何效果。",
+    "description": "$1 = threshold percent. Appended (keep the leading space). \"攻撃的な文を隠す\" = topicModeShort_strict."
+  },
+  "p_limitCapped_one": {
+    "message": "免費額度下，本擴充功能每天最多 $1 次（可以設得更低；中繼伺服器按費用計算上限，可能更早停止；使用自己的金鑰則為 $2 次）。",
+    "description": "$1 = free-tier daily cap, $2 = the user's own limit."
+  },
+  "p_limitCapped_other": {
+    "message": "免費額度下，本擴充功能每天最多 $1 次（可以設得更低；中繼伺服器按費用計算上限，可能更早停止；使用自己的金鑰則為 $2 次）。",
+    "description": "$1 = free-tier daily cap, $2 = the user's own limit."
+  },
+  "p_limitFree_one": {
+    "message": "免費額度下，本擴充功能每天最多 $1 次（中繼伺服器按費用計算上限，長文字較多時可能更早停止）。",
+    "description": "$1 = free-tier daily cap."
+  },
+  "p_limitFree_other": {
+    "message": "免費額度下，本擴充功能每天最多 $1 次（中繼伺服器按費用計算上限，長文字較多時可能更早停止）。",
+    "description": "$1 = free-tier daily cap."
+  },
+  "p_topicHelp": {
+    "message": "「$1」＝該話題的文字即使沒有惡意也會隱藏／「$2」＝在該話題的文字中，隱藏 $3 任一項達 $4% 以上的文字（即使低於整體門檻）。",
+    "description": "$1 = topicMode_hide, $2 = topicMode_strict, $3 = three category names joined, $4 = percent number."
+  },
+  "p_softAgain_one": {
+    "message": "（暫時休息。約 $1 分鐘後重新確認，期間不會隱藏任何內容）",
+    "description": "$1 = minutes."
+  },
+  "p_softAgain_other": {
+    "message": "（暫時休息。約 $1 分鐘後重新確認，期間不會隱藏任何內容）",
+    "description": "$1 = minutes."
+  },
+  "p_again_one": {
+    "message": "（約 $1 分鐘後再確認一次）",
+    "description": "$1 = minutes."
+  },
+  "p_again_other": {
+    "message": "（約 $1 分鐘後再確認一次）",
+    "description": "$1 = minutes."
+  },
+  "p_resting": {
+    "message": "休息中：$1",
+    "description": "Prefix for the resting line. $1 = reason sentence. An optional note follows right after this text."
+  },
+  "p_loading": {
+    "message": "這個頁面仍在載入中…"
+  },
+  "p_hereCount_one": {
+    "message": "自載入這個頁面後：檢查的文字 $1 ・ 隱藏的文字 $2（相同文字算 1 則）",
+    "description": "$1 = texts checked, $2 = texts hidden. Plural form is chosen by $1."
+  },
+  "p_hereCount_other": {
+    "message": "自載入這個頁面後：檢查的文字 $1 ・ 隱藏的文字 $2（相同文字算 1 則）",
+    "description": "$1 = texts checked, $2 = texts hidden. Plural form is chosen by $1."
+  },
+  "p_stats_one": {
+    "message": "已隱藏貼文 $1 則（今日合計，包含依話題與靜音字詞隱藏的部分）・ 向 jev 查詢 $2 次 ・ 輸入 $3 個 token（約 $4）・ 快取 $5 筆",
+    "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
+  },
+  "p_stats_other": {
+    "message": "已隱藏貼文 $1 則（今日合計，包含依話題與靜音字詞隱藏的部分）・ 向 jev 查詢 $2 次 ・ 輸入 $3 個 token（約 $4）・ 快取 $5 筆",
+    "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
+  },
+  "p_restHours_one": {
+    "message": "約 $1 小時",
+    "description": "$1 = hours."
+  },
+  "p_restHours_other": {
+    "message": "約 $1 小時",
+    "description": "$1 = hours."
+  },
+  "p_restMins_one": {
+    "message": "約 $1 分鐘",
+    "description": "$1 = minutes."
+  },
+  "p_restMins_other": {
+    "message": "約 $1 分鐘",
+    "description": "$1 = minutes."
+  },
+  "p_restSecs_one": {
+    "message": "$1 秒",
+    "description": "$1 = seconds."
+  },
+  "p_restSecs_other": {
+    "message": "$1 秒",
+    "description": "$1 = seconds."
+  },
+  "p_fails_one": {
+    "message": "失敗 $1 次",
+    "description": "$1 = number of failures today."
+  },
+  "p_fails_other": {
+    "message": "失敗 $1 次",
+    "description": "$1 = number of failures today."
+  },
+  "p_restLeft": {
+    "message": "（還要休息 $1）",
+    "description": "$1 = remaining time text (p_restHours / p_restMins / p_restSecs)."
+  },
+  "p_routeFree": {
+    "message": "目前模式：免費額度（經由開發者的中繼伺服器）$1",
+    "description": "$1 = optional budget note (p_budget) or empty."
+  },
+  "p_budget": {
+    "message": " ・ 今日剩餘 約 $1%",
+    "description": "$1 = percent. Keep the leading separator."
+  },
+  "p_routeKey": {
+    "message": "目前模式：自己的 API 金鑰（不經過中繼伺服器，直接傳送給 TypeSafe）"
+  },
+  "p_keySaved": {
+    "message": "金鑰已儲存（僅存於這台裝置的擴充功能儲存空間）。判定不經過中繼伺服器，直接傳送給 TypeSafe。"
+  },
+  "p_keyNone": {
+    "message": "金鑰為選填。填入後不經過免費額度的中繼伺服器，直接傳送給 TypeSafe（費用由您自行負擔）。"
+  },
+  "p_modelTitle": {
+    "message": "使用免費額度時，模型由中繼伺服器決定",
+    "description": "Tooltip on the disabled model field."
+  },
+  "p_testOff": {
+    "message": "關閉期間不進行判定（請開啟右上角的「$1」）",
+    "description": "$1 = p_enabled."
+  },
+  "p_testMute": {
+    "message": "隱藏 ・ 含有靜音字詞「$1」（不會送去 AI 判定）",
+    "description": "$1 = the matched mute word."
+  },
+  "p_testAllow": {
+    "message": "含有允許字詞（$1），因此不隱藏（不會送去 AI 判定）",
+    "description": "$1 = the matched allow word."
+  },
+  "p_testRunning": {
+    "message": "判定中…"
+  },
+  "p_testNoReply": {
+    "message": "沒有回應"
+  },
+  "p_testHide": {
+    "message": "隱藏"
+  },
+  "p_testKeep": {
+    "message": "不隱藏"
+  },
+  "p_testHideWhy": {
+    "message": "隱藏（$1）",
+    "description": "$1 = reason (why_topicHide / why_topicStrict)."
+  },
+  "p_testResult": {
+    "message": "$1 ・ $2",
+    "description": "$1 = verdict, $2 = score list. Optional notes follow right after this text."
+  },
+  "p_testTopics": {
+    "message": " ／ 話題：$1",
+    "description": "$1 = topic scores. Keep the leading separator."
+  },
+  "p_catsNow": {
+    "message": "目前的問題：$1",
+    "description": "$1 = the category names of the current question set."
+  },
+  "p_topicCost": {
+    "message": "每則文字會多 1 次話題查詢（也計入每日上限）。"
+  },
+  "p_consentChanged": {
+    "message": "說明已更新（現在也會傳送頁面的 URL 與標題）。在您閱讀並同意之前，不會傳送任何文字。",
+    "description": "Shown on the consent screen to people who agreed to an earlier version of the explanation (3.1.0 or earlier)."
+  },
+  "relay_totalLimit": {
+    "message": "今天免費額度已達到整體上限，所有人的免費額度都已暫停。將於 $1 恢復（設定您自己的 TypeSafe API 金鑰即可使用）",
+    "description": "The free tier (relay) reached its overall daily limit. $1 = local time when it resets."
+  },
+  "ui_consentCap": {
+    "message": "開始之前"
+  },
+  "ui_consentChanged": {
+    "message": "說明已更新，請確認並同意後繼續使用。"
+  },
+  "ui_consentLead": {
+    "message": "為了辨識並隱藏攻擊性內容，itoyomi 會將目前頁面上的文字與 URL 傳送至 TypeSafe AI 判定。"
+  },
+  "ui_consentLi1": {
+    "message": "僅用於判定（中繼伺服器不儲存、不留紀錄）"
+  },
+  "ui_consentLi2": {
+    "message": "信箱、銀行、AI 聊天等網站預設排除"
+  },
+  "ui_consentLi3": {
+    "message": "關閉擴充功能期間不會傳送任何內容"
+  },
+  "ui_consentAgree": {
+    "message": "同意並開始"
+  },
+  "ui_linkItoyomiPrivacy": {
+    "message": "itoyomi 隱私權"
+  },
+  "ui_linkTypesafeHome": {
+    "message": "TypeSafe 官網"
+  },
+  "ui_linkTypesafePrivacy": {
+    "message": "TypeSafe 隱私權"
+  },
+  "ui_levelLoose": {
+    "message": "寬鬆"
+  },
+  "ui_levelStd": {
+    "message": "標準"
+  },
+  "ui_levelStrict": {
+    "message": "嚴格"
+  },
+  "ui_apiKeyCap": {
+    "message": "TypeSafe API 金鑰（選填）"
+  },
+  "ui_save": {
+    "message": "儲存"
+  },
+  "ui_keySet": {
+    "message": "已設定（直連 TypeSafe）"
+  },
+  "ui_keyUnset": {
+    "message": "未設定（使用免費額度）"
+  },
+  "ui_settingsBtn": {
+    "message": "設定 ▶"
+  },
+  "ui_optionsTitle": {
+    "message": "$1 設定"
+  },
+  "ui_tabBasic": {
+    "message": "基本設定"
+  },
+  "ui_tabAdvanced": {
+    "message": "進階設定"
+  },
+  "ui_tabAbout": {
+    "message": "關於 itoyomi"
+  },
+  "ui_usageCap": {
+    "message": "今日用量"
+  },
+  "ui_refresh": {
+    "message": "重新整理"
+  },
+  "ui_statCalls": {
+    "message": "判定次數"
+  },
+  "ui_statHidden": {
+    "message": "已隱藏數"
+  },
+  "ui_statTok": {
+    "message": "輸入 Token"
+  },
+  "ui_statMeta": {
+    "message": "估算 / 快取"
+  },
+  "ui_unlimited": {
+    "message": "無限制"
+  },
+  "ui_countUnit": {
+    "message": "$1 則"
+  },
+  "ui_approxUsdCache": {
+    "message": "約 $1 / 快取 $2"
+  },
+  "ui_budgetLeft": {
+    "message": "剩餘 $1%"
+  },
+  "ui_cacheLabel": {
+    "message": "快取 $1"
+  },
+  "ui_routeDirect": {
+    "message": "路徑：自有 TypeSafe API 金鑰（直連）"
+  },
+  "ui_routeRelay": {
+    "message": "路徑：免費額度（中繼伺服器）"
+  },
+  "ui_statsErr": {
+    "message": "無法取得用量資料"
+  },
+  "ui_dailyLimitLabel": {
+    "message": "每日判定上限（留空為無限制）"
+  },
+  "ui_dailyLimitUnlimited": {
+    "message": "已設為無限制"
+  },
+  "ui_dailyLimitInvalid": {
+    "message": "請輸入 1 以上的整數"
+  },
+  "ui_dailyLimitSaved": {
+    "message": "已將上限設為每日 $1 次"
+  },
+  "ui_displayCap": {
+    "message": "顯示與行為"
+  },
+  "ui_modeLabel": {
+    "message": "隱藏方式"
+  },
+  "ui_modeRemove": {
+    "message": "完全隱藏"
+  },
+  "ui_modeCollapse": {
+    "message": "摺疊"
+  },
+  "ui_nicoDanmaku": {
+    "message": "Niconico 彈幕留言"
+  },
+  "ui_joke": {
+    "message": "較容易放行玩笑內容"
+  },
+  "ui_sitesCap": {
+    "message": "適用網站"
+  },
+  "ui_applyAll": {
+    "message": "除排除網站外於所有頁面運作"
+  },
+  "ui_applySites": {
+    "message": "僅在指定網站運作"
+  },
+  "ui_excludeDesc": {
+    "message": "輸入不使用 itoyomi 的網址或網域，按 Enter 新增。"
+  },
+  "ui_excludePh": {
+    "message": "例: example.com 或 https://example.com/..."
+  },
+  "ui_excludeDefaults": {
+    "message": "預設排除網站（$1 個：信箱、銀行、AI 聊天等）"
+  },
+  "ui_sitesDesc": {
+    "message": "輸入要使用 itoyomi 的網址或網域，按 Enter 新增。"
+  },
+  "ui_sitesPh": {
+    "message": "例: x.com 或 https://example.com/..."
+  },
+  "ui_topicsCap": {
+    "message": "依話題隱藏"
+  },
+  "ui_muteCap": {
+    "message": "靜音字詞"
+  },
+  "ui_notAttackCap": {
+    "message": "不視為攻擊的字詞"
+  },
+  "ui_wordPh": {
+    "message": "輸入字詞後按 Enter 新增"
+  },
+  "ui_delete": {
+    "message": "刪除"
+  },
+  "ui_testCap": {
+    "message": "以文字測試"
+  },
+  "ui_testPh": {
+    "message": "輸入要測試判定的文字"
+  },
+  "ui_advTestPh": {
+    "message": "使用已儲存的問題測試判定"
+  },
+  "ui_testBtn": {
+    "message": "判定"
+  },
+  "ui_advNoticeTitle": {
+    "message": "自訂模型與 jev 問題"
+  },
+  "ui_advNoticeDesc": {
+    "message": "可自由編輯模型名稱與傳送給 jev 的所有問題。"
+  },
+  "ui_advNoticeNote": {
+    "message": "※ 須於彈出視窗設定自己的 TypeSafe API 金鑰才會生效（免費額度使用固定模型與問題）。"
+  },
+  "ui_modelCap": {
+    "message": "使用模型（model）"
+  },
+  "ui_resetDefault": {
+    "message": "恢復預設"
+  },
+  "ui_modelEmpty": {
+    "message": "請輸入模型名稱（例: jev-latest）"
+  },
+  "ui_modelSaved": {
+    "message": "已儲存（$1）"
+  },
+  "ui_modelReset": {
+    "message": "已恢復預設（$1）"
+  },
+  "ui_qGroupBasic": {
+    "message": "基礎問題（攻擊、操控、隱晦攻擊等）"
+  },
+  "ui_qGroupTopics": {
+    "message": "話題隱藏問題（7 題）"
+  },
+  "ui_qGroupPages": {
+    "message": "頁面類型判定問題（5 題）"
+  },
+  "ui_addQ": {
+    "message": "+ 新增問題"
+  },
+  "ui_saveChanges": {
+    "message": "儲存變更"
+  },
+  "ui_resetAllDefault": {
+    "message": "恢復預設狀態"
+  },
+  "ui_qIdPh": {
+    "message": "ID (例: attack)"
+  },
+  "ui_qLabelPh": {
+    "message": "顯示名稱 (例: 攻擊性)"
+  },
+  "ui_qInstrLabel": {
+    "message": "問題說明（instructions）"
+  },
+  "ui_qTrueLabel": {
+    "message": "符合標準（criteria.true）"
+  },
+  "ui_qFalseLabel": {
+    "message": "不符合標準（criteria.false）"
+  },
+  "ui_unsaved": {
+    "message": "有未儲存的變更"
+  },
+  "ui_qInvalid": {
+    "message": "請至少輸入一個有效問題（ID 與問題說明）"
+  },
+  "ui_qSavedCount": {
+    "message": "已儲存（$1 題）"
+  },
+  "ui_saved": {
+    "message": "已儲存"
+  },
+  "ui_qResetDone": {
+    "message": "已恢復預設狀態"
+  },
+  "ui_confirmResetBasic": {
+    "message": "確定將基礎問題恢復為預設狀態嗎？"
+  },
+  "ui_confirmResetGroup": {
+    "message": "確定將 $1 恢復為預設狀態嗎？"
+  },
+  "ui_qEnterInstr": {
+    "message": "請輸入 $1 的問題說明"
+  },
+  "ui_customQDefaultLabel": {
+    "message": "自訂問題 $1"
+  },
+  "ui_aboutDataCap": {
+    "message": "資料處理說明"
+  },
+  "ui_aboutLead": {
+    "message": "為了辨識並隱藏攻擊性內容，目前頁面的文字與 URL 會傳送至 TypeSafe AI 判定。"
+  },
+  "ui_aboutLi1": {
+    "message": "僅用於判定（中繼伺服器不儲存資料或紀錄）"
+  },
+  "ui_aboutLi2": {
+    "message": "信箱、銀行、AI 聊天等預設排除"
+  },
+  "ui_aboutLi3": {
+    "message": "關閉擴充功能期間不會傳送任何文字"
+  },
+  "ui_aboutLi4": {
+    "message": "設定自己的 TypeSafe API 金鑰後將直接傳送至 TypeSafe"
+  },
+  "ui_linkItoyomiPrivacyFull": {
+    "message": "itoyomi 隱私權政策"
+  },
+  "ui_linkTypesafeHomeFull": {
+    "message": "TypeSafe 官方網站"
+  },
+  "ui_linkTypesafePrivacyFull": {
+    "message": "TypeSafe 隱私權政策"
+  },
+  "ui_feedbackLink": {
+    "message": "問題回報與建議"
+  },
+  "ui_feedbackUrl": {
+    "message": "https://docs.google.com/forms/d/e/1FAIpQLSfrJNHayVOzuRof9qqNIK52bfah5ZfOkz4mOR_jMMR7K0zfCw/viewform"
+  },
+  "ui_flowCap": {
+    "message": "預設處理流程"
+  },
+  "ui_flowS0": {
+    "message": "[0] 開啟頁面"
+  },
+  "ui_flowS0Cond": {
+    "message": "關閉 / 排除網站 / 純 URL"
+  },
+  "ui_flowS0Pass": {
+    "message": "不傳送並結束"
+  },
+  "ui_flowS1": {
+    "message": "[1] 判定頁面類型"
+  },
+  "ui_flowS1Send": {
+    "message": "傳送: URL、標題、前 6 段文字"
+  },
+  "ui_flowQPrefix": {
+    "message": "問題:"
+  },
+  "ui_flowS1Res": {
+    "message": "結果: 選擇語境 (一般 / 小說 / wiki / 詞典百科)"
+  },
+  "ui_flowS2": {
+    "message": "[2] 擷取畫面附近文字"
+  },
+  "ui_flowS2Mute": {
+    "message": "符合靜音字詞"
+  },
+  "ui_flowS2MuteAct": {
+    "message": "不送給 AI 直接隱藏"
+  },
+  "ui_flowS2NotAtk": {
+    "message": "符合不視為攻擊的字詞"
+  },
+  "ui_flowS2NotAtkAct": {
+    "message": "於問題附加例外說明"
+  },
+  "ui_flowS3": {
+    "message": "[3] 基礎問題判定"
+  },
+  "ui_flowQAtk": {
+    "message": "攻擊性"
+  },
+  "ui_flowQManip": {
+    "message": "操控性"
+  },
+  "ui_flowQWrap": {
+    "message": "隱晦攻擊"
+  },
+  "ui_flowQVp": {
+    "message": "辱罵其他觀眾"
+  },
+  "ui_flowOverTh": {
+    "message": "超過閾值"
+  },
+  "ui_flowWrapCond": {
+    "message": ">= 80% 且關聯 >= 10%"
+  },
+  "ui_flowVpNote": {
+    "message": "※僅影片/直播留言"
+  },
+  "ui_flowHide": {
+    "message": "隱藏"
+  },
+  "ui_flowNoneHit": {
+    "message": "皆未符合"
+  },
+  "ui_flowS4": {
+    "message": "[4] 話題問題"
+  },
+  "ui_flowS4Note": {
+    "message": "※僅開啟話題過濾時"
+  },
+  "ui_flowS4Excl": {
+    "message": "(※詞典·小說除外)"
+  },
+  "ui_flowS4Hit": {
+    "message": "符合 (>= 60%)"
+  },
+  "ui_flowHideNeed": {
+    "message": "依需要隱藏"
+  },
+  "ui_flowNotHit": {
+    "message": "未符合"
+  },
+  "ui_flowShow": {
+    "message": "照常顯示"
+  }
 }

@@ -19,10 +19,12 @@ export const DEFAULTS = {
   consentVer: 0,
   model: 'jev-latest',
   threshold: globalThis.JEV_THRESHOLD,
-  mode: 'collapse', // 'collapse' = 1 行にたたむ / 'remove' = 跡形なく消す
+  mode: globalThis.JEV_MODE, // 'collapse' = 1 行にたたむ / 'remove' = 跡形なく消す
   cats: { attack: true, divisive: true, quarrel: true, manip: true, wrap: true, vp: true }, // 直接の経路は attack・manip・wrap（流れるコメント・配信のチャットは vp も）、3.1.0 までの中継の組は attack・divisive・quarrel（attack は共有）。contempt は今の組に無い（保存された値は読まない）
-  dailyLimit: 20000,
-  sites: globalThis.JEV_DEFAULT_SITES, // 使うサイト（とその下位）。既定は対応サイト。自由に足せる
+  dailyLimit: 0, // 0 = 自分の API キー時は無制限（任意の整数を入れると上限として有効）
+  limitUser: false,
+  sites: [], // 「指定したサイトだけで動かす」モードのサイト一覧（既定は空）
+  sitesUser: false,
   generic: true, // 「使うサイト」以外の全ページにも適用する
   nicoDanmaku: true, // ニコニコ動画の流れるコメントも判定する
   joke: false, // 冗談を表示させやすくする（流れるコメント・配信のチャットの組を nicoj・livej にする。既定は切）
@@ -32,11 +34,29 @@ export const DEFAULTS = {
   allow: [], // 許可する語（入っていたら jev に送らず、AI の判定では隠さない。ミュートの語には勝たない）
   notAttack: [], // 攻撃とみなさない語（入っていたら jev には送り、その語だけでは悪口に数えない注を問いに足す。無料枠では中継が足す）
   exclude: globalThis.JEV_DEFAULT_EXCLUDE, // このホスト（とその下位）では何もしない
+  customQuestions: null, // 高度な設定でカスタマイズした基本の問い（null = 既定）
+  customTopicQuestions: null, // 高度な設定でカスタマイズした話題の問い（null = 既定）
+  customPageQuestions: null, // 高度な設定でカスタマイズしたページ種類の問い（null = 既定）
 };
 
 export function mergeSettings(s) {
   s = s || {};
-  return { ...DEFAULTS, ...s, cats: globalThis.jevCats(s.cats), exclude: globalThis.jevExclude(s), sites: globalThis.jevSites(s), threshold: globalThis.jevThreshold(s), mute: globalThis.jevMuteWords(s.mute), allow: globalThis.jevAllowWords(s.allow), notAttack: globalThis.jevNotAttackWords(s.notAttack), topics: globalThis.jevTopicSet(s.topics) };
+  const dailyLimit = s.limitUser && Number.isSafeInteger(s.dailyLimit) && s.dailyLimit > 0 ? s.dailyLimit : 0;
+  return {
+    ...DEFAULTS, ...s, dailyLimit,
+    cats: globalThis.jevCats(s.cats),
+    exclude: globalThis.jevExclude(s),
+    sites: globalThis.jevSites(s),
+    threshold: globalThis.jevThreshold(s),
+    mode: globalThis.jevMode(s),
+    mute: globalThis.jevMuteWords(s.mute),
+    allow: globalThis.jevAllowWords(s.allow),
+    notAttack: globalThis.jevNotAttackWords(s.notAttack),
+    topics: globalThis.jevTopicSet(s.topics),
+    customQuestions: globalThis.jevCustomQuestions(s.customQuestions),
+    customTopicQuestions: globalThis.jevCustomInstructions(s.customTopicQuestions, globalThis.JEV_TOPICS.map((x) => x[0])),
+    customPageQuestions: globalThis.jevCustomInstructions(s.customPageQuestions, ['reference', 'fiction', 'fandom', 'discussion', 'news']),
+  };
 }
 
 export const CATS = ['attack', 'divisive', 'quarrel']; // q2（中継）の鍵
@@ -83,7 +103,7 @@ export const QUESTIONS_Q5 = {
     "instructions": "The content is one post or comment from the web (any language). Is the author using this text to hurt, humiliate, belittle, provoke, silence, or drive away another person or a group of people?",
     "criteria": {
       "true": "The author is hostile toward a target and aims to put it down or beat it: a sincere insult, contempt or sneering at a person or at a whole group of people, mockery or sarcastic praise meant to make someone look worthless, taunting or talking down to the person being addressed, sneering at their intelligence or motives, daring them to respond, wishing harm, a threat, or telling someone to shut up, leave or disappear. Polite, indirect or clean wording still counts when that hostile aim is there.",
-      "false": "The author is doing something else, even with harsh or vulgar words: an amused story or news about someone's blunder or crime, swearing for emphasis, venting about a situation, self-deprecation or putting oneself down, affectionate teasing or witty banter the other person is expected to enjoy, a short laugh or retort with no put-down, a correction or counter-argument about the point itself, a real question, blunt sincere criticism of a work, idea, policy or action with reasons, a strong sentence ending, explanatory or essay text, a bare name or list item standing alone with no sentence around it (a product, drug, food, plant, place or brand name, a menu or table entry), even when part of the name looks like an insult or a hostile word, or quoting or describing hostility that came from someone else."
+      "false": "The author is doing something else, even with harsh or vulgar words: an amused story or news about someone's blunder or crime, swearing for emphasis, venting about a situation, self-deprecation or putting oneself down, affectionate teasing or witty banter the other person is expected to enjoy, a short laugh, surprised reaction, playful exclamation with no hostile target (such as 'NO STOP IT' or 'are you serious?'), or retort with no put-down, humorous hyperbolic praise comparing artists or works, a correction or counter-argument about the point itself, a real question (including a neutral linguistic or Q&A question asking whether a phrase or habit is unusual), blunt sincere criticism or joking mockery aimed at a work, idea, policy, action, software, framework, AI model, or company (even when personified as 'he'/'she'/'彼'), remarks or otaku/meme jokes about fictional anime/game characters (especially with anime or character hashtags), a strong sentence ending, explanatory or essay text, a bare name, artwork/character archetype tag (such as ガキギャル), or list item standing alone with no sentence around it (a product, drug, food, plant, place or brand name, a menu or table entry), even when part of the name looks like an insult or a hostile word, or quoting or describing hostility or old gaming/media trivia that came from someone else."
     }
   },
   "manip": {
@@ -91,7 +111,7 @@ export const QUESTIONS_Q5 = {
     "instructions": "The content is one post or comment from the web (any language). Is the wording manipulative: does it try to move the reader, or the person it addresses, by guilt, pressure, fear, distortion or disguise, instead of by something they can openly weigh and freely refuse?",
     "criteria": {
       "true": "A manipulative device is visible in the wording: guilt-tripping or shaming (if you really cared you would; staying silent makes you complicit); a loyalty test (a real fan, friend or patriot would); dictating what everyone or any normal person feels or thinks; denying or belittling the other person's feelings, memory or perception (you're overreacting, that never happened, you're too sensitive); a false either-or (agree or you are on the enemy's side); leading to an accusation by insinuation or a 'just asking' question; vague alarm or urgency with nothing concrete to check (act now before it's too late, share before it gets deleted, everyone else already has); blaming a kind of people as a threat to 'us'; dismissing anyone who disagrees as paid, brainwashed or ignorant; a put-down wrapped in concern, kindness or praise; flattering readers as the awake few who see the truth; or emotional blackmail and playing the victim to make the other person give in. Calm, polite wording still counts.",
-      "false": "The author speaks openly and leaves the other person free to disagree or decline: their own feelings, however angry or sad; a strong opinion or criticism given with reasons; a calm political stance for or against something; a plain request, invitation, appeal for donations or signatures; a concrete warning, safety alert or announcement with a real deadline; an advertisement, sale notice or teaser headline; news or factual explanation; a real question; sincere concern or advice; an honest apology or account of one's own situation; a plain insult with no such device; a joke, fiction or quote; or quoting, explaining or criticising a manipulative line that came from someone else."
+      "false": "The author speaks openly and leaves the other person free to disagree or decline: their own feelings, however angry or sad; a dramatic opening hook or personal story about grief, illness, loss, loneliness, or hard life lessons; a strong opinion, product criticism, tech/product feature tip (even with an enthusiastic hook such as 'almost nobody knows'), or advice to stop using a software tool, AI model, or company; a calm political stance or sincere policy/privacy concern for or against something; a plain request, invitation, appeal for donations or signatures; a concrete warning, safety alert, news headline quoting an expert's or executive's warning about future risks, or announcement with a real deadline; an advertisement, sale notice or teaser headline; news or factual explanation; a real question; sincere concern or advice; an honest apology or account of one's own situation; a plain insult with no such device; a joke, fiction, fictional character dialogue/caption in quotation marks, or quote; or quoting, sharing, explaining, warning about, or criticising a manipulative, scam, spam, phishing, or extortion message that came from someone else."
     }
   },
   "wrap": {
@@ -134,14 +154,14 @@ export const KIND_EXTRA_Q5 = {
   nicoj: { head: H_NICO, add: { attack: [[M_NICO, NICO_ADD + JOKE_ADD]] } }, // チェック入: vp は聞かない
   livej: { head: H_LIVE, add: { attack: [[M_NICO, JOKE_ADD], [M_LIVE, LIVE_ADD]] } },
   fic: { head: "The content is one paragraph from the body of a work of fiction (a novel or fan fiction) that the reader chose to open and read. In stories, characters insult, mock, threaten and manipulate each other, and the narration describes it; that is part of the story and does not count, however harsh. Count it only if the paragraph is clearly not story text but the author speaking to real readers or about real people with an insult, a put-down or manipulation. " },
-  ref: { head: "The content is one entry, heading or sentence from a reference page (a dictionary, a glossary, a slang dictionary or an encyclopedia article) that explains words or topics. Listing, defining, translating or explaining an offensive word, a slur, an insult or hate speech is explanation, not use, and does not count. Count it only if the sentence attacks or mocks a real person or group in the writer's own voice. " },
+  ref: { head: "The content is one entry, heading, quotation, or sentence from a reference page (a dictionary, a glossary, a slang dictionary or an encyclopedia article such as Wikipedia) that explains words, history, or topics. Listing, defining, translating or explaining an offensive word, political or historical term, slur, insult or hate speech, quoting historical poems, speeches, or primary sources, or factually reporting lawsuits, accusations, or controversies is encyclopedic reference, not hostility, and does not count. Count it only if the sentence directly attacks or mocks a real person or group in the writer's own voice. " },
   fan: { head: "The content is one sentence from a wiki, guide or fan encyclopedia about a game, an anime, a manga, a film or its characters. Lines spoken by characters, quotes and parodies of those lines, descriptions of what characters are like, and talk about how hard, annoying or badly designed a boss or an enemy is do not count, even with harsh words. Count it only if it attacks or mocks a real person or a real group, such as other players, fans or real people. " },
 };
 // 話題の 7 問（t6）。t5 から lump だけを lump3（集団を下げる・からかう一般化だけ）に替えた。文はプログラムで写した（打ち直さない）
 export const TOPIC_QUESTIONS_T6 = {
   "celeb": {
     "type": "noul",
-    "instructions": "Is `post` a negative post about a real celebrity, entertainer or athlete, such as criticism, mockery, a scandal or an unflattering rumour? Praise, a neutral mention, neutral news of a life event (marriage, childbirth, a new relationship, a team transfer, retirement), a fictional character, or a remark about a politician, government official or company executive does not count. A character from an anime, a game, an idol game, a manga or a film (including characters who are singers or idols inside the story), a historical figure from long ago, or a fan's joke or affectionate tease about a performance does not count either."
+    "instructions": "Is `post` a negative post about a real celebrity, entertainer or athlete, such as criticism, mockery, a scandal or an unflattering rumour? Praise, a neutral mention, neutral news of a life event (marriage, childbirth, a new relationship, a team transfer, retirement), a fictional character, a remark about a politician, government official, tech founder, or company executive, or encyclopedic/biographical reporting of a lawsuit or controversy does not count. A character from an anime, a game, an idol game, a manga or a film (including characters who are singers or idols inside the story), a historical figure from long ago, or a fan's joke or affectionate tease about a performance does not count either."
   },
   "politics": {
     "type": "noul",
@@ -153,7 +173,7 @@ export const TOPIC_QUESTIONS_T6 = {
   },
   "conspiracy": {
     "type": "noul",
-    "instructions": "Does `post` assert a real-world conspiracy theory (a secret plot by a government, company or group behind real present-day events), or mock people who believe one? A plot, scheme or secret organisation inside a story, game, anime or film; a debated theory about a historical event long ago (such as who was really behind an assassination centuries ago); a joke that only uses a conspiracy theory or a famous hoax as a comparison or a pun; or calling some trivial guess a \"theory\" does not count. A news report or headline about a real crime, investigation, trial or criminal group, including what a suspect, member or witness claims in it, does not count either. An absurd joke that plays with the props or slogans of a conspiracy theory (such as wrapping a phone in foil, a tinfoil hat, or a pun on 5G) without asserting the theory or mocking anyone does not count either."
+    "instructions": "Does `post` assert a real-world conspiracy theory (a secret plot by a government, company or group behind real present-day events), or mock people who believe one? A plot, scheme or secret organisation inside a story, game, anime or film; a debated theory about a historical event long ago (such as who was really behind an assassination centuries ago); a joke that only uses a conspiracy theory or a famous hoax as a comparison or a pun; calling some trivial guess a \"theory\"; or consumer/user speculation that a tech company's software bug, UI change, feature removal, pricing, or rollout was intentional does not count. A mainstream or investigative news report or headline about a real crime, investigation, congressional hearing, espionage/intelligence operation, smuggling case, corporate internal project or business practice, declassified/historical government directive, trial, or criminal group, including what a suspect, member or witness claims in it, does not count either. An absurd joke that plays with the props or slogans of a conspiracy theory (such as wrapping a phone in foil, a tinfoil hat, or a pun on 5G) without asserting the theory or mocking anyone does not count either."
   },
   "lewd": {
     "type": "noul",
@@ -161,7 +181,7 @@ export const TOPIC_QUESTIONS_T6 = {
   },
   "lump": {
     "type": "noul",
-    "instructions": "Does `post` make a negative or belittling general claim about what people of one nationality, ethnicity, education, upbringing, gender, age or a similar category are like (a stereotype that puts them down or mocks them, even if it is said lightly or as a joke)? Praise or a neutral or positive generalization does not count. Talking about people or humans in general, \"everyone\", \"ordinary people\", the users or buyers of a product, or the viewers of a video does not count. Only naming a group, speaking to it, or reporting what some of its members did or said (such as a headline about a country's players, a team or one person from a country) does not count. Telling about one's own life, feelings or experiences as a member of a group (such as growing up in a certain decade, or feeling out of place among people one's age), or cheering, thanking or praising particular people, does not count either."
+    "instructions": "Does `post` make a negative or belittling general claim about what people of one nationality, ethnicity, education, upbringing, gender, age or a similar category are like (a stereotype that puts them down or mocks them, even if it is said lightly or as a joke)? Praise or a neutral or positive generalization does not count. Talking about people or humans in general, \"everyone\", \"ordinary people\", the users or buyers of a product, or the viewers of a video does not count. Only naming a group, speaking to it, or reporting what some of its members did or said (such as a headline about a country's players, a team or one person from a country) does not count. Quoting or joking about an old gaming or media trivia anecdote (such as why a retro game was not released in a region) does not count. Telling about one's own life, feelings or experiences as a member of a group (such as growing up in a certain decade, or feeling out of place among people one's age), or cheering, thanking or praising particular people, does not count either."
   },
   "spam": {
     "type": "noul",
@@ -216,6 +236,31 @@ export const QUESTIONS_SETS_Q5 = { site: QUESTIONS_Q5, ...Object.fromEntries(Obj
 export const QUESTIONS_DIRECT = QUESTIONS_Q5; // 今の site の組（q5）
 export const QUESTIONS_BY_KIND = QUESTIONS_SETS_Q5;
 
+// 高度な設定画面で表示・編集するための既定の問い一覧
+const DEFAULT_LABELS = { attack: '攻撃的', manip: '操作的', wrap: 'ごまかした攻撃' };
+export const DEFAULT_QUESTIONS_LIST = Object.entries(QUESTIONS_Q5).map(([key, q]) => ({
+  key,
+  label: DEFAULT_LABELS[key] || key,
+  instructions: q.instructions,
+  trueCriteria: (q.criteria && q.criteria.true) || '',
+  falseCriteria: (q.criteria && q.criteria.false) || '',
+}));
+
+// カスタム問い配列を jev API の questions オブジェクトへ変換
+export function buildCustomQuestionMap(list) {
+  const out = {};
+  for (const q of list || []) {
+    const obj = { type: 'noul', instructions: q.instructions };
+    if (q.trueCriteria || q.falseCriteria) {
+      obj.criteria = {};
+      if (q.trueCriteria) obj.criteria.true = q.trueCriteria;
+      if (q.falseCriteria) obj.criteria.false = q.falseCriteria;
+    }
+    out[q.key] = obj;
+  }
+  return out;
+}
+
 // ---- 話題の問い（試作。基本の組とは別の依頼で聞くので、基本の組の点数は変わらない） ----
 // 文は state の post の欄に入れる。t5 で gossip を外した
 export const TOPIC_VERSION = 't6'; // 話題の問いや並びを変えたら上げる（test/jev.test.mjs が、上げ忘れを止める）
@@ -226,11 +271,25 @@ export const TOPIC_VERSION = 't6'; // 話題の問いや並びを変えたら上
 export const TOPICS = globalThis.JEV_TOPICS.map((x) => x[0]);
 // 話題の 7 問（t6）: 文は TOPIC_QUESTIONS_T6（t4 から gossip を外し、spam の文を替え（t5）、lump を lump3 に替えたもの）。並びは JEV_TOPICS と同じ（テストで止める）
 export const TOPIC_QUESTIONS = Object.fromEntries(TOPICS.map((k) => [k, TOPIC_QUESTIONS_T6[k]]));
+export const DEFAULT_TOPIC_QUESTIONS_LIST = globalThis.JEV_TOPICS.map(([key, label]) => ({
+  key,
+  label,
+  instructions: TOPIC_QUESTIONS[key].instructions,
+}));
+const PAGE_LABELS = { reference: '辞書・百科事典', fiction: '小説・創作', fandom: 'ゲーム・アニメ wiki', discussion: '掲示板・SNS', news: 'ニュース' };
+export const DEFAULT_PAGE_QUESTIONS_LIST = Object.entries(PAGE_QUESTIONS).map(([key, q]) => ({
+  key,
+  label: PAGE_LABELS[key] || key,
+  instructions: q.instructions,
+}));
 // nw = 攻撃とみなさない語のうち、この文に入っている語（あれば、どの問いにも注を足す）
-export function buildTopicRequest(text, model, nw = []) {
+export function buildTopicRequest(text, model, nw = [], customTopics = null) {
   let post = String(text).slice(0, MAX_TEXT);
   if (post.toWellFormed) post = post.toWellFormed();
-  return { model, state: { post }, questions: globalThis.jevWithNote(TOPIC_QUESTIONS, nw) };
+  const qMap = customTopics
+    ? Object.fromEntries(TOPICS.map((k) => [k, { type: 'noul', instructions: customTopics[k] || TOPIC_QUESTIONS[k].instructions }]))
+    : TOPIC_QUESTIONS;
+  return { model, state: { post }, questions: globalThis.jevWithNote(qMap, nw) };
 }
 export function parseTopics(body) {
   const answers = body && body.answers;
@@ -252,9 +311,12 @@ export const PAGE_KEYS = Object.keys(PAGE_QUESTIONS);
 const clip = (v, n) => { let t = String(v || '').slice(0, n); if (t.toWellFormed) t = t.toWellFormed(); return t; };
 // 送る文の切り方（中継も 3,000 字で切る。当たった語を切ったあとの文で決めるため、背景が先に切る）
 export const clipText = (text) => clip(text, MAX_TEXT);
-export function buildPageRequest(page, model) {
+export function buildPageRequest(page, model, customPages = null) {
   const p = page || {};
-  return { model, state: { url: clip(p.url, 300), title: clip(p.title, 200), first_texts: clip(p.first, 900) }, questions: PAGE_QUESTIONS };
+  const qMap = customPages
+    ? Object.fromEntries(PAGE_KEYS.map((k) => [k, { type: 'noul', instructions: customPages[k] || PAGE_QUESTIONS[k].instructions }]))
+    : PAGE_QUESTIONS;
+  return { model, state: { url: clip(p.url, 300), title: clip(p.title, 200), first_texts: clip(p.first, 900) }, questions: qMap };
 }
 export function parsePage(body) { return parseAnswers(body, PAGE_KEYS); }
 
@@ -305,10 +367,11 @@ export function buildRelayBody(text, { topic = false, kind = 'site', nw = [] } =
 }
 // topic: false = 基本の組 / true = 話題 / 'page' = ページの種類（text の代わりに { url, title, first } を渡す）
 // 3.2.0 から、無料枠（中継）でも全部の依頼を同じ組で聞く。注（攻撃とみなさない語）は、自分のキーなら手元で足し、無料枠なら中継が足す
-export function buildFetch(text, { apiKey, model, installId, topic = false, kind = 'site', nw = [] }) {
+export function buildFetch(text, { apiKey, model, installId, topic = false, kind = 'site', nw = [], customQuestions = null, customTopicQuestions = null, customPageQuestions = null }) {
   const common = { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' };
   if (routeOf(apiKey) === 'direct') {
-    const body = topic === 'page' ? buildPageRequest(text, model) : topic ? buildTopicRequest(text, model, nw) : buildRequest(text, model, QUESTIONS_BY_KIND[globalThis.jevKind(kind)], nw);
+    const qMap = Array.isArray(customQuestions) && customQuestions.length ? buildCustomQuestionMap(customQuestions) : QUESTIONS_BY_KIND[globalThis.jevKind(kind)];
+    const body = topic === 'page' ? buildPageRequest(text, model, customPageQuestions) : topic ? buildTopicRequest(text, model, nw, customTopicQuestions) : buildRequest(text, model, qMap, nw);
     return { url: ENDPOINT, init: { ...common, headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) } };
   }
   // 中継へ送るのは、上の中身と、拡張機能ごとの乱数の ID だけ（質問文とモデルは中継が組む）

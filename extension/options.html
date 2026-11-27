@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>itoyomi 設定</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --line: color-mix(in srgb, currentColor 16%, transparent);
+    --dim: color-mix(in srgb, currentColor 58%, transparent);
+    --track: color-mix(in srgb, currentColor 8%, transparent);
+    --track-border: color-mix(in srgb, currentColor 28%, transparent);
+    --status-on: #15803d;
+    --status-no: #d97706;
+    --link: #2563eb;
+    --tab-c1: #16a34a;
+    --tab-c2: #b45309;
+    --tab-c3: #0284c7;
+    --meter-1: #0284c7;
+    --meter-2: #16a34a;
+    --meter-3: #d97706;
+    --meter-4: #dc2626;
+    --flow-hide: #dc2626;
+    --flow-pass: #0284c7;
+    --flow-q: #15803d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --status-on: #6ee79c;
+      --status-no: #ffc266;
+      --link: #7dd3fc;
+      --tab-c1: #7cd694;
+      --tab-c2: #ccb399;
+      --tab-c3: #68c5f7;
+      --meter-1: #7dd3fc;
+      --meter-2: #4ade80;
+      --meter-3: #f59e0b;
+      --meter-4: #ef4444;
+      --flow-hide: #f87171;
+      --flow-pass: #7dd3fc;
+      --flow-q: #6ee79c;
+    }
+  }
+  [hidden] {
+    display: none !important;
+  }
+  html {
+    scrollbar-gutter: stable;
+  }
+  body {
+    font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+    box-sizing: border-box;
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 20px;
+    margin: 0;
+  }
+  a {
+    color: var(--link);
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    opacity: 0.8;
+  }
+
+  /* 大項目タブ（uBlock Origin 風） */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 10px 18px;
+    margin-bottom: -1px;
+    font: inherit;
+    font-weight: 500;
+    color: var(--dim);
+    cursor: pointer;
+  }
+  .tab-btn:hover {
+    color: CanvasText;
+  }
+  .tab-btn.active {
+    color: CanvasText;
+    font-weight: 600;
+    border-bottom-color: CanvasText;
+  }
+
+  /* セクション・カード */
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .cap {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .dim {
+    color: var(--dim);
+    font-size: 12px;
+  }
+  label {
+    display: block;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  input[type=text], input[type=password], select, textarea {
+    font: inherit;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--track-border);
+    background: transparent;
+    color: inherit;
+    box-sizing: border-box;
+  }
+  textarea {
+    width: 100%;
+    min-height: 68px;
+    resize: vertical;
+  }
+  button {
+    font: inherit;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--track-border);
+    background: var(--track);
+    color: inherit;
+    cursor: pointer;
+  }
+  button:hover {
+    opacity: 0.85;
+  }
+  .btn-primary {
+    border: none;
+    background: CanvasText;
+    color: Canvas;
+    font-weight: 600;
+    padding: 7px 16px;
+  }
+  .btn-danger {
+    color: var(--status-no);
+  }
+
+  /* 話題で隠す */
+  #topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  #topics .trow {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  #topics select {
+    width: 100%;
+  }
+
+  /* 単語ブロック入力 */
+  .word-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .word-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .word-items:empty {
+    display: none;
+  }
+  .word-block {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px 4px 10px;
+    border-radius: 8px;
+    background: var(--track);
+    border: 1px solid var(--line);
+  }
+  .word-del {
+    background: none;
+    border: none;
+    color: var(--dim);
+    padding: 0 4px;
+    font-size: 15px;
+    line-height: 1;
+  }
+  .word-del:hover {
+    color: CanvasText;
+  }
+  .word-input {
+    width: 100%;
+  }
+
+  /* 高度な設定：jev への問い編集カード */
+  .notice {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--track);
+    border: 1px solid var(--line);
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  .q-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    background: var(--track);
+  }
+  .q-head {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .q-head .q-key {
+    width: 140px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .q-head .q-label {
+    flex: 1;
+    min-width: 0;
+  }
+  .q-field {
+    margin-bottom: 10px;
+  }
+  .q-field:last-child {
+    margin-bottom: 0;
+  }
+  .q-field label {
+    font-size: 12px;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .q-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .q-actions .spacer {
+    flex: 1;
+  }
+  #qState {
+    font-size: 13px;
+    color: var(--status-on);
+  }
+  #testOut {
+    overflow-wrap: anywhere;
+  }
+
+  /* 今日の使用量 */
+  .usage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .usage-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--track);
+    border: 1px solid var(--line);
+  }
+  .usage-val {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* 既定の対象外サイト折りたたみ */
+  .sub-details {
+    margin-top: 10px;
+  }
+  .sub-details > summary {
+    cursor: pointer;
+    color: var(--dim);
+    font-size: 12px;
+    user-select: none;
+  }
+  .sub-details[open] > summary {
+    margin-bottom: 8px;
+  }
+
+  /* プライバシーポリシー */
+  .policy-list {
+    margin: 8px 0 16px;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .policy-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ポップアップと揃えた ANSI アート仕様 */
+  :root {
+    --ansi-line: color-mix(in srgb, currentColor 45%, transparent);
+    --ansi-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* チェックボックス・ラジオボタンを白（ライトモードでは黒）に統一 */
+  input[type="checkbox"], input[type="radio"] {
+    accent-color: CanvasText;
+  }
+
+  /* タブ下線 → ──── ライン（選択中は選んだ3色をそのまま活かす） */
+  .tabs {
+    position: relative;
+    border-bottom: none;
+    padding-bottom: 4px;
+  }
+  .tabs::after {
+    content: '────────────────────────────────────────────────────────────────────────────────────────────────';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    font-family: var(--ansi-mono);
+    font-size: 13px;
+    line-height: 1;
+    color: var(--ansi-line);
+    overflow: hidden;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .tab-btn {
+    position: relative;
+    border-bottom: none;
+  }
+  .tab-btn.active::after {
+    content: '▁▁▁▁▁▁▲▁▁▁▁▁▁';
+    position: absolute;
+    left: 50%;
+    bottom: -3px;
+    transform: translateX(-50%);
+    font-family: var(--ansi-mono);
+    font-size: 11px;
+    line-height: 1;
+    color: CanvasText;
+    background: Canvas;
+    padding: 0 3px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .tab-btn[data-tab="criteria"].active::after { color: var(--tab-c1); }
+  .tab-btn[data-tab="advanced"].active::after { color: var(--tab-c2); }
+  .tab-btn[data-tab="privacy"].active::after  { color: var(--tab-c3); }
+
+  /* 各項目（.card）は枠で囲まず、──── で区切る */
+  .card {
+    position: relative;
+    border: none;
+    border-radius: 0;
+    padding: 20px 0 4px;
+    margin-bottom: 16px;
+  }
+  .card::before {
+    content: '────────────────────────────────────────────────────────────────────────────────────────────────';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    font-family: var(--ansi-mono);
+    font-size: 13px;
+    line-height: 1;
+    color: var(--ansi-line);
+    overflow: hidden;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .card:first-child {
+    padding-top: 0;
+  }
+  .card:first-child::before {
+    display: none;
+  }
+
+  /* 今日の使用量 ANSI メーター（0%は空白、100%で枠いっぱい：水色░ → 緑▒ → アンバー▓ → 赤█） */
+  .usage-meter-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .usage-meter-box {
+    flex: 1;
+    height: 22px;
+    border: 1px solid var(--ansi-line);
+    background: var(--track);
+    position: relative;
+    overflow: hidden;
+  }
+  .usage-meter-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+  .usage-meter-fill[data-lv="1"] {
+    background: var(--meter-1); /* 水色 × ░ */
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Ctext x='0' y='12' font-family='monospace' font-size='14'%3E░%3C/text%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Ctext x='0' y='12' font-family='monospace' font-size='14'%3E░%3C/text%3E%3C/svg%3E");
+  }
+  .usage-meter-fill[data-lv="2"] {
+    background: var(--meter-2); /* 緑 × ▒ */
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Ctext x='0' y='12' font-family='monospace' font-size='14'%3E▒%3C/text%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Ctext x='0' y='12' font-family='monospace' font-size='14'%3E▒%3C/text%3E%3C/svg%3E");
+  }
+  .usage-meter-fill[data-lv="3"] {
+    background: var(--meter-3); /* アンバー × ▓ */
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Ctext x='0' y='12' font-family='monospace' font-size='14'%3E▓%3C/text%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Ctext x='0' y='12' font-family='monospace' font-size='14'%3E▓%3C/text%3E%3C/svg%3E");
+  }
+  .usage-meter-fill[data-lv="4"] {
+    background: var(--meter-4); /* 赤 × █（ベタ塗り） */
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  #statMeterPct {
+    font-family: var(--ansi-mono);
+    font-size: 13px;
+    min-width: 48px;
+    text-align: right;
+  }
+  .limit-row {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .limit-row input {
+    width: 140px;
+    font-family: var(--ansi-mono);
+  }
+
+  /* 高度な設定の折りたたみグループ */
+  .adv-group {
+    border: 1px solid var(--ansi-line);
+    padding: 12px 16px;
+    margin-bottom: 14px;
+  }
+  .adv-group > summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .adv-group > summary::-webkit-details-marker {
+    display: none;
+  }
+  .adv-group > summary::before {
+    content: '▶';
+    font-family: var(--ansi-mono);
+    font-size: 11px;
+    color: var(--dim);
+  }
+  .adv-group[open] > summary {
+    margin-bottom: 14px;
+  }
+  .adv-group[open] > summary::before {
+    content: '▼';
+  }
+  .adv-plain {
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+  .adv-plain > summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .adv-plain > summary::-webkit-details-marker {
+    display: none;
+  }
+  .adv-plain > summary::before {
+    content: '▶';
+    font-family: var(--ansi-mono);
+    font-size: 11px;
+    color: var(--dim);
+  }
+  .adv-plain[open] > summary {
+    margin-bottom: 12px;
+  }
+  .adv-plain[open] > summary::before {
+    content: '▼';
+  }
+  .q-state {
+    font-size: 13px;
+    color: var(--status-on);
+  }
+
+  /* デフォルトでの処理：ANSI フローチャート（点字ドット枠 ⠒ / ⡇） */
+  .flow-wrap {
+    position: relative;
+    padding: 16px 20px;
+    font-family: var(--ansi-mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  .flow-wrap .dim {
+    color: CanvasText;
+  }
+  .flow-box {
+    position: relative;
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+  }
+  /* 上下の繊細な点字ドット線（⠒） */
+  .flow-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, CanvasText 100%, transparent);
+    --braille-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ctext x='0' y='8' font-family='monospace' font-size='10'%3E⠒%3C/text%3E%3C/svg%3E");
+    -webkit-mask-image: var(--braille-h), var(--braille-h);
+    -webkit-mask-position: left top, left bottom;
+    -webkit-mask-repeat: repeat-x, repeat-x;
+    mask-image: var(--braille-h), var(--braille-h);
+    mask-position: left top, left bottom;
+    mask-repeat: repeat-x, repeat-x;
+    pointer-events: none;
+  }
+  /* 左右の繊細な点字ドット線（⡇） */
+  .flow-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, CanvasText 100%, transparent);
+    --braille-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='10'%3E%3Ctext x='0' y='9' font-family='monospace' font-size='10'%3E⡇%3C/text%3E%3C/svg%3E");
+    -webkit-mask-image: var(--braille-v), var(--braille-v);
+    -webkit-mask-position: left top, right top;
+    -webkit-mask-repeat: repeat-y, repeat-y;
+    mask-image: var(--braille-v), var(--braille-v);
+    mask-position: left top, right top;
+    mask-repeat: repeat-y, repeat-y;
+    pointer-events: none;
+  }
+  .flow-box.flow-end {
+    text-align: center;
+    font-weight: 600;
+  }
+  .flow-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .flow-sub {
+    padding-left: 16px;
+  }
+  .flow-hr {
+    color: var(--ansi-line);
+    overflow: hidden;
+    white-space: nowrap;
+    margin: 4px 0;
+    user-select: none;
+  }
+  .flow-hr::before {
+    content: '────────────────────────────────────────────────────────────────────────────────────────';
+  }
+  .flow-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+    color: var(--ansi-line);
+    padding: 8px 2px 0;
+    margin-top: 6px;
+    border-top: 1px dotted color-mix(in srgb, CanvasText 60%, transparent);
+    user-select: none;
+  }
+  .flow-stem {
+    position: relative;
+    display: inline-block;
+  }
+  .flow-stem-label {
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 0;
+    white-space: nowrap;
+    color: CanvasText;
+    font-size: 11.5px;
+  }
+  .flow-hide { color: var(--flow-hide); font-weight: 600; }
+  .flow-pass { color: var(--flow-pass); font-weight: 600; }
+  .flow-q    { color: var(--flow-q); }
+
+  /* 縦型 ANSI トグル（ポップアップの3段階スライダーの小型縦版） */
+  .vtoggle {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 10px;
+    --row-h: 22px;
+  }
+  .vtoggle-rail {
+    position: relative;
+    width: 12px;
+    margin: 0 8px;
+    flex-shrink: 0;
+    border: 1px solid var(--ansi-line);
+    background: var(--track);
+    box-sizing: border-box;
+    cursor: pointer;
+  }
+  .vtoggle-stop {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--ansi-mono);
+    font-size: 10px;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .vtoggle-stop[data-tier="low"]::before  { content: '░'; color: color-mix(in srgb, CanvasText 52%, transparent); }
+  .vtoggle-stop[data-tier="mid"]::before  { content: '▒'; color: color-mix(in srgb, CanvasText 78%, transparent); }
+  .vtoggle-stop[data-tier="high"]::before { content: '▓'; color: color-mix(in srgb, CanvasText 90%, transparent); }
+
+  .vtoggle-thumb {
+    position: absolute;
+    left: 50%;
+    width: 28px;
+    height: 14px;
+    box-sizing: border-box;
+    background: Canvas;
+    border: 1.5px solid var(--vt-color, CanvasText);
+    transform: translate(-50%, -50%);
+    transition: top 0.16s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.16s;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .vtoggle-thumb::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    background: var(--vt-color, CanvasText);
+    -webkit-mask-image: var(--vt-tex);
+    mask-image: var(--vt-tex);
+  }
+  .vtoggle-thumb[data-tier="low"] {
+    --vt-color: color-mix(in srgb, CanvasText 52%, transparent);
+    --vt-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Ctext x='0' y='12' font-family='monospace' font-size='14'%3E░%3C/text%3E%3C/svg%3E");
+  }
+  .vtoggle-thumb[data-tier="mid"] {
+    --vt-color: color-mix(in srgb, CanvasText 78%, transparent);
+    --vt-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Ctext x='0' y='12' font-family='monospace' font-size='14'%3E▒%3C/text%3E%3C/svg%3E");
+  }
+  .vtoggle-thumb[data-tier="high"] {
+    --vt-color: CanvasText;
+    --vt-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Ctext x='0' y='12' font-family='monospace' font-size='14'%3E▓%3C/text%3E%3C/svg%3E");
+  }
+  .vtoggle-labels {
+    display: flex;
+    flex-direction: column;
+  }
+  .vtoggle-opt {
+    height: var(--row-h);
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    margin: 0;
+    border: none !important;
+    background: none !important;
+    color: var(--dim) !important;
+    font-family: inherit !important;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .vtoggle-opt:hover {
+    color: CanvasText !important;
+  }
+  .vtoggle-opt.active {
+    color: CanvasText !important;
+    font-weight: 600;
+  }
+  #topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px 20px;
+  }
+  #topics .trow {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  #topics .tname {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* 中の細かい枠・入力欄 → 四角い ANSI 枠 */
+  .usage-item, .q-card, .notice, .word-block,
+  input[type=text], input[type=password], select, textarea {
+    border: 1px solid var(--ansi-line);
+    border-radius: 0;
+  }
+
+  /* ボタン → ポップアップと同じ四角いターミナル風 */
+  button:not(.tab-btn):not(.word-del) {
+    border: 1px solid var(--ansi-line);
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-family: var(--ansi-mono);
+  }
+  button:not(.tab-btn):not(.word-del):hover {
+    background: CanvasText;
+    color: Canvas;
+    opacity: 1;
+  }
+  .btn-primary {
+    border: 1px solid CanvasText !important;
+    background: CanvasText !important;
+    color: Canvas !important;
+  }
+  .btn-primary:hover {
+    opacity: 0.85 !important;
+  }
+
+  /* プライバシーポリシーの区切り線 → ──── ライン */
+  .policy-links {
+    position: relative;
+    border-top: none;
+    padding-top: 16px;
+  }
+  .policy-links::before {
+    content: '────────────────────────────────────────────────────────────────────────────────────────────────';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 2px;
+    font-family: var(--ansi-mono);
+    font-size: 13px;
+    line-height: 1;
+    color: var(--ansi-line);
+    overflow: hidden;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="pageTitle">itoyomi 設定</h1>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button type="button" class="tab-btn active" data-tab="criteria" role="tab" aria-selected="true" data-i18n="ui_tabBasic">基本設定</button>
+  <button type="button" class="tab-btn" data-tab="advanced" role="tab" aria-selected="false" data-i18n="ui_tabAdvanced">高度な設定</button>
+  <button type="button" class="tab-btn" data-tab="privacy" role="tab" aria-selected="false" data-i18n="ui_tabAbout">itoyomiについて</button>
+</nav>
+
+<!-- 大項目 1：基本設定 -->
+<main id="tab-criteria">
+  <section class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <div class="cap" style="margin:0" data-i18n="ui_usageCap">今日の使用量</div>
+      <button type="button" id="refreshStats" style="padding:3px 10px;font-size:12px" data-i18n="ui_refresh">更新</button>
+    </div>
+    <div class="usage-meter-wrap">
+      <div class="usage-meter-box" aria-label="使用量メーター">
+        <div class="usage-meter-fill" id="statMeterFill" data-lv="1"></div>
+      </div>
+      <b id="statMeterPct">0%</b>
+    </div>
+    <div class="usage-grid">
+      <div class="usage-item">
+        <div class="dim" data-i18n="ui_statCalls">判定回数</div>
+        <div class="usage-val" id="statCalls">-</div>
+      </div>
+      <div class="usage-item">
+        <div class="dim" data-i18n="ui_statHidden">隠した件数</div>
+        <div class="usage-val" id="statHidden">-</div>
+      </div>
+      <div class="usage-item">
+        <div class="dim" data-i18n="ui_statTok">入力トークン</div>
+        <div class="usage-val" id="statTok">-</div>
+      </div>
+      <div class="usage-item">
+        <div class="dim" data-i18n="ui_statMeta">目安・キャッシュ</div>
+        <div class="usage-val" id="statMeta">-</div>
+      </div>
+    </div>
+    <div id="statNote" class="dim"></div>
+    <div id="limitRow" class="limit-row" hidden>
+      <span class="dim" data-i18n="ui_dailyLimitLabel">1日の判定上限（空欄で無制限）</span>
+      <input type="text" id="dailyLimitInput" inputmode="numeric" placeholder="無制限" data-i18n-placeholder="ui_unlimited">
+      <button type="button" id="saveDailyLimit" data-i18n="ui_save">保存</button>
+      <span id="dailyLimitState" class="dim"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="cap" data-i18n="ui_displayCap">表示と動作</div>
+    <div style="margin-bottom:12px">
+      <div class="dim" style="margin-bottom:6px" data-i18n="ui_modeLabel">隠し方</div>
+      <div id="modeToggle"></div>
+    </div>
+    <label style="margin-top:10px"><input type="checkbox" id="badge"> <span data-i18n="p_badge">隠した件数をアイコンに出す</span></label>
+    <label style="margin-top:6px"><input type="checkbox" id="nicoDanmaku"> <span data-i18n="ui_nicoDanmaku">ニコニコ動画のコメント</span></label>
+    <label style="margin-top:6px"><input type="checkbox" id="joke"> <span data-i18n="ui_joke">冗談を表示させやすくする</span></label>
+  </section>
+
+  <section class="card">
+    <div class="cap" data-i18n="ui_sitesCap">適用するサイト</div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+      <label><input type="radio" name="applyMode" id="modeAll" value="all"> <span data-i18n="ui_applyAll">除外サイト以外の全ページで動く</span></label>
+      <label><input type="radio" name="applyMode" id="modeSites" value="sites"> <span data-i18n="ui_applySites">指定したサイトだけで動かす</span></label>
+    </div>
+
+    <div id="excludeBox">
+      <div class="dim" style="margin-bottom:8px" data-i18n="ui_excludeDesc">itoyomi を使わない URL またはドメインを入力して Enter で追加できます。</div>
+      <div class="word-blocks">
+        <div class="word-items" id="excludeUserItems"></div>
+        <input type="text" class="word-input" id="excludeInput" autocomplete="off" spellcheck="false" placeholder="例: example.com または https://example.com/..." data-i18n-placeholder="ui_excludePh">
+      </div>
+      <details class="sub-details">
+        <summary id="excludeDefaultSummary">既定の対象外サイト（メール・銀行・AI チャットなど）</summary>
+        <div class="word-items" id="excludeDefaultItems"></div>
+      </details>
+    </div>
+
+    <div id="sitesBox" hidden>
+      <div class="dim" style="margin-bottom:8px" data-i18n="ui_sitesDesc">itoyomi を使う URL またはドメインを入力して Enter で追加できます。</div>
+      <div class="word-blocks">
+        <div class="word-items" id="sitesItems"></div>
+        <input type="text" class="word-input" id="sitesInput" autocomplete="off" spellcheck="false" placeholder="例: x.com または https://example.com/..." data-i18n-placeholder="ui_sitesPh">
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="cap" data-i18n="ui_topicsCap">話題で隠す</div>
+    <div id="topics"></div>
+  </section>
+
+  <section class="card">
+    <div class="cap" data-i18n="ui_muteCap">ミュートする語</div>
+    <div class="word-blocks">
+      <div class="word-items" id="muteItems"></div>
+      <input type="text" class="word-input" id="muteInput" autocomplete="off" spellcheck="false" placeholder="語句を入力して Enter で追加" data-i18n-placeholder="ui_wordPh">
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="cap" data-i18n="ui_notAttackCap">攻撃とみなさない語</div>
+    <div class="word-blocks">
+      <div class="word-items" id="notAttackItems"></div>
+      <input type="text" class="word-input" id="notAttackInput" autocomplete="off" spellcheck="false" placeholder="語句を入力して Enter で追加" data-i18n-placeholder="ui_wordPh">
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="cap" data-i18n="ui_testCap">文で試す</div>
+    <textarea id="testText" placeholder="判定を試したい文を入力" data-i18n-placeholder="ui_testPh"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button type="button" id="test" class="btn-primary" data-i18n="ui_testBtn">判定</button>
+      <span id="testOut" class="dim"></span>
+    </div>
+  </section>
+</main>
+
+<!-- 大項目 2：高度な設定 -->
+<main id="tab-advanced" hidden>
+  <section class="card">
+    <div class="cap" data-i18n="ui_advNoticeTitle">モデル・jev への問いのカスタマイズ</div>
+    <div data-i18n="ui_advNoticeDesc">モデル名や、jev に送るすべての問いを自由に編集できます。</div>
+    <div class="dim" style="margin-top:4px" data-i18n="ui_advNoticeNote">※ 反映にはポップアップで自分の TypeSafe API キーを設定する必要があります。無料枠では固定のモデル・問いが使われます。</div>
+  </section>
+
+  <section class="card">
+    <div class="cap" data-i18n="ui_modelCap">使用モデル（model）</div>
+    <div class="row">
+      <input type="text" id="modelInput" autocomplete="off" spellcheck="false" style="flex:1;min-width:0;font-family:var(--ansi-mono)" placeholder="jev-latest">
+      <button type="button" id="saveModel" class="btn-primary" data-i18n="ui_save">保存</button>
+      <button type="button" id="resetModel" data-i18n="ui_resetDefault">既定に戻す</button>
+    </div>
+    <div id="modelState" class="dim" style="margin-top:6px"></div>
+  </section>
+
+  <section class="card">
+    <details class="adv-group">
+      <summary data-i18n="ui_qGroupBasic">基本の問い（攻撃・操作・ごまかした攻撃など）</summary>
+      <div id="qList"></div>
+      <div class="q-actions">
+        <button type="button" id="addQ" data-i18n="ui_addQ">＋ 問いを追加</button>
+        <button type="button" id="saveQ" class="btn-primary" data-i18n="ui_saveChanges">変更を保存</button>
+        <span id="qState" class="q-state"></span>
+        <span class="spacer"></span>
+        <button type="button" id="resetQ" class="btn-danger" data-i18n="ui_resetAllDefault">デフォルト状態に戻す</button>
+      </div>
+    </details>
+
+    <details class="adv-group">
+      <summary data-i18n="ui_qGroupTopics">「話題で隠す」の問い（7問）</summary>
+      <div id="topicQList"></div>
+      <div class="q-actions">
+        <button type="button" id="saveTopicQ" class="btn-primary" data-i18n="ui_saveChanges">変更を保存</button>
+        <span id="topicQState" class="q-state"></span>
+        <span class="spacer"></span>
+        <button type="button" id="resetTopicQ" class="btn-danger" data-i18n="ui_resetAllDefault">デフォルト状態に戻す</button>
+      </div>
+    </details>
+
+    <details class="adv-group" style="margin-bottom:0">
+      <summary data-i18n="ui_qGroupPages">「ページの種類」を判定する問い（5問）</summary>
+      <div id="pageQList"></div>
+      <div class="q-actions">
+        <button type="button" id="savePageQ" class="btn-primary" data-i18n="ui_saveChanges">変更を保存</button>
+        <span id="pageQState" class="q-state"></span>
+        <span class="spacer"></span>
+        <button type="button" id="resetPageQ" class="btn-danger" data-i18n="ui_resetAllDefault">デフォルト状態に戻す</button>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <details class="adv-plain">
+      <summary data-i18n="ui_flowCap">デフォルトでの処理</summary>
+      <div class="flow-wrap">
+        <div class="flow-box">
+          <div class="flow-title"><span data-i18n="ui_flowS0">[0] ページを開く</span></div>
+          <div class="flow-sub">└─ <span data-i18n="ui_flowS0Cond">オフ / 除外サイト / URLのみ</span> ──&gt; <span class="flow-pass" data-i18n="ui_flowS0Pass">何も送らず終了</span></div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"><span class="flow-stem">│</span><span>▼</span></div>
+
+        <div class="flow-box">
+          <div class="flow-title"><span data-i18n="ui_flowS1">[1] ページの種類を判定</span></div>
+          <div class="flow-sub" data-i18n="ui_flowS1Send">送信: URL・タイトル・最初の6文</div>
+          <div class="flow-sub"><span data-i18n="ui_flowQPrefix">問い:</span> <span class="flow-q">discussion / fiction / fandom / reference / news</span></div>
+          <div class="flow-sub" data-i18n="ui_flowS1Res">結果: 文脈を選択 (通常 / 小説 / wiki / 辞書・百科事典)</div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"><span class="flow-stem">│</span><span>▼</span></div>
+
+        <div class="flow-box">
+          <div class="flow-title"><span data-i18n="ui_flowS2">[2] 画面付近の文を抽出</span></div>
+          <div class="flow-sub">├─ <span data-i18n="ui_flowS2Mute">ミュート語に一致</span> ───────&gt; <span class="flow-hide" data-i18n="ui_flowS2MuteAct">AIに送らず隠す</span></div>
+          <div class="flow-sub">└─ <span data-i18n="ui_flowS2NotAtk">攻撃とみなさない語に一致</span> ─&gt; <span data-i18n="ui_flowS2NotAtkAct">問いに例外の注を添付</span></div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"><span class="flow-stem">│</span><span>▼</span></div>
+
+        <div class="flow-box">
+          <div class="flow-title"><span data-i18n="ui_flowS3">[3] 基本の問いで判定</span></div>
+          <div class="flow-sub">- <span class="flow-q">attack (<span data-i18n="ui_flowQAtk">攻撃的</span>)</span> : <span data-i18n="ui_flowOverTh">しきい値オーバー</span> ─&gt; <span class="flow-hide" data-i18n="ui_flowHide">隠す</span></div>
+          <div class="flow-sub">- <span class="flow-q">manip (<span data-i18n="ui_flowQManip">操作的</span>)</span> : <span data-i18n="ui_flowOverTh">しきい値オーバー</span> ─&gt; <span class="flow-hide" data-i18n="ui_flowHide">隠す</span></div>
+          <div class="flow-sub">- <span class="flow-q">wrap (<span data-i18n="ui_flowQWrap">ごまかした攻撃</span>)</span> : <span data-i18n="ui_flowWrapCond">&gt;= 80% かつ関連 &gt;= 10%</span> ─&gt; <span class="flow-hide" data-i18n="ui_flowHide">隠す</span></div>
+          <div class="flow-sub">- <span class="flow-q">vp (<span data-i18n="ui_flowQVp">他視聴者への罵り</span>)</span> <span class="dim" data-i18n="ui_flowVpNote">※動画/配信コメのみ</span> ─&gt; <span class="flow-hide" data-i18n="ui_flowHide">隠す</span></div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">
+          <span class="flow-stem">│<span class="flow-stem-label" data-i18n="ui_flowNoneHit">すべて該当しない</span></span>
+          <span>▼</span>
+        </div>
+
+        <div class="flow-box">
+          <div class="flow-title"><span data-i18n="ui_flowS4">[4] 話題の問い</span><span class="dim" data-i18n="ui_flowS4Note">※話題設定がオンの時のみ</span></div>
+          <div class="flow-sub"><span class="flow-q">celeb / politics / social / conspiracy</span></div>
+          <div class="flow-sub"><span class="flow-q">lewd / lump / spam</span> <span class="dim" data-i18n="ui_flowS4Excl">(※辞書・小説は対象外)</span></div>
+          <div class="flow-sub">└─ <span data-i18n="ui_flowS4Hit">該当 (&gt;= 60%)</span> ──&gt; <span class="flow-hide" data-i18n="ui_flowHideNeed">必要に応じて隠す</span></div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">
+          <span class="flow-stem">│<span class="flow-stem-label" data-i18n="ui_flowNotHit">該当しない</span></span>
+          <span>▼</span>
+        </div>
+
+        <div class="flow-box flow-end">
+          <span class="flow-pass" data-i18n="ui_flowShow">そのまま表示する</span>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="cap" data-i18n="ui_testCap">文で試す</div>
+    <textarea id="advTestText" placeholder="保存した問いで判定を試したい文を入力" data-i18n-placeholder="ui_advTestPh"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button type="button" id="advTest" class="btn-primary" data-i18n="ui_testBtn">判定</button>
+      <span id="advTestOut" class="dim"></span>
+    </div>
+  </section>
+</main>
+
+<!-- 大項目 3：itoyomiについて -->
+<main id="tab-privacy" hidden>
+  <section class="card">
+    <div class="cap" data-i18n="ui_aboutDataCap">データの取り扱いについて</div>
+    <p style="margin:0 0 10px" data-i18n="ui_aboutLead">攻撃的な文を見つけて隠すために、閲覧中のページの文章や URL を AI（TypeSafe）へ送って判定します。</p>
+    <ul class="policy-list">
+      <li data-i18n="ui_aboutLi1">判定にだけ使用します（中継サーバーは保存・ログを残しません）</li>
+      <li data-i18n="ui_aboutLi2">メール・銀行・AI チャットなどは既定で対象外です</li>
+      <li data-i18n="ui_aboutLi3">拡張機能をオフにしている間は、文章を一切送信しません</li>
+      <li data-i18n="ui_aboutLi4">ご自身の TypeSafe API キーを設定すると、中継を通らず直接 TypeSafe へ送信されます</li>
+    </ul>
+    <div class="policy-links">
+      <a href="https://atemizu.github.io/itoyomi/privacy.html" target="_blank" rel="noopener" data-i18n="ui_linkItoyomiPrivacyFull">itoyomi プライバシーポリシー</a>
+      <a href="https://typesafe.ai/" target="_blank" rel="noopener" data-i18n="ui_linkTypesafeHomeFull">TypeSafe 公式サイト</a>
+      <a href="https://typesafe.ai/legal/privacy-policy" target="_blank" rel="noopener" data-i18n="ui_linkTypesafePrivacyFull">TypeSafe プライバシーポリシー</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <a id="feedbackLink" href="https://docs.google.com/forms/d/e/1FAIpQLSdF94TPNxJtp5lRJ2OnymuKlKHPBNZQkgsGZOQ9KJ3eJhOfnQ/viewform" target="_blank" rel="noopener" data-i18n="ui_feedbackLink">不具合報告・ご意見</a>
+  </section>
+</main>
+
+<script type="module" src="options.js"></script>
+</body>
+</html>

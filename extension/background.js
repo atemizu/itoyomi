@@ -273,8 +273,17 @@ const topicsWanted = () => globalThis.jevTopicsOn(settings.topics); // 3.2.0 か
 // 覚え書きの鍵。話題の答えは問いの組が違うので別の鍵（話題の版 T:TOPIC_VERSION を入れる。ページの種類は pageType で P:PAGE_VERSION）。
 // 基本の組は、組の版（行の種類ごとに q5・q5n・q5l など。経路に依らない）を入れる。版が変わったら前の版の答えは使わない
 // 攻撃とみなさない語が当たった文は、注を足した問いで聞くので、当たった語も鍵に入れる（当たらない文の鍵は前と同じ）
+const activeCustom = (key) => (key && Array.isArray(settings.customQuestions) && settings.customQuestions.length ? settings.customQuestions : null);
+const activeCustomTopics = (key) => (key && settings.customTopicQuestions ? settings.customTopicQuestions : null);
+const activeCustomPages = (key) => (key && settings.customPageQuestions ? settings.customPageQuestions : null);
+
+const PROMPT_REV = 'u2'; // 問いの誤判定対策を入れたら上げて古いキャッシュを使わないようにする
 async function keyOf(text, topic = false, key = apiKey, kind = 'site', nw = []) {
-  const data = new TextEncoder().encode(`${topic ? `T:${TOPIC_VERSION}` : qvOf(key, kind)}\n${key ? settings.model : RELAY_MODEL}\n${nw.length ? `NW:${JSON.stringify(nw)}\n` : ''}${text}`);
+  const custom = !topic ? activeCustom(key) : null;
+  const customT = topic === true ? activeCustomTopics(key) : null;
+  const rev = key ? `:${PROMPT_REV}` : '';
+  const ver = topic ? (customT ? `CT:${JSON.stringify(customT)}` : `T:${TOPIC_VERSION}${rev}`) : custom ? `C:${JSON.stringify(custom)}` : `${qvOf(key, kind)}${rev}`;
+  const data = new TextEncoder().encode(`${ver}\n${key ? settings.model : RELAY_MODEL}\n${nw.length ? `NW:${JSON.stringify(nw)}\n` : ''}${text}`);
   const buf = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
   return [...buf.slice(0, 10)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
@@ -305,7 +314,9 @@ function note(msg) { // 件数には数えずに、ポップアップへ理由�
   if (!same(stats.lastError, msg)) { stats.lastError = msg; saveSoon(); }
   return new Stop(msg);
 }
-const dailyCap = () => (apiKey ? settings.dailyLimit : Math.min(settings.dailyLimit, RELAY_DAILY_CAP)); // 無料枠は中継の上限に合わせる
+const dailyCap = () => (apiKey
+  ? (settings.dailyLimit > 0 ? settings.dailyLimit : Infinity)
+  : (settings.dailyLimit > 0 ? Math.min(settings.dailyLimit, RELAY_DAILY_CAP) : RELAY_DAILY_CAP)); // 自分のキー時は 0=無制限、無料枠は中継の上限に合わせる
 // 無料枠の件数は中継と同じ区切り（UTC の日付 = 日本時間の午前 9 時）で、自分のキーの分とは別に数える
 function relayCalls() {
   if (stats.relayDay !== relayDay()) { stats.relayDay = relayDay(); stats.relayCalls = 0; stats.relayTok = 0; }
@@ -333,7 +344,9 @@ async function callJev(text, low, topic = false, kind = 'site', nw = []) {
   try {
     for (let attempt = 0; ; attempt++) {
       gate(low);
-      const model = settings.model, key = apiKey, relay = routeOf(key) === 'relay';
+      const model = settings.model, key = apiKey, relay = routeOf(key) === 'relay', custom = !topic ? activeCustom(key) : null;
+      const customT = topic === true ? activeCustomTopics(key) : null;
+      const customP = topic === 'page' ? activeCustomPages(key) : null;
       // 件数は送る前に取っておき（同時に送る分が上限を越えないように）、返事が来なかった呼び出し（通信の失敗・返事の前の時間切れ）は戻す
       const took = { day: stats.day, rday: relay ? (relayCalls(), stats.relayDay) : '' };
       stats.calls++;
@@ -343,7 +356,7 @@ async function callJev(text, low, topic = false, kind = 'site', nw = []) {
       const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
       let res = null, body = null, netErr = null, answered = false;
       try {
-        const f = buildFetch(text, { apiKey: key, model, installId, topic, kind, nw });
+        const f = buildFetch(text, { apiKey: key, model, installId, topic, kind, nw, customQuestions: custom, customTopicQuestions: customT, customPageQuestions: customP });
         res = await fetch(f.url, { ...f.init, signal: ctl.signal });
         answered = true; // 返事の頭が届いた（先方が受け取った）。本文を読む途中で切れても数える
         body = await res.json().catch((e) => { if (e.name === 'AbortError') throw e; return null; });
@@ -389,7 +402,7 @@ async function callJev(text, low, topic = false, kind = 'site', nw = []) {
         throw bad(globalThis.jevM('err_reject', [res.status, detail.slice(0, 160)]));
       }
       let scores;
-      try { scores = topic === 'page' ? parsePage(body) : topic ? parseTopics(body) : parseAnswers(body, globalThis.jevQset(qvOf(key, kind)).keys); } catch (e) { // その呼び出しの経路の組で読む
+      try { scores = topic === 'page' ? parsePage(body) : topic ? parseTopics(body) : parseAnswers(body, custom ? custom.map((q) => q.key) : globalThis.jevQset(qvOf(key, kind)).keys); } catch (e) { // その呼び出しの経路の組で読む
         if (!topic && ++failStreak >= 5) { failStreak = 0; { const m_ = globalThis.jevM('err_streak5min', [e.m || e.message]); pause(5 * 60e3, m_); throw fail(m_); } }
         throw bad(e.m || e.message);
       }
@@ -415,18 +428,20 @@ async function callJev(text, low, topic = false, kind = 'site', nw = []) {
 // kind は行の種類（site・nico・live）。直接の経路の 3 問の組を選ぶ。話題と中継の経路では使わない
 async function judgeOne(text, useCache, low, topic, kind = 'site') {
   kind = topic ? 'site' : globalThis.jevKind(kind);
-  const k0 = apiKey, qv0 = qvOf(k0, kind), m0 = settings.model;
+  const k0 = apiKey, custom0 = !topic ? activeCustom(k0) : null, qv0 = custom0 ? 'custom' : qvOf(k0, kind), m0 = settings.model;
   const nw0 = globalThis.jevNotAttackHits(text, settings.notAttack); // 3.2.0 から無料枠でも（中継が注を足す）
-  const names = topic ? TOPICS : globalThis.jevQset(qv0).keys;
+  const names = topic ? TOPICS : custom0 ? custom0.map((q) => q.key) : globalThis.jevQset(qv0).keys;
   const key = await keyOf(text, topic, k0, kind, nw0);
   // src: 覚え書きから出したか（bg）、新しく聞いたか（new）
   if (useCache && cache.has(key)) { const s = cache.get(key); return { scores: Object.fromEntries(names.map((n, i) => [n, s[i]])), src: 'bg', qv: qv0, nw: nw0 }; }
   if (inflight.has(key)) return inflight.get(key);
   const p = callJev(text, low, topic, kind, nw0).then(({ scores, key: used, model }) => {
+    const usedCustom = !topic ? activeCustom(used) : null;
+    const usedQv = usedCustom ? 'custom' : qvOf(used, kind);
     // 鍵を作ったあとに経路かモデルが変わった問い合わせは、覚え書きに入れない（古い鍵に、別の組・別のモデルの答えを入れない）。
     // 経路もモデルも同じなら、キーが別のキーに替わっていても入れる（同じ問いの答えなので）。中継のモデルは鍵に入らない
-    if (qvOf(used, kind) === qv0 && !used === !k0 && (!used || model === m0)) cachePut(key, names.map((n) => scores[n]));
-    return { scores, src: 'new', qv: qvOf(used, kind), nw: nw0 }; // 実際に聞いた組の版と、注に入れた語
+    if (usedQv === qv0 && !used === !k0 && (!used || model === m0)) cachePut(key, names.map((n) => scores[n]));
+    return { scores, src: 'new', qv: usedQv, nw: nw0 }; // 実際に聞いた組の版と、注に入れた語
   }).finally(() => inflight.delete(key));
   inflight.set(key, p);
   return p;
@@ -435,8 +450,9 @@ async function judgeOne(text, useCache, low, topic, kind = 'site') {
 const tabPt = new Map(); // タブの番号 -> そのタブのトップの枠のページの種類 { url, pt, kind }（枠の中の文は、トップの種類を使う）
 async function pageType(page, low = false) {
   await load();
-  const k0 = apiKey, m0 = settings.model;
-  const data = new TextEncoder().encode(`P:${PAGE_VERSION}\n${k0 ? m0 : RELAY_MODEL}\n${String(page.url || '').slice(0, 300)}`);
+  const k0 = apiKey, m0 = settings.model, customP = activeCustomPages(k0);
+  const pVer = customP ? `CP:${JSON.stringify(customP)}` : `P:${PAGE_VERSION}`;
+  const data = new TextEncoder().encode(`${pVer}\n${k0 ? m0 : RELAY_MODEL}\n${String(page.url || '').slice(0, 300)}`);
   const key = [...new Uint8Array(await crypto.subtle.digest('SHA-256', data)).slice(0, 10)].map((b) => b.toString(16).padStart(2, '0')).join('');
   const out = (s, src) => { const ps = Object.fromEntries(PAGE_KEYS.map((n, i) => [n, s[i]])); return { ps, ...globalThis.jevPageKind(ps), src }; };
   if (cache.has(key)) return out(cache.get(key), 'bg');

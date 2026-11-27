@@ -23,7 +23,7 @@ fi
 for l in ja en zh_CN zh_TW ko es pt_BR fr de; do [ -f "_locales/$l/messages.json" ] || { echo "_locales/$l/messages.json が無い" >&2; exit 1; }; done
 STAGE=$(mktemp -d); trap 'rm -rf "$STAGE"' EXIT
 mkdir "$STAGE/icons"
-cp manifest.json background.js jev.js defaults.js generic.js content.js content.css nico-main.js popup.html popup.js "$STAGE/"
+cp manifest.json background.js jev.js defaults.js generic.js content.js content.css nico-main.js popup.html popup.js options.html options.js "$STAGE/"
 cp icons/icon16.png icons/icon32.png icons/icon48.png icons/icon128.png icons/grey16.png icons/grey32.png icons/grey48.png icons/grey128.png "$STAGE/icons/"
 cp -R _locales "$STAGE/"
 OUT=$(python3 - "${1:-}" <<'PY'
