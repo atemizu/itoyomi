@@ -1,16 +1,20 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
+  "short_name": "itoyomi",
   "default_locale": "en",
   "description": "__MSG_extDesc__",
-  "version": "3.2.1",
+  "version": "3.4.1",
   "permissions": [
     "storage",
     "activeTab"
   ],
   "host_permissions": [
+    "https://api.liquid.ai/*",
     "https://api.typesafe.ai/*",
-    "https://jev-relay.ktjz8fmk7w.workers.dev/*"
+    "https://generativelanguage.googleapis.com/*",
+    "https://jev-relay.ari639590.workers.dev/*",
+    "https://i.ytimg.com/*"
   ],
   "background": {
     "service_worker": "background.js",
@@ -36,7 +40,8 @@
     },
     {
       "matches": [
-        "https://www.nicovideo.jp/*"
+        "https://www.nicovideo.jp/*",
+        "https://live.nicovideo.jp/*"
       ],
       "js": [
         "nico-main.js"

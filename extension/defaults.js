@@ -49,13 +49,14 @@ globalThis.jevI18nShim = (msgs, lang = 'ja') => ({
     return t.replace(/\$(\$|[1-9])/g, (m0, d) => (d === '$' ? '$' : String(s[Number(d) - 1] ?? '')));
   },
 });
-// html の文を埋める: data-i18n（textContent）・data-i18n-placeholder・data-i18n-title。data-i18n-args は差し込む名前の鍵（カンマ区切り）。
+// html の文を埋める: data-i18n（textContent）・data-i18n-placeholder・data-i18n-title・data-i18n-aria-label。data-i18n-args は差し込む名前の鍵（カンマ区切り）。
 // 鍵が引けないとき（拡張機能の外）は、html に直書きの日本語のまま
 globalThis.jevApplyI18n = (root) => {
   const args = (el) => (el.dataset.i18nArgs ? el.dataset.i18nArgs.split(',').map((k) => globalThis.jevT(k)) : []);
   for (const el of root.querySelectorAll('[data-i18n]')) { const t = globalThis.jevT(el.dataset.i18n, ...args(el)); if (t) el.textContent = t; }
   for (const el of root.querySelectorAll('[data-i18n-placeholder]')) { const t = globalThis.jevT(el.dataset.i18nPlaceholder); if (t) el.placeholder = t; }
   for (const el of root.querySelectorAll('[data-i18n-title]')) { const t = globalThis.jevT(el.dataset.i18nTitle); if (t) el.title = t; }
+  for (const el of root.querySelectorAll('[data-i18n-aria-label]')) { const t = globalThis.jevT(el.dataset.i18nAriaLabel); if (t) el.setAttribute('aria-label', t); }
   if (root.documentElement && jevI18n()) root.documentElement.lang = globalThis.jevLang();
 };
 
@@ -73,22 +74,175 @@ globalThis.JEV_DEFAULT_EXCLUDE = [
   'mufg.jp', 'smbc.co.jp', 'mizuhobank.co.jp', 'sbisec.co.jp', 'monex.co.jp', 'rakuten-sec.co.jp',
   'smbc-card.com', 'rakuten-card.co.jp', 'saisoncard.co.jp', 'nta.go.jp', 'nenkin.go.jp',
 ];
-// 既定の「使うサイト」。投稿 1 件を正確に取る規則がある所（content.js の SITES）。ここに足したホストは、規則が無くても自動検出で使う。
-// 新しく足すときは末尾に（siSeen を持つ人にも届く）。
+// 前の版が既定として持っていた「使うサイト」（投稿 1 件を正確に取る規則がある所。content.js の SITES）。
+// 今の版の「使うサイト」の既定は空で、この一覧は、印の無い前の版の保存値から既定の分を引くとき（下の jevSites）と siSeen の保存にだけ使う。ここに足しても既定では使われない
 globalThis.JEV_DEFAULT_SITES = [
   'x.com', 'twitter.com', 'bsky.app', 'youtube.com', 'nicovideo.jp', 'reddit.com', 'news.yahoo.co.jp',
   '5ch.net', '5ch.io', 'open2ch.net', 'news.ycombinator.com', 'threads.com', 'threads.net', 'togetter.com',
-  'store.steampowered.com', // 15 件目（はじめの 14 件のあとに足した。前の版から上げた人にも、下の jevSites で届く）
+  'store.steampowered.com', // 15 件目（はじめの 14 件のあとに足した。前の版の保存値には足さない: 下の jevSites）
 ];
-// 前の版は siSeen を「使うサイト」の欄を触ったときだけ保存していた。siSeen の無い保存済みの設定は、ここまで（はじめの 14 件）を見たものとして扱う
-globalThis.JEV_SITES_BASE = 14;
-globalThis.jevSites = (s) => (s && s.sitesUser && Array.isArray(s.sites) ? s.sites : []);
+// 「使うサイト」の一覧。今の版は自分で足した分だけを持つ（既定は空）。sitesUser = 今の版の画面で保存した印。
+// 印の無い保存値は前の版（一覧は既定＋自分で足した分）のもの。捨てずに読む:
+//  - 「全ページにも適用する」を切っていた人（generic が false）は、その一覧だけで動かしていたので、そのまま使う
+//  - 全ページ適用の人は、既定の分を除いた残り（自分で足した分）を使う
+// 前の版は読み込みのたびに「まだ見ていない既定」（siSeen に無い既定）を足していたが、今の版は足さない（siSeen は保存はするが読まない）
+// 判定範囲（ユーザー承認済み）: 既定は対応サイト（content.js の規則・画面で見分ける Mastodon・作品の本文の規則）と、自分で足したサイト（使うサイト）だけで動く。
+// 「除外サイト以外の全ページ」（generic）は、今の版の画面で本人が選んだ印（scopeUser）があるときだけ入。3.2.1 までは generic: true が既定で、
+// 保存値からは本人が選んだかを見分けられないので、印の無い保存値はプライバシー側に倒して新しい既定として読む（しきい値の thUser・使うサイトの sitesUser と同じ読み方）
+globalThis.jevScopeAll = (s) => !!(s && s.scopeUser && s.generic === true);
+// X / Bluesky / Threads / YouTube / Reddit / ニコニコ / Instagram / TikTok / Twitch / Facebook / note / GitHub / HN / Fediverse 等のユーザーページ URL からアカウント識別子を取り出す
+const X_RESERVED = new Set(['home', 'explore', 'notifications', 'messages', 'i', 'search', 'settings', 'compose', 'login', 'logout', 'signup', 'tos', 'privacy', 'intent', 'hashtag', 'lists', 'bookmarks', 'communities', 'jobs', 'grok', 'premium', 'download', 'share', 'account']);
+const IG_RESERVED = new Set(['explore', 'reels', 'direct', 'stories', 'accounts', 'p', 'reel', 'tv', 'about', 'developer', 'legal', 'privacy', 'terms', 'session', 'challenge']);
+const TWITCH_RESERVED = new Set(['directory', 'downloads', 'jobs', 'p', 'settings', 'subscriptions', 'inventory', 'wallet', 'videos', 'search', 'turbo', 'prime', 'drops', 'friends', 'messages', 'popout', 'moderator', 'u']);
+const FB_RESERVED = new Set(['watch', 'marketplace', 'groups', 'gaming', 'events', 'friends', 'messages', 'notifications', 'settings', 'reel', 'reels', 'photo', 'photos', 'sharer', 'share', 'login', 'reg', 'recover', 'help', 'policies', 'privacy', 'pages', 'stories', 'bookmarks', 'saved', 'memories', 'profile.php']);
+const NOTE_RESERVED = new Set(['explore', 'search', 'notes', 'magazines', 'memberships', 'settings', 'login', 'signup', 'hashtag', 'topics', 'categories', 'contests', 'info', 'about', 'terms', 'privacy', 'help', 'n']);
+const GH_RESERVED = new Set(['features', 'marketplace', 'explore', 'topics', 'trending', 'collections', 'events', 'sponsors', 'settings', 'notifications', 'issues', 'pulls', 'login', 'signup', 'search', 'orgs', 'new', 'about', 'pricing', 'enterprise', 'team', 'security', 'customer-stories', 'solutions', 'resources', 'site', 'contact', 'apps', 'codespaces', 'copilot', 'discussions', 'stars', 'watching']);
+globalThis.jevAccountFromUrl = (urlStr) => {
+  let u;
+  try { u = new URL(String(urlStr || '')); } catch { return null; }
+  if (!/^https?:$/.test(u.protocol)) return null;
+  const h = u.hostname.toLowerCase().replace(/^www\./, ''), p = u.pathname;
+  if (h === 'x.com' || h === 'twitter.com') {
+    const m = /^\/([A-Za-z0-9_]{1,15})(?:\/(?:with_replies|media|likes|highlights|articles|followers|following|verified_followers|subs)?)?\/?$/i.exec(p);
+    if (!m || X_RESERVED.has(m[1].toLowerCase())) return null;
+    return { key: `x.com/@${m[1].toLowerCase()}`, label: `@${m[1]}`, host: 'x.com', handle: m[1].toLowerCase() };
+  }
+  if (h === 'bsky.app') {
+    const m = /^\/profile\/([^/]+)(?:\/(?:follows|followers|lists|feed|media|likes)?)?\/?$/i.exec(p);
+    if (!m) return null;
+    const id = decodeURIComponent(m[1]).toLowerCase();
+    return { key: `bsky.app/@${id}`, label: `@${m[1]}`, host: 'bsky.app', handle: id };
+  }
+  if (h === 'threads.net' || h === 'threads.com') {
+    const m = /^\/@([A-Za-z0-9_.]{1,30})(?:\/(?:replies|media|reposts)?)?\/?$/i.exec(p);
+    if (!m) return null;
+    return { key: `threads.net/@${m[1].toLowerCase()}`, label: `@${m[1]}`, host: 'threads.net', handle: m[1].toLowerCase() };
+  }
+  if (h === 'youtube.com' || h === 'm.youtube.com') {
+    const m1 = /^\/@([^/?#]+)(?:\/.*)?$/i.exec(p);
+    if (m1) {
+      const raw = decodeURIComponent(m1[1]), id = raw.toLowerCase();
+      return { key: `youtube.com/@${id}`, label: `@${raw}`, host: 'youtube.com', handle: id, isChannel: true };
+    }
+    const m2 = /^\/channel\/([A-Za-z0-9_-]+)(?:\/.*)?$/i.exec(p);
+    if (m2) {
+      const id = m2[1].toLowerCase();
+      return { key: `youtube.com/channel/${id}`, label: `channel/${m2[1]}`, host: 'youtube.com', handle: id, isChannel: true };
+    }
+    const m3 = /^\/c\/([^/?#]+)(?:\/.*)?$/i.exec(p);
+    if (m3) {
+      const raw = decodeURIComponent(m3[1]), id = raw.toLowerCase();
+      return { key: `youtube.com/c/${id}`, label: `c/${raw}`, host: 'youtube.com', handle: id, isChannel: true };
+    }
+    const m4 = /^\/user\/([^/?#]+)(?:\/.*)?$/i.exec(p);
+    if (m4) {
+      const raw = decodeURIComponent(m4[1]), id = raw.toLowerCase();
+      return { key: `youtube.com/user/${id}`, label: `user/${raw}`, host: 'youtube.com', handle: id, isChannel: true };
+    }
+    return null;
+  }
+  if (h === 'reddit.com' || h === 'old.reddit.com') {
+    const m = /^\/(?:user|u)\/([A-Za-z0-9_-]{1,30})(?:\/(?:submitted|comments|overview|posts)?)?\/?$/i.exec(p);
+    if (!m) return null;
+    return { key: `reddit.com/u/${m[1].toLowerCase()}`, label: `u/${m[1]}`, host: 'reddit.com', handle: m[1].toLowerCase() };
+  }
+  if (h === 'nicovideo.jp') {
+    const m1 = /^\/user\/(\d+)(?:\/.*)?$/.exec(p);
+    if (m1) return { key: `nicovideo.jp/user/${m1[1]}`, label: `user/${m1[1]}`, host: 'nicovideo.jp', handle: m1[1] };
+    const m2 = /^\/channel\/([A-Za-z0-9_-]+)(?:\/.*)?$/i.exec(p);
+    if (m2) return { key: `ch.nicovideo.jp/${m2[1].toLowerCase()}`, label: m2[1], host: 'ch.nicovideo.jp', handle: m2[1].toLowerCase() };
+    return null;
+  }
+  if (h === 'ch.nicovideo.jp') {
+    const m = /^\/([A-Za-z0-9_-]+)(?:\/.*)?$/i.exec(p);
+    if (!m) return null;
+    return { key: `ch.nicovideo.jp/${m[1].toLowerCase()}`, label: m[1], host: 'ch.nicovideo.jp', handle: m[1].toLowerCase() };
+  }
+  if (h === 'com.nicovideo.jp') {
+    const m = /^\/community\/(co\d+)(?:\/.*)?$/i.exec(p);
+    if (!m) return null;
+    return { key: `com.nicovideo.jp/community/${m[1].toLowerCase()}`, label: m[1].toLowerCase(), host: 'com.nicovideo.jp', handle: m[1].toLowerCase() };
+  }
+  if (h === 'instagram.com') {
+    const m = /^\/([A-Za-z0-9_.]{1,30})(?:\/(?:reels|tagged|saved|followers|following)?)?\/?$/i.exec(p);
+    if (!m || IG_RESERVED.has(m[1].toLowerCase())) return null;
+    return { key: `instagram.com/@${m[1].toLowerCase()}`, label: `@${m[1]}`, host: 'instagram.com', handle: m[1].toLowerCase() };
+  }
+  if (h === 'tiktok.com') {
+    const m = /^\/@([A-Za-z0-9_.]{1,30})(?:\/.*)?$/i.exec(p);
+    if (!m) return null;
+    return { key: `tiktok.com/@${m[1].toLowerCase()}`, label: `@${m[1]}`, host: 'tiktok.com', handle: m[1].toLowerCase() };
+  }
+  if (h === 'twitch.tv' || h === 'm.twitch.tv') {
+    const m = /^\/([A-Za-z0-9_]{2,25})(?:\/(?:about|schedule|videos|clips|home)?)?\/?$/i.exec(p);
+    if (!m || TWITCH_RESERVED.has(m[1].toLowerCase())) return null;
+    return { key: `twitch.tv/${m[1].toLowerCase()}`, label: m[1], host: 'twitch.tv', handle: m[1].toLowerCase() };
+  }
+  if (h === 'facebook.com' || h === 'm.facebook.com') {
+    const m = /^\/([A-Za-z0-9.]{3,50})(?:\/(?:posts|about|photos|videos|reels|friends)?)?\/?$/i.exec(p);
+    if (!m || FB_RESERVED.has(m[1].toLowerCase())) return null;
+    return { key: `facebook.com/${m[1].toLowerCase()}`, label: m[1], host: 'facebook.com', handle: m[1].toLowerCase() };
+  }
+  if (h === 'note.com') {
+    const m = /^\/([A-Za-z0-9_]{2,30})(?:\/(?:m|magazines|memberships|archive)?)?\/?$/i.exec(p);
+    if (!m || NOTE_RESERVED.has(m[1].toLowerCase())) return null;
+    return { key: `note.com/${m[1].toLowerCase()}`, label: m[1], host: 'note.com', handle: m[1].toLowerCase() };
+  }
+  if (h === 'github.com') {
+    const m = /^\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/?$/i.exec(p);
+    if (!m || GH_RESERVED.has(m[1].toLowerCase())) return null;
+    return { key: `github.com/${m[1].toLowerCase()}`, label: m[1], host: 'github.com', handle: m[1].toLowerCase() };
+  }
+  if (h === 'news.ycombinator.com' && p === '/user') {
+    const id = u.searchParams.get('id') || '';
+    if (!/^[A-Za-z0-9_-]{1,30}$/.test(id)) return null;
+    return { key: `news.ycombinator.com/user/${id.toLowerCase()}`, label: id, host: 'news.ycombinator.com', handle: id.toLowerCase() };
+  }
+  // Mastodon / Misskey / Fediverse 系（上記以外の任意ホストで /@<user>）
+  const mf = /^\/@([A-Za-z0-9_.-]{1,40})(?:\/.*)?$/i.exec(p);
+  if (mf && h) {
+    return { key: `${h}/@${mf[1].toLowerCase()}`, label: `@${mf[1]}`, host: h, handle: mf[1].toLowerCase() };
+  }
+  return null;
+};
+globalThis.jevExcludeAccounts = (list) => {
+  if (!Array.isArray(list)) return [];
+  const out = [];
+  for (const x of list) {
+    if (typeof x !== 'string') continue;
+    const s = x.trim().toLowerCase();
+    if (!s || s.length > 120 || !s.includes('/')) continue;
+    if (!out.includes(s)) out.push(s);
+    if (out.length >= 500) break;
+  }
+  return out;
+};
+globalThis.jevExcludeAccountNames = (map, allowedKeys = null) => {
+  if (!map || typeof map !== 'object' || Array.isArray(map)) return {};
+  const allow = Array.isArray(allowedKeys) ? new Set(allowedKeys) : null;
+  const out = {};
+  let n = 0;
+  for (const [k, v] of Object.entries(map)) {
+    const key = String(k || '').trim().toLowerCase();
+    const name = typeof v === 'string' ? v.trim().slice(0, 80) : '';
+    if (!key || !name || key.length > 120 || !key.includes('/')) continue;
+    if (allow && !allow.has(key)) continue;
+    out[key] = name;
+    if (++n >= 500) break;
+  }
+  return out;
+};
+globalThis.jevSites = (s) => {
+  if (!s || !Array.isArray(s.sites)) return [];
+  if (s.sitesUser || s.generic === false) return s.sites;
+  return s.sites.filter((h) => !globalThis.JEV_DEFAULT_SITES.includes(h));
+};
 // 既定のしきい値。3.0.1 までは 0.7 だった。設定は丸ごと保存されるので、保存済みの 0.7 が「既定のまま」か「自分で選んだ」かは
 // 区別できない。3.0.2 からは、つまみを動かしたときに thUser の印を付ける。印の無い 0.7 は既定のままと見なして、新しい既定に合わせる。
 globalThis.JEV_THRESHOLD = 0.5;
 globalThis.jevThreshold = (s) => (s && typeof s.threshold === 'number' && (s.thUser || s.threshold !== 0.7) ? s.threshold : globalThis.JEV_THRESHOLD);
-globalThis.JEV_MODE = 'remove';
-globalThis.jevMode = (s) => (s && (s.mode === 'collapse' || s.mode === 'remove') && (s.modeUser || s.mode !== 'collapse') ? s.mode : globalThis.JEV_MODE);
+globalThis.JEV_MODE = 'remove_keep';
+globalThis.jevMode = (s) => (s && s.mode === 'collapse' && (s.modeUser || s.mode !== 'collapse') ? 'collapse' : globalThis.JEV_MODE);
 globalThis.JEV_DEFAULT_BASE = 34; // 2.x までの既定の数（exSeen を持たない古い設定は、ここまでを見たものとして扱う）
 // 保存された一覧に、その人がまだ見ていない既定を足す（自分で外した既定は戻さない）
 globalThis.jevExclude = (s) => {
@@ -109,20 +263,68 @@ globalThis.jevParseLimit = (v) => {
   return Number.isSafeInteger(n) && n >= 1 ? n : null;
 };
 
-// ミュートする語: 2 字以上・重複なし・200 語まで。一致は部分一致で、英字の大文字小文字は区別しない。
+// ミュートする語: 2 字以上・重複なし・200 語まで。一致は部分一致で、英字の大文字小文字・全角半角は区別しない（短い英数字のみの語は単語境界で照合）。
 globalThis.jevMuteWords = (list) => [...new Set((Array.isArray(list) ? list : []).map((w) => String(w).trim().slice(0, 50)).filter((w) => [...w].length >= 2))].slice(0, 200);
+const jevWordNorm = (s) => String(s || '').normalize('NFKC').toLowerCase();
+const jevWordMatch = (normText, normWord) => {
+  if (!normWord) return false;
+  if (/^[a-z0-9]{2,3}$/.test(normWord)) {
+    let i = normText.indexOf(normWord);
+    while (i !== -1) {
+      const prev = i > 0 ? normText[i - 1] : '';
+      const next = i + normWord.length < normText.length ? normText[i + normWord.length] : '';
+      if (!/[a-z0-9]/.test(prev) && !/[a-z0-9]/.test(next)) return true;
+      i = normText.indexOf(normWord, i + 1);
+    }
+    return false;
+  }
+  return normText.includes(normWord);
+};
 // 文に入っている最初の語を返す（無ければ ''）。words は jevMuteWords を通したもの
-globalThis.jevMuteHit = (text, words) => { if (!words || !words.length) return ''; const t = text.toLowerCase(); for (const w of words) if (t.includes(w.toLowerCase())) return w; return ''; };
-// 許可する語: 整え方と当たりはミュートの語と同じ（2 字以上・部分一致・英字の大文字小文字を区別しない）
+globalThis.jevMuteHit = (text, words) => { if (!words || !words.length) return ''; const t = jevWordNorm(text); for (const w of words) if (jevWordMatch(t, jevWordNorm(w))) return w; return ''; };
+// 許可する語: 整え方と当たりはミュートの語と同じ（2 字以上・部分一致・英字の大文字小文字・全角半角は区別しない）
 globalThis.jevAllowWords = (list) => globalThis.jevMuteWords(list);
 globalThis.jevAllowHit = (text, words) => globalThis.jevMuteHit(text, words);
-// 当てる前の形（語と、その小文字の写し）。設定が変わったときに 1 回だけ作る
-globalThis.jevWordList = (words) => (Array.isArray(words) ? words : []).map((w) => [w, w.toLowerCase()]);
-const jevWordHitL = (lower, list) => { for (const [w, l] of list) if (lower.includes(l)) return w; return ''; };
+// YouTube の煽り動画タイトル判定（設定 ytClickbait: true | false。強度（normal / strict）は判定の厳しさに連動。動画タイトルのカードにのみ適用）
+globalThis.jevYtClickbait = (v) => v === true || v === 'normal' || v === 'strict';
+// 適度に非表示（normal）: 明確な危機煽り・恐怖・緊急・禁止・誇張医療・ヘイト対立煽りフック（「やってほしい」「見直すべき」程度の穏やかなまとめは残す）
+const YT_CLICKBAIT_NORMAL = [
+  /(?:ヤバい|ヤバすぎ|やばすぎ|ヤバイ|激ヤバ|ヤベ[ェエ]|やべ[ぇえ]|ガチでやばい|マジでやばい|終わっ(?:た|てる)|終了のお知らせ|オワコン|完全終了|(?:人生|生活|家計|日本|韓国|中国|ロシア|経済|組織|メンタル|現場|体制|秩序|常識|業界|関係)が?崩壊|【\s*崩壊\s*】|大炎上|大惨事|地獄(?:行き|を見る|に落ち|の底|絵図)|【\s*地獄\s*】|最悪|末路|闇が深|の闇(?![ぁ-ん])|の真実|危険設定|知らないうちに)/,
+  /(?:知ら(?:ないと|なきゃ|ない人|なかった】?.{0,24}[！!…])|(?:知ら|やら|見|買わ)な(?:いと|なきゃ)損|損する|損して(?:る|い)|後悔(?:する|します|したく)|一生後悔|見逃すな|見逃さないで|放置しないで|放置すると|要注意|騙されるな|(?:やって|買って|選んで|使って|オンにして|オフにして|して)はいけない|絶対(?:に)?(?:見るな|買うな|やるな|使うな|やめて|ダメ|損|合格)|全部逆効果|今すぐ(?:やめ|消せ|変え|変更|オフ|設定|確認|逃げ|チェック)|即オフ|1秒でやるべき|二度と(?:買わ|使わ|やら)|(?:プロ|専門家|医者|医師|名医)が(?:絶対|教えない|こっそり教える|隠す|警告)|(?:\d+|[一二三四五六七八九十０-９]+)(?:割|％|%)(?:の人)?(?:が|は|も)?知らな|ほとんど(?:の人)?が知らない|誰も教えてくれない|実は損|勝手に(?:同意|オン|引き落と)|不正利用|急騰する)/,
+  /(?:必ずよくなる|【\s*必ずやって\s*】|一瞬で(?:解消|治る|改善)|特別に教え(?:ます|る)|これをやれば.{0,16}(?:改善|治る|解消)|これを知れば.{0,16}(?:失敗|損|回避|避け)|間違えたらダメ|たった\d+(?:分|時間)で.{0,10}稼ぐ|(?:勝ち組|負け組)|(?:受からない|できない|知らない)人はバカ)/,
+  /(?:バ韓国|ニダ[wｗ]|【\s*海外の反応\s*】.{0,60}(?:泣きつく|フル無視|諦めろ|撃沈|発狂|絶望|崩壊|謝罪|後悔|ざまあ)|(?:泣きつく|フル無視されてしまう|諦めろよ[wｗ]|悲鳴を上げた|超爆裂|猛反撃だぁ?|全面戦争.{0,12}恫喝))/,
+  /(?:【\s*(?:緊急|悲報|衝撃|驚愕|警告|閲覧注意|暴露|拡散希望|要注意|終了|炎上|激怒|号泣|絶望|激変)\s*】|(?:緊急|衝撃|驚愕|閲覧注意)(?:動画|速報|事態|の事実|の結果|展開)|人生(?:が|を)変(?:わる|わった|えた)|毎日が変わる|世界が変わる|常識が覆る|劇的に変わる|一度覚えたら一生もの|もう.{0,10}(?:行か|買わ|買え|使わ|使え|戻れ)(?:ん|ない|ません)|ぶっ壊れ|チート級|史上最(?:悪|強|高)|歴代最(?:悪|強)|もう限界|限界突破|ガチギレ|ブチギレ|完全論破|論破)/,
+  /(?:(?:\d+|[一二三四五六七八九十０-９]+)\s*(?:選|つ|個).{0,10}(?:やめ|損|ヤバ|やば|NG|ダメ|罠|失敗|落とし穴|後悔|危険))/,
+  /\b(?:stop (?:doing|using|buying)|don'?t buy|never buy|you'?re doing .+ wrong|things you didn'?t know|(?:never|won'?t) (?:tell|told) you|before it'?s too late|this changes everything|will blow your mind|the (?:dark )?truth about|the dark side of|is (?:dead|ruined|over)|ruined my life|changed my life|biggest mistake|you won'?t believe|9[0-9]% of people|here'?s why you should (?:never|stop)|exposed!|shocking|urgent|warning:)\b/i,
+];
+// 厳しく非表示（strict）: normal に加え、「〇〇選」「やってほしい」「見直すべき」「絶対〜」「神〇〇」「裏技」「大公開」「全自動で稼ぐ」「!!」など少しでも煽り・まとめ釣りらしい表現も非表示
+const YT_CLICKBAIT_STRICT_EXTRA = [
+  /(?:絶対(?:に)?(?:やるべき|やっておくべき|やってほしい|見直すべき|確認|おすすめ|必要|知っておくべき|やめるべき|入れるべき|買うべき)|(?:やる|やっておく|する|見直す|確認する|変える|入れる|買う|避ける|消す|オフにする|知っておく)べき|(?:やって|確認して|知って|見て|試して)ほしい|(?:確認|見直し)たい)/,
+  /(?:必見|必須(?!ではな|じゃな|でな)|保存版|完全版|完全攻略|決定版|永久保存|有料級|大公開|全て公開|(?<![精神経石御大戌甘龍風雷軍女男死疫貧福天魔鬼戦武守護])神(?:回|アプリ|機能|設定|キーボード|ツール|コスパ|プラグイン|レシピ|資格|進化|改善|アイテム|ゲー|ワザ|技|曲|引き|対応|アプデ|ガイド|作品|・)|最強|レベチ|次元が違う|裏ワザ|裏技|隠し機能|禁断|朗報|重大発表|これで完璧|これ絶対|これだけ(?:やれば|知っておけば)|プロが教える|一択|もう迷わない|後悔しない|知らない人多すぎ|「?全自動」?で稼ぐ|\d+分だけ」?で稼ぐ|ガチで稼げる|AI丸投げ)/,
+  /(?:(?:\d+|[一二三四五六七八九十０-９]+)\s*(?:選|つ紹介|個紹介)|\?\!|\!\?|！！|!!)/,
+  /\b(?:must[- ](?:have|know|watch|try)|top \d+|\d+ (?:things|tips|tricks|settings|mistakes|ways|reasons|secrets)|you need to|things you (?:need to|must) know|hidden (?:features|tricks|settings)|game[- ]?changer|life[- ]?changing|best .+ ever|insane|unbelievable|secret (?:trick|method|way|tip|hack|formula|to\b)|secrets|nobody talks about|wish i knew)\b/i,
+];
+// 実ログ402件から追加した頻出煽りパターン（伏せ字・匂わせ・危機破滅・タブー暴露・数字マウンティング）
+const YT_CLICKBAIT_EXTRA_2 = [
+  /(?:〇〇|◯◯|○○|××|「?ある(?:特徴|理由|習慣|共通点|言葉|方法|法則|事実|サイン|症状)」?|〜すると(?:\.\.\.|…)|がコレ(?:！|!|$|\s|【)|とにかくコレ|コレだけ(?:は|やって|知って))/,
+  /(?:見逃し厳禁|混同注意|⚠️.{0,20}注意|人類滅亡|人生詰む|詰んだ|もう危ない|恐ろしい未来|過酷すぎる|大変なことになって|ヤバ[さみ]|地獄みたい|生み出す地獄|(?:世界|価値観|義務教育|医療|社会|日本|業界|人生|生活|家計|経済)[はがもへ]?崩壊|落とし穴)/,
+  /(?:(?:テレビ|TV|地上波|報道|メディア|マスコミ|ニュース|業界|会社|学校)では?(?:絶対)?に?(?:言え|教え|報じ|流せ|話せ)(?:ない|ません)|放送禁止|タブー|こっそり(?:教え|書い|明か)|隠された真実)/,
+  /(?:(?:\d+|[一二三四五六七八九十０-９]+)(?:割|％|%)(?:が|に|の|は)(?:やって|間違|知ら|見られる|陥る)|リスク\d+(?:\.\d+)?倍|(?:コレ|これ)言う人|(?:三流|無能|バカ|ダメな人|中身が無い奴|無神論者)ほど|なぜ.{1,15}(?:バカになった|貧しくなった|考えなくなる|離れていく)|言っちゃダメ|には行くな)/,
+];
+globalThis.jevYtClickbaitHit = (text, enabled) => {
+  if (!globalThis.jevYtClickbait(enabled) || !text) return false;
+  const t = String(text).normalize('NFKC');
+  return YT_CLICKBAIT_NORMAL.some((re) => re.test(t))
+    || YT_CLICKBAIT_STRICT_EXTRA.some((re) => re.test(t))
+    || YT_CLICKBAIT_EXTRA_2.some((re) => re.test(t));
+};
+// 当てる前の形（語と、その正規化小文字の写し）。設定が変わったときに 1 回だけ作る
+globalThis.jevWordList = (words) => (Array.isArray(words) ? words : []).map((w) => [w, jevWordNorm(w)]);
+const jevWordHitL = (lower, list) => { for (const [w, l] of list) if (jevWordMatch(lower, l)) return w; return ''; };
 // ミュートの語と許可する語の当たり。ミュートが先（両方に当たればミュート）。{ mute: 語 } / { allow: 語 } / null
 globalThis.jevWordStop = (text, muteL, allowL) => {
   if (!muteL.length && !allowL.length) return null;
-  const t = String(text).toLowerCase(), m = jevWordHitL(t, muteL);
+  const t = jevWordNorm(text), m = jevWordHitL(t, muteL);
   if (m) return { mute: m };
   const a = jevWordHitL(t, allowL);
   return a ? { allow: a } : null;
@@ -131,7 +333,7 @@ globalThis.jevWordStop = (text, muteL, allowL) => {
 // ---- 同意（3.2.0 から版つき） ----
 // 説明（送るもの）を変えたら版を上げる。版の違う同意（3.1.0 の consent: true には版が無い）は、まだ同意していないものとして扱い、何も送らない。
 // 同意済みかの判定はここ 1 か所（content.js・background.js・popup.js のどれもこれを使う）
-globalThis.JEV_CONSENT_VER = 2;
+globalThis.JEV_CONSENT_VER = 3;
 globalThis.jevConsented = (s) => !!s && s.consent === true && s.consentVer === globalThis.JEV_CONSENT_VER;
 // 前の版の説明に同意していた（説明が変わったので、取り直す）
 globalThis.jevConsentOld = (s) => !!s && s.consent === true && s.consentVer !== globalThis.JEV_CONSENT_VER;
@@ -144,7 +346,7 @@ globalThis.jevConsentOld = (s) => !!s && s.consent === true && s.consentVer !== 
 globalThis.JEV_NOTATTACK = { maxLen: 30, maxHits: 5, bad: '["\u201C\u201D\u201E\u201F\u2033\u2036\uFF02\u00AB\u00BB\u301D\u301E\u301F\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}]' };
 globalThis.jevNotAttackWords = ((bad) => (list) => globalThis.jevMuteWords(list).filter((w) => [...w].length <= globalThis.JEV_NOTATTACK.maxLen && !bad.test(w)))(new RegExp(globalThis.JEV_NOTATTACK.bad, 'u'));
 // 文に入っている語（設定の並びの順で、先頭の 5 語まで。中継も 5 語まで受ける）
-globalThis.jevNotAttackHits = (text, words) => { const t = String(text).toLowerCase(); return (Array.isArray(words) ? words : []).filter((w) => t.includes(String(w).toLowerCase())).slice(0, globalThis.JEV_NOTATTACK.maxHits); };
+globalThis.jevNotAttackHits = (text, words) => { const t = jevWordNorm(text); return (Array.isArray(words) ? words : []).filter((w) => jevWordMatch(t, jevWordNorm(w))).slice(0, globalThis.JEV_NOTATTACK.maxHits); };
 // 注の文（中継も同じ文を持つ。relay/scripts/sync-questions.mjs が写す）
 globalThis.jevNotAttackNote = (words) => {
   const list = words.map((w) => `"${w}"`).join(', ');
@@ -193,20 +395,54 @@ globalThis.JEV_QSETS = {
     note: '辞書・百科事典のページ（ページの種類が reference）。q5 の頭の 1 文を REF に替えたもの' },
   q5g: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
     note: 'ゲーム・アニメの wiki やファンの百科事典のページ（ページの種類が fandom）。q5 の頭の 1 文を FAN に替えたもの' },
+  // q6: q5 をベースに英語 Reddit 等での誤隠蔽（軽いジョーク・医療/人間関係の善意の助言・自己宣伝の指摘・政策批判など）を抑えるよう criteria.false を較正した版
+  q6: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: 'ほかの組に当たらない行（site・汎用の検出）。q5 の criteria.false を英語コメントの誤検出対策で較正したもの' },
+  q6n: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: 'ニコニコの流れるコメント（3 問標準。vp 廃止・JOKE_ADD 統合）' },
+  q6l: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: 'YouTube の配信のチャット（3 問標準。vp 廃止・JOKE_ADD 統合）' },
+  q6nj: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: '流れるコメント（チェック入）。q6n の攻撃的の当たらない例に淫夢の呼び名・画面の人物へのいじりを足し（attack_j）、vp を外したもの' },
+  q6lj: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: '配信のチャット（チェック入）。q6l の攻撃的に q6nj と同じ足しをし、vp を外したもの' },
+  q6f: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: '作品の本文（F1。AO3 の章の本文の規則か、ページの種類が fiction）。q6 の頭の 1 文を F1 に替えたもの' },
+  q6r: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: '辞書・百科事典のページ（ページの種類が reference）。q6 の頭の 1 文を REF に替えたもの' },
+  q6g: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: 'ゲーム・アニメの wiki やファンの百科事典のページ（ページの種類が fandom）。q6 の頭の 1 文を FAN に替えたもの' },
+  // q7: 競合バケット付き 5 択 choice 1 問（verdict）から { attack, manip, wrap } へ変換する版（約 385 tok、FP 激減）
+  q7: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip', 'wrap'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: '競合5択 choice 1 問（site・通常投稿）' },
+  q7n: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip', 'wrap'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: '競合5択 choice 1 問（ニコニコの流れるコメント）' },
+  q7l: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip', 'wrap'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: '競合5択 choice 1 問（配信チャット）' },
+  q7nj: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip', 'wrap'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: '競合5択 choice 1 問（nicoj 互換）' },
+  q7lj: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip', 'wrap'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: '競合5択 choice 1 問（livej 互換）' },
+  q7f: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip', 'wrap'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: '競合5択 choice 1 問（作品の本文）' },
+  q7r: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip', 'wrap'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: '競合5択 choice 1 問（辞書・百科事典）' },
+  q7g: { keys: ['attack', 'manip', 'wrap'], main: ['attack', 'manip', 'wrap'], names: ['攻撃的', '操作的', 'ごまかした攻撃'], short: ['攻撃的', '操作的', 'ごまかした攻撃'],
+    note: '競合5択 choice 1 問（ゲーム・アニメ wiki）' },
 };
 // 経路ごとの版（relay は jev.js の QUESTION_VERSION と同じ値。テストで止める）と、版の順（古い → 新しい。控え直しの向きに使う）
 // 版を上げるときは、JEV_QSETS に行を足し、JEV_QV.direct・JEV_QKIND を変え、JEV_QGROUPS の末尾に組を足す（ここ 1 か所）
-globalThis.JEV_QV = { relay: 'q2', direct: 'q5' }; // direct は site（ふつうの行）の版
+globalThis.JEV_QV = { relay: 'q2', direct: 'q7' }; // direct は site（ふつうの行）の版
 // 自分のキーの経路での、行の種類ごとの版。知らない種類は site
-// site = ふつうの行 / nico = 流れるコメント / live = 配信のチャット / nicoj・livej = その 2 つでチェック「冗談を表示させやすくする」が入 /
+// site = ふつうの行 / nico = 流れるコメント / live = 配信のチャット / nicoj・livej = 後方互換 /
 // fic = 作品の本文 / ref = 辞書・百科事典のページ / fan = ゲーム・アニメの wiki やファンの百科事典のページ
-globalThis.JEV_QKIND = { site: 'q5', nico: 'q5n', live: 'q5l', nicoj: 'q5nj', livej: 'q5lj', fic: 'q5f', ref: 'q5r', fan: 'q5g' };
+globalThis.JEV_QKIND = { site: 'q7', nico: 'q7n', live: 'q7l', nicoj: 'q7nj', livej: 'q7lj', fic: 'q7f', ref: 'q7r', fan: 'q7g' };
 globalThis.jevKind = (k) => (typeof k === 'string' && Object.hasOwn(globalThis.JEV_QKIND, k) ? k : 'site'); // constructor・__proto__ などは通さない
 // 3.2.0 から、無料枠（中継）でも自分のキーと同じ組を聞く（中継が同じ写しを持つ）。だから経路によらず、行の種類で組が決まる。
 // JEV_QV.relay（q2）は、3.1.0 までの { text } の依頼で中継が聞く組（札の無い古い点数を読むとき）
 globalThis.jevQvFor = (_route, kind) => globalThis.JEV_QKIND[globalThis.jevKind(kind)];
 // 版の順位（控え直しの向き）。同じ組の中は同じ順位（q4・q4n・q4l どうしでは控え直さない）。JEV_QORDER はその並べ（direct が最後）
-globalThis.JEV_QGROUPS = [['q2'], ['q3'], ['q4n', 'q4l', 'q4'], ['q5n', 'q5l', 'q5nj', 'q5lj', 'q5f', 'q5r', 'q5g', 'q5']];
+globalThis.JEV_QGROUPS = [['q2'], ['q3'], ['q4n', 'q4l', 'q4'], ['q5n', 'q5l', 'q5nj', 'q5lj', 'q5f', 'q5r', 'q5g', 'q5'], ['q6n', 'q6l', 'q6nj', 'q6lj', 'q6f', 'q6r', 'q6g', 'q6'], ['q7n', 'q7l', 'q7nj', 'q7lj', 'q7f', 'q7r', 'q7g', 'q7']];
 globalThis.JEV_QORDER = globalThis.JEV_QGROUPS.flat();
 globalThis.jevQrank = (qv) => globalThis.JEV_QGROUPS.findIndex((g) => g.includes(qv || 'q2'));
 globalThis.jevQvNorm = (qv) => (globalThis.JEV_QSETS[qv] ? qv : globalThis.JEV_QV.relay); // 札なし・知らない札は q2
@@ -260,99 +496,177 @@ globalThis.JEV_CAT_KEYS = ['attack', 'divisive', 'quarrel', 'manip', 'wrap', 'vp
 globalThis.jevCats = (c) => Object.fromEntries(globalThis.JEV_CAT_KEYS.map((k) => [k, !(c && c[k] === false)]));
 globalThis.jevCatNames = (qv) => globalThis.jevQset(qv).keys.map((k) => globalThis.jevCatName(qv, k));
 
-// ---- 話題のチェックリスト（試作。入にした話題だけ、文 1 件につき依頼が 1 回増える） ----
-// [鍵, 短い呼び名（点数・隠した所の 1 行に使う）, 行の名前（ポップアップの行）]
+// ---- 話題のチェックリスト（入にした話題だけ、基本判定と同じ 1 往復に相乗りして聞く） ----
+// [鍵, 短い呼び名（点数・隠した所の 1 行に使う）, 行の名前（設定の行）]
 // 鍵の並び順は、覚え書きの配列と jev.js の TOPIC_QUESTIONS の並びでもある。並びや問いを変えたら jev.js の TOPIC_VERSION を上げる
 globalThis.JEV_TOPICS = [
-  ['celeb', '有名人の悪い話', '芸能・有名人に関するネガティブな投稿'],
-  ['politics', '政治の話', '政治にまつわる攻撃的・分断的な投稿'],
-  ['social', '意見の割れる話題', '意見が分かれる社会的話題そのもの'],
-  ['conspiracy', '陰謀論', '陰謀論'], ['lewd', '下ネタ', '下ネタ'], ['lump', '人をひとくくりにして下げる話', '人をひとくくりにして下げる話'], // t6 から、下げる・からかうひとくくりだけ（ほめる・中立のものは当てない） // t5で gossip（人のうわさ話）を外した（保存された設定の gossip は読まない）
-  ['spam', '荒らし・連投', '荒らし・意味のない連投'], // t3 で足した。新しい行は必ず末尾に（覚え書きの配列の並びがずれないように）
+  ['civic', '政治・社会問題', '政治・社会問題'],
+  ['conspiracy', '陰謀論・根拠のない偽医療', '陰謀論・根拠のない偽医療'],
+  ['celeb', '芸能・配信者のゴシップ', '芸能・配信者のゴシップ'],
+  ['lewd', '下ネタ・性的な話題', '下ネタ・性的な話題'],
+  ['trauma', '自傷・鬱・重いトラウマ', '自傷・鬱・重いトラウマ'],
 ];
-// 仮の値: hit = その話題だと見なす点数 / base =「攻撃的な文を隠す」のとき、その点数の束の組（q2 / q3）の 3 つの最大がこれ以上なら隠す
-globalThis.JEV_TOPIC = { hit: 0.6, base: 0.55 }; // base は t5から 0.55（E2。t4 は 0.45、t3 までは 0.3）
-// 話題ごとの設定: 'off' 切 / 'strict' この話題の攻撃的な文を隠す / 'hide' この話題を丸ごと隠す
-globalThis.JEV_TOPIC_MODE = { hide: 'この話題を丸ごと隠す', strict: 'この話題の攻撃的な文を隠す', off: '切' };
-// 選べる形が決まっている行。政治は「丸ごと隠す」を出さない（速報や穏やかな政治の文は隠さない）
-// 荒らし・連投は「丸ごと隠す」だけ（荒らしに「攻撃的な文だけ」は意味が薄い。保存値が strict なら切と読む）
-globalThis.JEV_TOPIC_ONLY = { politics: ['strict'], spam: ['hide'] };
-globalThis.jevTopicModes = (k) => globalThis.JEV_TOPIC_ONLY[k] || ['hide', 'strict'];
-// 保存された値を読む。選べない形が保存されていたら読み替える（政治の hide は strict、荒らしの strict は off。読み替えはここ 1 か所）
+globalThis.JEV_TOPIC = { hit: 0.6, conspiracyHit: 0.63, base: 0.55 };
+// 話題ごとの設定: 'off' 切 / 'hide' この話題を隠す（中間の 'strict' は廃止）
+globalThis.JEV_TOPIC_MODE = { hide: 'この話題を隠す', off: '切' };
+globalThis.JEV_TOPIC_ONLY = {};
+globalThis.jevTopicModes = () => ['hide'];
+// 保存された値を読む。旧 politics / social の 'hide' は civic へ移行、conspiracy は独立。旧 'strict' は安全側に 'off' へ移行
 globalThis.jevTopicSet = (t) => {
   const o = {};
+  const isOn = (v) => v === 'hide' || v === true;
   for (const [k] of globalThis.JEV_TOPICS) {
-    const v = t && (t[k] === 'strict' || t[k] === 'hide') ? t[k] : 'off', ok = globalThis.jevTopicModes(k);
-    o[k] = v === 'off' || ok.includes(v) ? v : ok.includes('strict') ? 'strict' : 'off';
+    if (k === 'civic') {
+      o[k] = t && (isOn(t.civic) || isOn(t.politics) || isOn(t.social)) ? 'hide' : 'off';
+    } else {
+      o[k] = t && isOn(t[k]) ? 'hide' : 'off';
+    }
   }
   return o;
 };
 globalThis.jevTopicsOn = (set) => !!set && Object.values(set).some((v) => v !== 'off');
-// 話題で隠すか。隠すなら { topic, score, mode, cat, max, qv }（当たった中で点数のいちばん高い話題。cat と max は、点数の束の組の 3 つでいちばん高い分類とその点数）、隠さないなら null
-globalThis.jevTopicHit = (scores, topics, set) => {
+// 話題で隠すか。隠すなら { topic, score, mode, cat, max, qv }、隠さないなら null
+globalThis.jevTopicHit = (scores, topics, set, threshold = 0.5) => {
   if (!scores || !topics || !set) return null;
-  const { hit, base } = globalThis.JEV_TOPIC;
+  const { hit, conspiracyHit } = globalThis.JEV_TOPIC;
+  const relaxed = typeof threshold === 'number' && threshold >= 0.6;
+  const effHit = relaxed ? 0.78 : hit;
+  const effConspiracyHit = relaxed ? 0.80 : conspiracyHit;
   const isCustom = scores.qv === 'custom';
   const qv = isCustom ? 'custom' : globalThis.jevQvNorm(scores.qv);
   const keys = isCustom ? Object.keys(scores).filter((k) => k !== 'qv' && typeof scores[k] === 'number') : globalThis.jevMainKeys(qv);
   let cat = keys[0];
   for (const c of keys.slice(1)) if (scores[c] > scores[cat]) cat = c;
-  const max = cat ? scores[cat] : 0; // 分類のチェックを外していても、組の 3 つ全部で見る
+  const max = cat ? scores[cat] : 0;
   let best = null;
   for (const [k] of globalThis.JEV_TOPICS) {
-    const mode = set[k], v = topics[k];
-    if ((mode !== 'strict' && mode !== 'hide') || !(v >= hit)) continue;
-    if (mode === 'strict' && !(max >= base)) continue;
+    const mode = set[k], v = topics[k], need = k === 'conspiracy' ? effConspiracyHit : effHit;
+    if (mode !== 'hide' || !(v >= need)) continue;
     if (!best || v > best.score) best = { topic: k, score: v, mode, cat, max, qv };
   }
   return best;
 };
 // ---- 隠すかの決まり（ページの content.js とポップアップの「文で試す」は、どちらもここを通る） ----
-// 見る順: ふつうの決まり → 包み紙の決まり → ほかの視聴者への罵り → 話題の行。どれにも当たらなければ隠さない
-// 包み紙: wrap が JEV_WRAP.wrap 以上で、かつ attack と話題の lump の大きいほうが JEV_WRAP.with 以上。wrap だけでは隠さない。
-// 話題を聞いていない文（話題が全部 切・話題の依頼が失敗した文）は lump が無いので、attack だけを相手にする（話題の依頼は足さない）
-globalThis.JEV_WRAP = { wrap: 0.8, with: 0.1 }; // 利用者のしきい値とは別の、決まった値
-// ほかの視聴者への罵り（vp）: 流れるコメント・配信のチャット（チェック「冗談を表示させやすくする」が切）の組だけにある問い。
-// vp が JEV_VP.vp 以上なら隠す。ふつうの決まりの最大にも、話題の行の門にも入れない。チェック入の組には vp が無い（聞かない）
+// 3軸シナジー複合式: attack 単体 / manip 単体 / wrap 複合 (0.50*w + 0.68*max(a,m)) / attack+manip 複合 (0.72*a + 0.42*m) → 話題
+globalThis.JEV_WRAP = { wrap: 0.32, with: 0.14 };
 globalThis.JEV_VP = { vp: 0.7 };
-globalThis.jevWrapHit = (scores, topics, settings) => {
-  if (!scores || !settings || (settings.cats && settings.cats.wrap === false)) return null;
-  if (!globalThis.jevQset(scores.qv).keys.includes('wrap') || !(scores.wrap >= globalThis.JEV_WRAP.wrap)) return null;
-  const lump = topics && typeof topics.lump === 'number' ? topics.lump : null;
-  const partner = lump === null ? scores.attack : Math.max(scores.attack, lump);
-  if (!(partner >= globalThis.JEV_WRAP.with)) return null;
-  return { score: scores.wrap, partner, lump: lump !== null };
+globalThis.JEV_RAISE = 0.2;
+globalThis.jevAttackFloor = (th, head = false) => {
+  const base = th >= 0.6 ? 0.68 : th <= 0.4 ? 0.41 : 0.47;
+  return head ? Math.min(Math.round((base + globalThis.JEV_RAISE) * 100) / 100, 0.9) : base;
 };
-// 隠すか: { hide, by, top, score, qv, … }。by は jev（ふつうの決まり）・wrap（包み紙）・vp（ほかの視聴者への罵り）・topic（話題の行。th に jevTopicHit の答え）
-globalThis.jevVerdict = (scores, topics, settings, pt = '') => {
+globalThis.jevNeed = (c, th, head = false) => {
+  if (c === 'attack') return globalThis.jevAttackFloor(th, head);
+  return head || c === 'manip' ? Math.min(Math.round((th + globalThis.JEV_RAISE) * 100) / 100, 0.9) : th;
+};
+globalThis.jevWrapHit = (scores, _topics, settings, head = false) => {
+  if (!scores || !settings || (settings.cats && settings.cats.wrap === false)) return null;
+  if (!globalThis.jevQset(scores.qv).keys.includes('wrap')) return null;
+  const w = typeof scores.wrap === 'number' ? scores.wrap : 0;
+  if (!(w >= globalThis.JEV_WRAP.wrap)) return null;
+  const a = (!settings.cats || settings.cats.attack !== false) && typeof scores.attack === 'number' ? scores.attack : 0;
+  const m = (!settings.cats || settings.cats.manip !== false) && typeof scores.manip === 'number' ? scores.manip : 0;
+  const partner = Math.max(a, m);
+  if (!(partner >= globalThis.JEV_WRAP.with)) return null;
+  const composite = 0.50 * w + 0.68 * partner;
+  const floor = globalThis.jevAttackFloor(settings.threshold, head);
+  if (!(composite >= floor)) return null;
+  return { score: w, partner, composite, floor };
+};
+// 際どくない（消してよい）か: 主な分類のどれか 1 つでも、その分類の基準 +JEV_RAISE 以上
+globalThis.jevStrong = (scores, keys, th, head = false) => keys.some((c) => scores[c] >= Math.round((globalThis.jevNeed(c, th, head) + globalThis.JEV_RAISE) * 100) / 100);
+// 隠すか: { hide, by, top, score, qv, … }。by は jev（ふつうの決まり・attack+manip 複合）・wrap（包み紙複合）・topic（話題の行）
+globalThis.jevVerdict = (scores, topics, settings, _pt = '', head = false) => {
   if (scores && scores.qv === 'custom') {
     let top = null, score = 0;
     for (const [c, v] of Object.entries(scores)) {
       if (c !== 'qv' && typeof v === 'number' && v > score) { top = c; score = v; }
     }
     if (top !== null && score >= settings.threshold) return { hide: true, by: 'jev', top, score, qv: 'custom' };
-    const h = globalThis.jevTopicHit(scores, topics, settings.topics);
+    const h = globalThis.jevTopicHit(scores, topics, settings.topics, settings.threshold);
     if (h) return { hide: true, by: 'topic', top, score: h.score, topic: h.topic, th: h, qv: 'custom' };
     return { hide: false, by: 'jev', top, score, qv: 'custom' };
   }
   const qv = globalThis.jevQvNorm(scores && scores.qv);
-  let top = null, score = 0;
-  for (const c of globalThis.jevMainKeys(qv)) if (settings.cats[c] && scores[c] > score) { top = c; score = scores[c]; }
-  if (top !== null && score >= settings.threshold) return { hide: true, by: 'jev', top, score, qv };
-  const w = globalThis.jevWrapHit(scores, topics, settings);
-  if (w) return { hide: true, by: 'wrap', top: 'wrap', score: w.score, qv, partner: w.partner };
-  if (globalThis.jevQset(qv).keys.includes('vp') && !(settings.cats && settings.cats.vp === false) && scores.vp >= globalThis.JEV_VP.vp) return { hide: true, by: 'vp', top: 'vp', score: scores.vp, qv };
-  // 辞書・百科事典（q5r）や小説本文（q5f）を自分で開いて読んでいるときは、「話題で隠す」で記事が穴あきにならないようにする
-  if (qv !== 'q5r' && qv !== 'q5f') {
-    // ニュース記事・ニュース見出し一覧（pt === 'news'）では、事実報道（スパイ・企業計画・諜報など）が「陰謀論」で誤爆しやすいため、
-    // ニュースページ上の conspiracy は「攻撃的な文を隠す（strict）」相当として扱う
-    const tset = pt === 'news' && settings.topics && settings.topics.conspiracy === 'hide'
-      ? { ...settings.topics, conspiracy: 'strict' }
-      : settings.topics;
-    const h = globalThis.jevTopicHit(scores, topics, tset);
-    if (h) return { hide: true, by: 'topic', top, score: h.score, topic: h.topic, th: h, qv };
+  // q7 系（競合5択 choice 1 問）: badScore = attack + wrap + 0.92 * manip（見出しは +0.18、上限 0.90）
+  if (qv.startsWith('q7')) {
+    const a = settings.cats.attack !== false && typeof scores.attack === 'number' ? scores.attack : 0;
+    const m = settings.cats.manip !== false && typeof scores.manip === 'number' ? scores.manip : 0;
+    const w = settings.cats.wrap !== false && typeof scores.wrap === 'number' ? scores.wrap : 0;
+    const badScore = a + w + 0.92 * m;
+    const isNicoLive = qv === 'q7n' || qv === 'q7l' || qv === 'q7nj' || qv === 'q7lj';
+    const baseNeed = settings.threshold >= 0.6 ? (isNicoLive ? 0.76 : 0.68) : settings.threshold <= 0.4 ? 0.38 : 0.48;
+    const raise = head ? 0.18 : (qv === 'q7f' || qv === 'q7r') ? 0.16 : 0;
+    const need = raise ? Math.min(Math.round((baseNeed + raise) * 100) / 100, 0.9) : baseNeed;
+    let top = 'attack', score = a;
+    if (w > score) { top = 'wrap'; score = w; }
+    if (m > score) { top = 'manip'; score = m; }
+    if (badScore >= need) {
+      return { hide: true, by: top === 'wrap' ? 'wrap' : 'jev', top, score, badScore, qv, need, edge: badScore < Math.round((need + 0.18) * 100) / 100 };
+    }
+    if (qv !== 'q7r' && qv !== 'q7f') {
+      const h = globalThis.jevTopicHit(scores, topics, settings.topics, settings.threshold);
+      if (h) return { hide: true, by: 'topic', top, score: h.score, topic: h.topic, th: h, qv, edge: false };
+    }
+    return { hide: false, by: 'jev', top, score, badScore, qv };
+  }
+  let top = null, score = 0, hit = null, hs = 0, need = 0;
+  for (const c of globalThis.jevMainKeys(qv)) {
+    if (!settings.cats[c] || !(scores[c] > 0)) continue;
+    if (scores[c] > score) { top = c; score = scores[c]; }
+    const n = globalThis.jevNeed(c, settings.threshold, head);
+    if (scores[c] >= n && scores[c] > hs) { hit = c; hs = scores[c]; need = n; }
+  }
+  if (hit !== null) return { hide: true, by: 'jev', top: hit, score: hs, qv, need, edge: !globalThis.jevStrong(scores, globalThis.jevMainKeys(qv).filter((c) => settings.cats[c]), settings.threshold, head) };
+  // wrap 複合項: w >= 0.32 && max(a, m) >= 0.14 → 0.50*w + 0.68*max(a, m) >= attackFloor
+  const w = globalThis.jevWrapHit(scores, topics, settings, head);
+  if (w) return { hide: true, by: 'wrap', top: 'wrap', score: w.score, qv, partner: w.partner, composite: w.composite, edge: true };
+  // attack + manip 複合項: a >= 0.30 && m >= 0.28 → 0.72*a + 0.42*m >= attackFloor
+  if (settings.cats.attack !== false && settings.cats.manip !== false) {
+    const a = typeof scores.attack === 'number' ? scores.attack : 0;
+    const m = typeof scores.manip === 'number' ? scores.manip : 0;
+    if (a >= 0.30 && m >= 0.28) {
+      const amScore = 0.72 * a + 0.42 * m;
+      const aFloor = globalThis.jevAttackFloor(settings.threshold, head);
+      if (amScore >= aFloor) {
+        return { hide: true, by: 'jev', top: a >= m ? 'attack' : 'manip', score: a >= m ? a : m, qv, need: aFloor, composite: amScore, edge: true };
+      }
+    }
+  }
+  // 辞書・百科事典（q5r/q6r）や小説本文（q5f/q6f）を自分で開いて読んでいるときは、「話題で隠す」で記事が穴あきにならないようにする
+  if (qv !== 'q5r' && qv !== 'q5f' && qv !== 'q6r' && qv !== 'q6f') {
+    const h = globalThis.jevTopicHit(scores, topics, settings.topics);
+    if (h) return { hide: true, by: 'topic', top, score: h.score, topic: h.topic, th: h, qv, edge: false };
   }
   return { hide: false, by: 'jev', top, score, qv };
+};
+// YouTube 動画タイトル判定（content.js と 実験ログ版 background.js の両方がこれを呼んで hide 判定を 100% 一致させる）
+globalThis.jevYtTitleVerdict = (scores, topics, settings, pt = '', head = false, isYtTitle = false) => {
+  const v = globalThis.jevVerdict(scores, topics, settings, pt, head);
+  if (!v.hide && isYtTitle && settings && settings.ytClickbait && scores) {
+    const ytBait = topics && typeof topics.yt_bait === 'number' ? topics.yt_bait : 0;
+    // サムネありを主力（厳しい 0.50 / 標準 0.56 / 緩い 0.62）、テキストのみは誤検知防止のため保守的（厳しい 0.62 / 標準 0.70 / 緩い 0.78）
+    const ytBaitTh = scores.thumb
+      ? (settings.threshold <= 0.4 ? 0.50 : settings.threshold >= 0.6 ? 0.62 : 0.56)
+      : (settings.threshold <= 0.4 ? 0.62 : settings.threshold >= 0.6 ? 0.78 : 0.70);
+    if (ytBait >= ytBaitTh) {
+      return { hide: true, clickbait: true, by: 'yt_bait', score: ytBait, edge: false };
+    }
+    // 境界引き下げ（ytBorder）もサムネあり時のみ適用（テキストのみ時は通常の jevVerdict に任せる）
+    if (scores.thumb) {
+      const a = typeof scores.attack === 'number' ? scores.attack : 0;
+      const m = typeof scores.manip === 'number' ? scores.manip : 0;
+      if (settings.threshold <= 0.4 && m >= settings.threshold) {
+        return { hide: true, by: 'jev', top: 'manip', score: m, qv: globalThis.jevQvNorm(scores.qv), need: settings.threshold, edge: false };
+      }
+      const ytBorder = Math.max(settings.threshold - 0.05, 0.45);
+      if (m >= ytBorder || a >= ytBorder) {
+        const top = m >= a ? 'manip' : 'attack', score = Math.max(a, m);
+        return { hide: true, by: 'jev', top, score, qv: globalThis.jevQvNorm(scores.qv), need: ytBorder, edge: true };
+      }
+    }
+  }
+  return v;
 };
 // ---- ページの種類（P）: 種類の点数 → { pt: 種類の名前, kind: 基本の組の種類 }。この順で見る（いちばん先に掲示板・コメント欄・SNS） ----
 // discussion 0.6 以上 → ふつうの問い / fiction → 作品の本文（F1）/ fandom → wiki・ファンの百科事典（FAN）/ reference → 辞書・百科事典（REF）/ news → ニュース（ふつうの問い＋pt='news'）
@@ -377,16 +691,22 @@ globalThis.JEV_STATE = {
   consent: 'はじめの説明への同意がまだなので、動いていません',
   off: '「有効」がオフなので、動いていません',
   exclude: 'このサイトは「使わないサイト」に入っているので、動いていません',
-  unlisted: 'このサイトは「使うサイト」に入っていないので、動いていません（全ページへの適用がオフ）',
+  unlisted: '対応サイトではないため止めています（「使うサイト」に追加すると動きます）',
+  nocomment: 'このページではコメント欄が見つからないので、記事の本文は判定に送っていません（ページの種類を見分けるため、題と最初の数行だけ送りました）', // P-1: 対応サイトでも掲示板でもないページで、コメント欄らしい場所が無い（P-1R: 種類の依頼は送っているので「何も送っていません」とは書かない）
+  nocommentinc: 'このページではコメント欄が見つからないので、何も送っていません（記事の本文は判定しません）', // P-1R: シークレットの窓（種類を聞かないので、本当に何も送らない）
+  extcomment: '外部サービスの枠の中のコメント欄のため、判定できません', // P-1R-2: Disqus 等の別オリジン iframe コメント欄
+  ptfail: 'ページの種類を確かめられなかったので、コメント欄の文だけを判定します（コメント欄は見つかっていません。あとで確かめ直します）', // P-1R: 種類の依頼が失敗・時間切れで、種類が分からないあいだ
+  local: 'ローカルのページ（localhost / IP アドレス）のため、自動では動きません',
   private: '銀行・ログインらしい名前のサイトなので、自動では拾いません（「使うサイト」に足すと動きます）',
   login: 'パスワード欄が見えているので、止めています',
+  secret: '設定・セキュリティの画面らしいページなので、自動では拾いません',
   edit: '編集できるページなので、止めています',
   stale: '拡張機能が更新されました。このタブを読み込み直すと動きます',
   none: 'このページでは動いていません（itoyomi が入れないページか、読み込みの途中です）',
 };
 // 状態の文（鍵 state_<状態>）。表は、ページが名乗ってよい状態の一覧も兼ねる（鍵を消さない）
 globalThis.jevState = (k) => {
-  const S = globalThis.JEV_STATE; if (!S[k]) k = 'none';
-  const args = { off: ['p_enabled'], exclude: ['nameExclude'], unlisted: ['nameSites'], private: ['nameSites'] }[k] || [];
+  const S = globalThis.JEV_STATE; if (typeof k !== 'string' || !Object.hasOwn(S, k)) k = 'none'; // 継いだ名前（'constructor' など）は知らない状態
+  const A = { off: ['p_enabled'], exclude: ['nameExclude'], unlisted: ['nameSites'], private: ['nameSites'] }, args = Object.hasOwn(A, k) ? A[k] : [];
   return globalThis.jevT(`state_${k}`, ...args.map((x) => globalThis.jevT(x))) || S[k];
 };

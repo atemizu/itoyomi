@@ -20,6 +20,7 @@
     // 同じ IP から 1 日に使える新しい ID の数
     "MAX_IDS_PER_IP": "10",
     "PRICE_PER_MTOK": "0.042",
-    "UPSTREAM": "https://api.typesafe.ai/v1/systemone"
+    "MODEL": "d1.3-ultra",
+    "UPSTREAM": "https://api.liquid.ai/decisions/v1/systemone"
   }
 }

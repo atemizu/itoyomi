@@ -1,11 +1,9 @@
 {
   "extName": {
-    "message": "itoyomi",
-    "description": "Extension name. Keep \"itoyomi\". Max 75 chars."
+    "message": "itoyomi - 적대적인 게시물 숨기기"
   },
   "extDesc": {
-    "message": "온라인의 공격·선동·말다툼 글을 AI가 의도로 판별해 숨깁니다. 판정에는 TypeSafe의 jev를 씁니다. 실험으로 개발자가 이용료를 부담 중(예고 없이 끝날 수 있음).",
-    "description": "Store description. Max 132 chars."
+    "message": "itoyomi는 공격·비하·갈등 조장 의도가 있는 게시물을 AI로 판별해 숨깁니다. X, YouTube, 니코니코, Reddit 등을 지원합니다."
   },
   "pluralLocale": {
     "message": "ko",
@@ -351,13 +349,219 @@
     "message": "위장된 공격",
     "description": "Short category name (q5g, rec11)."
   },
+  "cat_q6_attack": {
+    "message": "공격적",
+    "description": "Category name (q6, rec11)."
+  },
+  "catS_q6_attack": {
+    "message": "공격적",
+    "description": "Short category name (q6, rec11)."
+  },
+  "cat_q6_manip": {
+    "message": "조작적",
+    "description": "Category name (q6, rec11)."
+  },
+  "catS_q6_manip": {
+    "message": "조작적",
+    "description": "Short category name (q6, rec11)."
+  },
+  "cat_q6_wrap": {
+    "message": "위장된 공격",
+    "description": "Category name (q6, rec11)."
+  },
+  "catS_q6_wrap": {
+    "message": "위장된 공격",
+    "description": "Short category name (q6, rec11)."
+  },
+  "cat_q6n_attack": {
+    "message": "공격적",
+    "description": "Category name (q6n, rec11)."
+  },
+  "catS_q6n_attack": {
+    "message": "공격적",
+    "description": "Short category name (q6n, rec11)."
+  },
+  "cat_q6n_manip": {
+    "message": "조작적",
+    "description": "Category name (q6n, rec11)."
+  },
+  "catS_q6n_manip": {
+    "message": "조작적",
+    "description": "Short category name (q6n, rec11)."
+  },
+  "cat_q6n_wrap": {
+    "message": "위장된 공격",
+    "description": "Category name (q6n, rec11)."
+  },
+  "catS_q6n_wrap": {
+    "message": "위장된 공격",
+    "description": "Short category name (q6n, rec11)."
+  },
+  "cat_q6n_vp": {
+    "message": "다른 시청자에 대한 욕설",
+    "description": "Category name (q6n, rec11)."
+  },
+  "catS_q6n_vp": {
+    "message": "다른 시청자에 대한 욕설",
+    "description": "Short category name (q6n, rec11)."
+  },
+  "cat_q6l_attack": {
+    "message": "공격적",
+    "description": "Category name (q6l, rec11)."
+  },
+  "catS_q6l_attack": {
+    "message": "공격적",
+    "description": "Short category name (q6l, rec11)."
+  },
+  "cat_q6l_manip": {
+    "message": "조작적",
+    "description": "Category name (q6l, rec11)."
+  },
+  "catS_q6l_manip": {
+    "message": "조작적",
+    "description": "Short category name (q6l, rec11)."
+  },
+  "cat_q6l_wrap": {
+    "message": "위장된 공격",
+    "description": "Category name (q6l, rec11)."
+  },
+  "catS_q6l_wrap": {
+    "message": "위장된 공격",
+    "description": "Short category name (q6l, rec11)."
+  },
+  "cat_q6l_vp": {
+    "message": "다른 시청자에 대한 욕설",
+    "description": "Category name (q6l, rec11)."
+  },
+  "catS_q6l_vp": {
+    "message": "다른 시청자에 대한 욕설",
+    "description": "Short category name (q6l, rec11)."
+  },
+  "cat_q6nj_attack": {
+    "message": "공격적",
+    "description": "Category name (q6nj, rec11)."
+  },
+  "catS_q6nj_attack": {
+    "message": "공격적",
+    "description": "Short category name (q6nj, rec11)."
+  },
+  "cat_q6nj_manip": {
+    "message": "조작적",
+    "description": "Category name (q6nj, rec11)."
+  },
+  "catS_q6nj_manip": {
+    "message": "조작적",
+    "description": "Short category name (q6nj, rec11)."
+  },
+  "cat_q6nj_wrap": {
+    "message": "위장된 공격",
+    "description": "Category name (q6nj, rec11)."
+  },
+  "catS_q6nj_wrap": {
+    "message": "위장된 공격",
+    "description": "Short category name (q6nj, rec11)."
+  },
+  "cat_q6lj_attack": {
+    "message": "공격적",
+    "description": "Category name (q6lj, rec11)."
+  },
+  "catS_q6lj_attack": {
+    "message": "공격적",
+    "description": "Short category name (q6lj, rec11)."
+  },
+  "cat_q6lj_manip": {
+    "message": "조작적",
+    "description": "Category name (q6lj, rec11)."
+  },
+  "catS_q6lj_manip": {
+    "message": "조작적",
+    "description": "Short category name (q6lj, rec11)."
+  },
+  "cat_q6lj_wrap": {
+    "message": "위장된 공격",
+    "description": "Category name (q6lj, rec11)."
+  },
+  "catS_q6lj_wrap": {
+    "message": "위장된 공격",
+    "description": "Short category name (q6lj, rec11)."
+  },
+  "cat_q6f_attack": {
+    "message": "공격적",
+    "description": "Category name (q6f, rec11)."
+  },
+  "catS_q6f_attack": {
+    "message": "공격적",
+    "description": "Short category name (q6f, rec11)."
+  },
+  "cat_q6f_manip": {
+    "message": "조작적",
+    "description": "Category name (q6f, rec11)."
+  },
+  "catS_q6f_manip": {
+    "message": "조작적",
+    "description": "Short category name (q6f, rec11)."
+  },
+  "cat_q6f_wrap": {
+    "message": "위장된 공격",
+    "description": "Category name (q6f, rec11)."
+  },
+  "catS_q6f_wrap": {
+    "message": "위장된 공격",
+    "description": "Short category name (q6f, rec11)."
+  },
+  "cat_q6r_attack": {
+    "message": "공격적",
+    "description": "Category name (q6r, rec11)."
+  },
+  "catS_q6r_attack": {
+    "message": "공격적",
+    "description": "Short category name (q6r, rec11)."
+  },
+  "cat_q6r_manip": {
+    "message": "조작적",
+    "description": "Category name (q6r, rec11)."
+  },
+  "catS_q6r_manip": {
+    "message": "조작적",
+    "description": "Short category name (q6r, rec11)."
+  },
+  "cat_q6r_wrap": {
+    "message": "위장된 공격",
+    "description": "Category name (q6r, rec11)."
+  },
+  "catS_q6r_wrap": {
+    "message": "위장된 공격",
+    "description": "Short category name (q6r, rec11)."
+  },
+  "cat_q6g_attack": {
+    "message": "공격적",
+    "description": "Category name (q6g, rec11)."
+  },
+  "catS_q6g_attack": {
+    "message": "공격적",
+    "description": "Short category name (q6g, rec11)."
+  },
+  "cat_q6g_manip": {
+    "message": "조작적",
+    "description": "Category name (q6g, rec11)."
+  },
+  "catS_q6g_manip": {
+    "message": "조작적",
+    "description": "Short category name (q6g, rec11)."
+  },
+  "cat_q6g_wrap": {
+    "message": "위장된 공격",
+    "description": "Category name (q6g, rec11)."
+  },
+  "catS_q6g_wrap": {
+    "message": "위장된 공격",
+    "description": "Short category name (q6g, rec11)."
+  },
   "topic_celeb": {
-    "message": "유명인 악평",
-    "description": "Short topic name (celeb) used in scores and hidden labels."
+    "message": "연예인・스트리머 가십"
   },
   "topicRow_celeb": {
-    "message": "연예인·유명인에 관한 부정적인 글",
-    "description": "Topic row title (celeb) in the popup list."
+    "message": "연예인・스트리머 가십"
   },
   "topic_politics": {
     "message": "정치 이야기",
@@ -376,20 +580,16 @@
     "description": "Topic row title (social) in the popup list."
   },
   "topic_conspiracy": {
-    "message": "음모론",
-    "description": "Short topic name (conspiracy) used in scores and hidden labels."
+    "message": "음모론・근거 없는 유사 의료"
   },
   "topicRow_conspiracy": {
-    "message": "음모론",
-    "description": "Topic row title (conspiracy) in the popup list."
+    "message": "음모론・근거 없는 유사 의료"
   },
   "topic_lewd": {
-    "message": "음담패설",
-    "description": "Short topic name (lewd) used in scores and hidden labels."
+    "message": "성적 농담・선정적 발언"
   },
   "topicRow_lewd": {
-    "message": "음담패설",
-    "description": "Topic row title (lewd) in the popup list."
+    "message": "성적 농담・선정적 발언"
   },
   "topic_lump": {
     "message": "사람을 싸잡아 깎아내리는 이야기",
@@ -434,8 +634,20 @@
     "description": "$1 = name of the excluded-sites list (nameExclude)."
   },
   "state_unlisted": {
-    "message": "이 사이트는 '$1'에 없어 작동하지 않습니다(모든 페이지 적용이 꺼짐)",
+    "message": "지원 사이트가 아니므로 중지 중입니다(「$1」에 추가하면 동작합니다)",
     "description": "$1 = name of the sites list (nameSites)."
+  },
+  "state_nocomment": {
+    "message": "이 페이지에서 댓글란을 찾지 못해 기사 본문은 판정에 보내지 않습니다(페이지 종류를 알기 위해 제목과 처음 몇 줄만 보냈습니다)",
+    "description": "Popup state (P-1 fix): not a supported site and not a forum/SNS page, and no comment section was found. The article text is not sent for checking; only the URL, title and first lines were sent once to tell the page type."
+  },
+  "state_nocommentinc": {
+    "message": "이 페이지에서 댓글란을 찾지 못해 아무것도 보내지 않습니다(기사 본문은 판정하지 않습니다)",
+    "description": "Popup state (P-1 fix) in an incognito window: no comment section was found and the page type is not asked, so nothing is sent."
+  },
+  "state_ptfail": {
+    "message": "페이지 종류를 확인하지 못해 댓글란의 글만 판정합니다(아직 댓글란을 찾지 못했습니다. 나중에 다시 확인합니다)",
+    "description": "Popup state (P-1 review fix): the page-type request failed or timed out, so only text inside comment sections would be checked; no comment section was found yet. It will be retried later."
   },
   "state_private": {
     "message": "은행·로그인처럼 보이는 이름의 사이트라 자동으로는 읽지 않습니다('$1'에 추가하면 작동합니다)",
@@ -443,6 +655,9 @@
   },
   "state_login": {
     "message": "비밀번호 입력란이 보여서 멈췄습니다"
+  },
+  "state_secret": {
+    "message": "설정·보안 화면으로 보이는 페이지라 자동으로는 읽지 않습니다"
   },
   "state_edit": {
     "message": "편집할 수 있는 페이지라 멈췄습니다"
@@ -462,19 +677,19 @@
     "description": "Name of the list of sites where the extension never runs."
   },
   "label_mute": {
-    "message": "클릭하여 보기 — 숨김: 뮤트한 단어 포함",
+    "message": "itoyomi가 숨김 (클릭하여 표시) — 뮤트 단어",
     "description": "Label on a hidden post. Shown on one line and cut at the end, so put \"click to show\" early in languages other than Japanese."
   },
   "label_jev": {
-    "message": "클릭하여 보기 — 숨김: 대립적인 내용($1 $2%)",
+    "message": "itoyomi가 숨김 (클릭하여 표시) — $1 $2%",
     "description": "$1 = category name, $2 = percent number. Same line-cut note as label_mute."
   },
   "label_topicHide": {
-    "message": "클릭하여 보기 — 숨김: 주제($1)",
+    "message": "itoyomi가 숨김 (클릭하여 표시) — 주제: $1",
     "description": "$1 = short topic name."
   },
   "label_topicStrict": {
-    "message": "클릭하여 보기 — 숨김: $1·$2 $3%",
+    "message": "itoyomi가 숨김 (클릭하여 표시) — $1 · $2 $3%",
     "description": "$1 = short topic name, $2 = category name, $3 = percent number."
   },
   "why_topicHide": {
@@ -506,15 +721,25 @@
     "description": "$1 = daily limit (number of requests)."
   },
   "err_dayCapFree_one": {
-    "message": "무료 이용분의 이 기기 쪽 한도($1건)에 도달했습니다. $2에 다시 사용할 수 있습니다",
-    "description": "$1 = limit, $2 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $2)."
+    "message": "Reached today's shared-relay limit ($1 check). Resets tomorrow (or set your own API key to continue)"
   },
   "err_dayCapFree_other": {
-    "message": "무료 이용분의 이 기기 쪽 한도($1건)에 도달했습니다. $2에 다시 사용할 수 있습니다",
-    "description": "$1 = limit, $2 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $2)."
+    "message": "Reached today's shared-relay limit ($1 checks). Resets tomorrow (or set your own API key to continue)"
   },
   "err_paused": {
     "message": "일시 정지 중입니다"
+  },
+  "err_keyWait": {
+    "message": "키 저장소를 읽을 수 없어 멈췄습니다(읽을 수 있게 되면 다시 작동합니다)"
+  },
+  "err_keyLost": {
+    "message": "Could not read your saved API key. Please enter it again (clear it to switch back to the shared relay)"
+  },
+  "p_keySaveFailed": {
+    "message": "키를 저장하지 못했습니다(이전 키를 계속 사용합니다). 다시 저장해 주세요"
+  },
+  "p_keyPending": {
+    "message": "지금은 키 저장소를 읽을 수 없습니다. 읽을 수 있게 되는 대로 이 키를 저장합니다"
   },
   "err_queueFull": {
     "message": "대기열이 가득 찼습니다"
@@ -523,10 +748,10 @@
     "message": "채팅·흐르는 댓글용 한도에 도달했습니다"
   },
   "err_timeout": {
-    "message": "jev가 제시간에 응답하지 않았습니다"
+    "message": "The AI server timed out"
   },
   "err_network": {
-    "message": "jev에 연결할 수 없었습니다"
+    "message": "Could not reach the AI server (network error)"
   },
   "err_stale": {
     "message": "설정이 바뀌기 전의 요청이었습니다"
@@ -540,8 +765,7 @@
     "description": "$1 = the error sentence."
   },
   "err_http": {
-    "message": "jev가 오류를 반환했습니다(HTTP $1)",
-    "description": "$1 = HTTP status code."
+    "message": "The AI server returned an error (HTTP $1)"
   },
   "err_key": {
     "message": "API 키가 통하지 않습니다(HTTP $1)",
@@ -554,12 +778,10 @@
     "message": "글이 너무 길어 판정하지 못했습니다"
   },
   "err_reject5min": {
-    "message": "jev가 요청을 받아들이지 않습니다(HTTP $1) $2. 5분 쉽니다",
-    "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
+    "message": "The AI server repeatedly rejected requests (HTTP $1: $2). Pausing for 5 minutes"
   },
   "err_reject": {
-    "message": "jev가 요청을 받아들이지 않습니다(HTTP $1) $2",
-    "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
+    "message": "The AI server rejected the request (HTTP $1: $2)"
   },
   "err_streak5min": {
     "message": "$1. 계속 발생해서 5분 쉽니다",
@@ -583,18 +805,16 @@
     "description": "$1 = field name (untranslated)."
   },
   "relay_ended": {
-    "message": "무료 이용이 종료되었습니다. 본인의 TypeSafe API 키를 설정하면 쓸 수 있습니다. 지금은 아무것도 숨기지 않습니다"
+    "message": "The shared relay has ended. To keep using itoyomi, set your own API key."
   },
   "relay_unavailable": {
-    "message": "지금은 무료 이용을 쓸 수 없습니다. 본인의 TypeSafe API 키를 설정하면 쓸 수 있습니다. 지금은 아무것도 숨기지 않습니다"
+    "message": "The shared relay is currently unavailable. Please wait or set your own API key."
   },
   "relay_userLimit": {
-    "message": "오늘의 무료 이용분을 다 썼습니다. $1에 다시 사용할 수 있습니다(본인의 TypeSafe API 키를 설정하면 쓸 수 있습니다)",
-    "description": "$1 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $1)."
+    "message": "You reached today's shared-relay limit. It resets tomorrow (or set your own API key to continue now)."
   },
   "relay_ipLimit": {
-    "message": "이 회선의 무료 이용이 한도에 도달했습니다. $1에 다시 사용할 수 있습니다(본인의 TypeSafe API 키를 설정하면 쓸 수 있습니다)",
-    "description": "$1 = local time when the free tier resets (Japanese text does not use $1)."
+    "message": "This network reached today's shared-relay limit. It resets tomorrow (or set your own API key to continue now)."
   },
   "relay_forbidden": {
     "message": "중계 서버가 요청을 받아들이지 않았습니다(확장 프로그램의 요청으로 인정되지 않았습니다)"
@@ -603,11 +823,10 @@
     "message": "중계 서버가 이 글을 받아들이지 않았습니다"
   },
   "relay_unreachable": {
-    "message": "중계 서버에서 jev에 연결할 수 없었습니다"
+    "message": "The relay could not reach the AI server. Please try again later."
   },
   "relay_upstream": {
-    "message": "jev가 혼잡하거나 오류를 반환했습니다(HTTP $1)",
-    "description": "$1 = HTTP status code."
+    "message": "The AI server returned a temporary error. Please try again later."
   },
   "relay_other": {
     "message": "중계 서버가 오류를 반환했습니다(HTTP $1)",
@@ -624,7 +843,7 @@
     "message": "itoyomi는 보고 있는 페이지에 표시되는 글(화면 바로 위아래의 아직 보이지 않는 부분도 포함)을 공격·선동·말다툼 판정을 위해 외부로 보냅니다. 또한 페이지의 종류(게시판·소설·사전 등)를 구별하기 위해, 페이지마다 한 번 페이지의 URL(# 뒷부분과 추적용 표시를 뺀 것)·제목·처음 글 6건도 보냅니다."
   },
   "p_consentLi1": {
-    "message": "보내는 곳: 판정을 하는 TypeSafe(AI 회사). 무료 이용에서는 개발자가 이용료를 내기 위한 중계 서버를 거칩니다(내 API 키를 넣은 경우에는 TypeSafe로 직접 보냅니다)."
+    "message": "Without an API key, text is sent to Liquid AI via the creator's shared relay; with your own API key, it goes directly to your chosen provider (Google / Liquid AI / TypeSafe)."
   },
   "p_consentLi2": {
     "message": "용도는 판정뿐입니다. 중계 서버는 보낸 내용을 저장하지도 기록하지도 않도록 만들어져 있습니다. '공격으로 보지 않을 단어'에 넣은 단어는 글에 그 단어가 들어 있을 때만 보냅니다"
@@ -633,11 +852,10 @@
     "message": "메일·은행·AI 채팅 등은 기본 설정에서 대상에서 제외됩니다(설정에서 추가할 수 있습니다)"
   },
   "p_consentLi4": {
-    "message": "무료 이용에는 1인 1일 한도(대략 3,000~4,000건. 주제를 켜면 글 1건에 2건분, 페이지의 종류는 페이지마다 1건분을 씁니다)와 전체 1일 한도가 있으며, 도달하면 그날은 멈춥니다",
-    "description": "Consent screen: limits of the free tier (3.2.0). The count is a rough estimate."
+    "message": "The shared relay (no API key) has daily per-user and overall limits; once reached, checks pause until the next reset."
   },
   "p_consentNote": {
-    "message": "유의 사항: 소스 코드는 공개되어 있지만, 중계 서버에 대해서는 공개된 코드와 실제로 돌아가는 것이 같은지 지금의 구조로는 이용자가 확인할 방법이 없습니다. 반면 확장 프로그램의 코드는 이용자의 브라우저 안에서 돌아가므로 공개된 코드와 비교해 확인할 수 있습니다. 꺼져 있는 동안 글을 전혀 보내지 않는다는 것도 그 코드에서 알 수 있습니다. 중계 서버가 걱정된다면 확장 프로그램을 끄거나 본인의 TypeSafe API 키를 설정하세요(중계 서버를 거치지 않게 됩니다)."
+    "message": "Set your own API key (Google / Liquid AI / TypeSafe) to send directly without the shared relay."
   },
   "p_agree": {
     "message": "동의하고 시작"
@@ -648,6 +866,14 @@
   },
   "p_consentFoot": {
     "message": "동의하기 전에는 글을 전혀 보내지 않습니다."
+  },
+  "p_siteAdd": {
+    "message": "이 사이트에서도 실행",
+    "description": "Popup button on a site where itoyomi is not running (not a supported site and not in Sites to use). Adds the site to Sites to use."
+  },
+  "p_siteRemove": {
+    "message": "$1을(를) 사용할 사이트에서 제거",
+    "description": "$1 = host. Popup button on a site the user added to Sites to use. Removes it."
   },
   "p_siteOff": {
     "message": "$1에서는 사용 안 함",
@@ -661,11 +887,10 @@
     "message": "오늘"
   },
   "p_keyCap": {
-    "message": "TypeSafe API 키(선택)"
+    "message": "API key (optional)"
   },
   "p_keyPh": {
-    "message": "설정 안 됨(무료 이용 사용)",
-    "description": "Placeholder of the API key field."
+    "message": "Not set (using shared relay)"
   },
   "p_save": {
     "message": "저장"
@@ -693,7 +918,7 @@
     "message": "한 줄로 접기(클릭하면 펼침)"
   },
   "p_modeRemove": {
-    "message": "흔적 없이 지우기"
+    "message": "흔적 없이 지우기(애매한 것은 한 줄로 접기)"
   },
   "p_badge": {
     "message": "숨긴 개수를 아이콘에 표시"
@@ -768,8 +993,7 @@
     "description": "Section name \"Try a text\". Other texts refer to it by this name."
   },
   "p_testPh": {
-    "message": "글을 붙여 넣으면 jev 점수를 보여 줍니다(캐시는 쓰지 않습니다)",
-    "description": "Placeholder of the test text area."
+    "message": "Enter text here to test how the AI server scores it"
   },
   "p_testBtn": {
     "message": "판정"
@@ -779,7 +1003,7 @@
     "description": "Link to the privacy page (Japanese only)."
   },
   "p_unofficial": {
-    "message": " · TypeSafe와 관계없는 비공식 확장 프로그램입니다.",
+    "message": " · Liquid AI와 관계없는 비공식 확장 프로그램입니다.",
     "description": "Text right after the privacy link (keep the leading separator)."
   },
   "p_clearCache": {
@@ -847,6 +1071,18 @@
   "p_loading": {
     "message": "이 페이지는 로드 중입니다…"
   },
+  "p_hereHid_one": {
+    "message": "이 페이지에서 $1건 숨겼습니다",
+    "description": "$1 = number of posts hidden on this page since it loaded (same as the icon tooltip; duplicates count once). Shown under the popup status line only while itoyomi is active on the page."
+  },
+  "p_hereHid_other": {
+    "message": "이 페이지에서 $1건 숨겼습니다",
+    "description": "Plural form of p_hereHid_one."
+  },
+  "p_hereHidNone": {
+    "message": "이 페이지에서는 아직 아무것도 숨기지 않았습니다",
+    "description": "Shown under the popup status line while itoyomi is active on the page and nothing has been hidden yet."
+  },
   "p_hereCount_one": {
     "message": "이 페이지를 로드한 뒤: 확인한 글 $1 · 숨긴 글 $2(같은 글은 1개)",
     "description": "$1 = texts checked, $2 = texts hidden. Plural form is chosen by $1."
@@ -856,12 +1092,10 @@
     "description": "$1 = texts checked, $2 = texts hidden. Plural form is chosen by $1."
   },
   "p_stats_one": {
-    "message": "숨긴 글 $1건(오늘 합계, 주제·뮤트 단어로 숨긴 것 포함) · jev 요청 $2건 · 입력 $3토큰(약 $4) · 캐시 $5건",
-    "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
+    "message": "Today: $1 AI check"
   },
   "p_stats_other": {
-    "message": "숨긴 글 $1건(오늘 합계, 주제·뮤트 단어로 숨긴 것 포함) · jev 요청 $2건 · 입력 $3토큰(약 $4) · 캐시 $5건",
-    "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
+    "message": "Today: $1 AI checks"
   },
   "p_restHours_one": {
     "message": "약 $1시간",
@@ -908,20 +1142,20 @@
     "description": "$1 = percent. Keep the leading separator."
   },
   "p_routeKey": {
-    "message": "현재 모드: 내 API 키(중계 서버를 거치지 않고 TypeSafe로 직접 보냅니다)"
+    "message": "현재 모드: 내 API 키(중계 서버를 거치지 않고 Liquid AI로 직접 보냅니다)"
   },
   "p_keySaved": {
-    "message": "키가 저장되어 있습니다(이 기기의 확장 프로그램 저장 공간에만). 판정은 중계 서버를 거치지 않고 TypeSafe로 직접 보내집니다."
+    "message": "키가 저장되어 있습니다(이 기기의 확장 프로그램 저장 공간에만). 판정은 중계 서버를 거치지 않고 Liquid AI로 직접 보내집니다."
   },
   "p_keyNone": {
-    "message": "키는 선택 사항입니다. 넣으면 무료 이용의 중계 서버를 거치지 않고 TypeSafe로 직접 보냅니다(요금은 본인 부담)."
+    "message": "키는 선택 사항입니다. 넣으면 무료 이용의 중계 서버를 거치지 않고 Liquid AI로 직접 보냅니다(요금은 본인 부담)."
   },
   "p_modelTitle": {
     "message": "무료 이용에서는 모델을 중계 서버 쪽에서 정합니다",
     "description": "Tooltip on the disabled model field."
   },
   "p_testOff": {
-    "message": "꺼져 있는 동안에는 판정하지 않습니다(오른쪽 위의 '$1'을(를) 켜 주세요)",
+    "message": "꺼져 있는 동안에는 판정하지 않습니다(팝업의 '$1'을(를) 켜 주세요)",
     "description": "$1 = p_enabled."
   },
   "p_testMute": {
@@ -943,6 +1177,10 @@
   },
   "p_testKeep": {
     "message": "숨기지 않음"
+  },
+  "p_testFold": {
+    "message": "$1(애매하므로 완전히 숨기기에서도 한 줄로 접음)",
+    "description": "$1 = the hide verdict (p_testHide / p_testHideWhy). Shown in Try a text when the post is borderline and would be folded into one line even with Hide completely."
   },
   "p_testHideWhy": {
     "message": "숨김($1)",
@@ -968,8 +1206,7 @@
     "description": "Shown on the consent screen to people who agreed to an earlier version of the explanation (3.1.0 or earlier)."
   },
   "relay_totalLimit": {
-    "message": "오늘은 무료 이용의 전체 한도에 도달해 모든 사람의 무료 이용을 멈췄습니다. $1에 다시 사용할 수 있습니다(본인의 TypeSafe API 키를 설정하면 쓸 수 있습니다)",
-    "description": "The free tier (relay) reached its overall daily limit. $1 = local time when it resets."
+    "message": "Today's overall shared-relay limit was reached. It resets tomorrow (or set your own API key to continue now)."
   },
   "ui_consentCap": {
     "message": "시작하기 전에"
@@ -978,13 +1215,13 @@
     "message": "안내가 업데이트되었습니다. 확인 후 동의해 주세요."
   },
   "ui_consentLead": {
-    "message": "공격적인 문장을 찾아 숨기기 위해 현재 페이지의 글과 URL을 AI(TypeSafe)로 보내 판별합니다."
+    "message": "공격적인 문장을 찾아 숨기기 위해 현재 페이지의 글과 URL을 AI(Liquid AI)로 보내 판별합니다."
   },
   "ui_consentLi1": {
-    "message": "판별 용도로만 사용 (저장·로그 없음)"
+    "message": "Without an API key, requests go via the creator's shared relay with a random ID (no storage or logs on the relay)"
   },
   "ui_consentLi2": {
-    "message": "이메일·은행·AI 채팅은 기본 제외"
+    "message": "이메일·은행·AI 채팅 등은 기본으로 제외됩니다"
   },
   "ui_consentLi3": {
     "message": "확장 프로그램이 꺼져 있으면 전송하지 않음"
@@ -996,10 +1233,10 @@
     "message": "itoyomi 개인정보"
   },
   "ui_linkTypesafeHome": {
-    "message": "TypeSafe 공식"
+    "message": "Google AI Studio"
   },
   "ui_linkTypesafePrivacy": {
-    "message": "TypeSafe 개인정보"
+    "message": "Liquid AI 개인정보"
   },
   "ui_levelLoose": {
     "message": "느슨함"
@@ -1011,16 +1248,16 @@
     "message": "엄격함"
   },
   "ui_apiKeyCap": {
-    "message": "TypeSafe API 키 (선택)"
+    "message": "API key (optional)"
   },
   "ui_save": {
     "message": "저장"
   },
   "ui_keySet": {
-    "message": "설정됨 (TypeSafe로 직접 전송)"
+    "message": "설정됨 (Liquid AI로 직접 전송)"
   },
   "ui_keyUnset": {
-    "message": "미설정 (무료 플랜 사용)"
+    "message": "Not set (using shared relay)"
   },
   "ui_settingsBtn": {
     "message": "설정 ▶"
@@ -1071,10 +1308,10 @@
     "message": "캐시 $1"
   },
   "ui_routeDirect": {
-    "message": "경로: 내 TypeSafe API 키 (직접 전송)"
+    "message": "Route: Your own API key (direct)"
   },
   "ui_routeRelay": {
-    "message": "경로: 무료 플랜 (중계 서버)"
+    "message": "Route: Shared relay (no API key)"
   },
   "ui_statsErr": {
     "message": "사용량을 불러오지 못했습니다"
@@ -1098,13 +1335,13 @@
     "message": "숨기기 방식"
   },
   "ui_modeRemove": {
-    "message": "완전히 숨기기"
+    "message": "완전 숨김 (답글 포함·애매한 문장은 접기)"
   },
   "ui_modeCollapse": {
-    "message": "접기"
+    "message": "모두 한 줄로 접기"
   },
   "ui_nicoDanmaku": {
-    "message": "니코니코 동영상 댓글"
+    "message": "니코니코 동영상 흐르는 댓글도 판정"
   },
   "ui_joke": {
     "message": "농담을 더 쉽게 표시"
@@ -1113,10 +1350,10 @@
     "message": "적용할 사이트"
   },
   "ui_applyAll": {
-    "message": "제외 사이트 외 모든 페이지에서 실행"
+    "message": "제외 사이트 외 모든 페이지"
   },
   "ui_applySites": {
-    "message": "지정한 사이트에서만 실행"
+    "message": "지원 사이트와 직접 추가한 사이트만(권장)"
   },
   "ui_excludeDesc": {
     "message": "itoyomi를 사용하지 않을 URL 또는 도메인을 입력하고 Enter를 누르세요."
@@ -1128,7 +1365,7 @@
     "message": "기본 제외 사이트 ($1개: 이메일·은행·AI 채팅 등)"
   },
   "ui_sitesDesc": {
-    "message": "itoyomi를 사용할 URL 또는 도메인을 입력하고 Enter를 누르세요."
+    "message": "지원 사이트(X, YouTube, 니코니코, 5ch 등) 외에 itoyomi를 사용할 URL이나 도메인을 입력하고 Enter를 누르세요. 추가한 사이트나 전체 페이지 설정에서는 게시판 외 페이지에서 댓글란만 판정합니다."
   },
   "ui_sitesPh": {
     "message": "예: x.com 또는 https://example.com/..."
@@ -1161,13 +1398,13 @@
     "message": "판별"
   },
   "ui_advNoticeTitle": {
-    "message": "모델 및 jev 질문 사용자 지정"
+    "message": "Customize model & AI prompts"
   },
   "ui_advNoticeDesc": {
-    "message": "모델 이름과 jev에 보내는 모든 질문을 자유롭게 편집할 수 있습니다."
+    "message": "Edit the model name and all questions sent to the classification AI."
   },
   "ui_advNoticeNote": {
-    "message": "※ 팝업에서 본인 TypeSafe API 키를 설정해야 반영됩니다 (무료 플랜은 고정 모델·질문 사용)."
+    "message": "Requires your own API key in the popup. The shared relay (no API key) uses fixed models and prompts."
   },
   "ui_modelCap": {
     "message": "사용 모델 (model)"
@@ -1176,7 +1413,7 @@
     "message": "기본값으로"
   },
   "ui_modelEmpty": {
-    "message": "모델 이름을 입력하세요 (예: jev-latest)"
+    "message": "모델 이름을 입력하세요 (예: d1.3-ultra)"
   },
   "ui_modelSaved": {
     "message": "저장했습니다 ($1)"
@@ -1188,7 +1425,7 @@
     "message": "기본 질문 (공격·조작·은근한 공격 등)"
   },
   "ui_qGroupTopics": {
-    "message": "주제별 질문 (7개)"
+    "message": "주제별 숨기기 질문 (5문항)"
   },
   "ui_qGroupPages": {
     "message": "페이지 유형 질문 (5개)"
@@ -1248,7 +1485,7 @@
     "message": "데이터 처리 안내"
   },
   "ui_aboutLead": {
-    "message": "공격적인 문장을 찾아 숨기기 위해 현재 페이지의 글과 URL을 AI(TypeSafe)로 보내 판별합니다."
+    "message": "Sends page text to AI for classification (without an API key it goes to Liquid AI via the shared relay; with your own API key it goes directly to your chosen AI provider)."
   },
   "ui_aboutLi1": {
     "message": "판별에만 사용합니다 (중계 서버는 저장·로그를 남기지 않음)"
@@ -1260,16 +1497,16 @@
     "message": "확장 프로그램이 꺼져 있는 동안에는 아무것도 전송하지 않습니다"
   },
   "ui_aboutLi4": {
-    "message": "본인의 TypeSafe API 키를 설정하면 중계 없이 TypeSafe로 직접 전송됩니다"
+    "message": "With your own API key (Google / Liquid AI / TypeSafe), requests go directly to the AI provider without the relay"
   },
   "ui_linkItoyomiPrivacyFull": {
     "message": "itoyomi 개인정보처리방침"
   },
   "ui_linkTypesafeHomeFull": {
-    "message": "TypeSafe 공식 사이트"
+    "message": "Liquid AI 공식 사이트"
   },
   "ui_linkTypesafePrivacyFull": {
-    "message": "TypeSafe 개인정보처리방침"
+    "message": "Liquid AI 개인정보처리방침"
   },
   "ui_feedbackLink": {
     "message": "버그 제보 및 의견"
@@ -1284,28 +1521,28 @@
     "message": "[0] 페이지 열기"
   },
   "ui_flowS0Cond": {
-    "message": "꺼짐 / 제외 사이트 / URL만"
+    "message": "꺼짐 / 제외 사이트・채널 / 대상 외 사이트"
   },
   "ui_flowS0Pass": {
     "message": "전송하지 않고 종료"
   },
   "ui_flowS1": {
-    "message": "[1] 페이지 유형 판별"
+    "message": "[1] 페이지 유형 판정 (일반 페이지만)"
   },
   "ui_flowS1Send": {
-    "message": "전송: URL·제목·첫 6개 문장"
+    "message": "전송: URL(출처+경로)・제목・첫 6문장"
   },
   "ui_flowQPrefix": {
     "message": "질문:"
   },
   "ui_flowS1Res": {
-    "message": "결과: 문맥 선택 (일반 / 소설 / 위키 / 사전·백과)"
+    "message": "URL・제목・첫 문장으로 문맥(게시판 / 소설 / 위키 / 사전 / 뉴스) 선택"
   },
   "ui_flowS2": {
-    "message": "[2] 화면 근처 문장 추출"
+    "message": "[2] 화면 근처 글 추출 (로컬 분류)"
   },
   "ui_flowS2Mute": {
-    "message": "뮤트 단어 일치"
+    "message": "뮤트 단어 / 정형 스팸 / YouTube 어그로 제목(ON 시)"
   },
   "ui_flowS2MuteAct": {
     "message": "AI에 보내지 않고 숨김"
@@ -1314,10 +1551,10 @@
     "message": "공격 제외 단어 일치"
   },
   "ui_flowS2NotAtkAct": {
-    "message": "질문에 예외 주석 첨부"
+    "message": "그 단어만으로는 숨기지 않도록 주석 추가"
   },
   "ui_flowS3": {
-    "message": "[3] 기본 질문으로 판별"
+    "message": "[3-2] 2차 상세 판정 (1회 요청으로 한꺼번에 판정)"
   },
   "ui_flowQAtk": {
     "message": "공격적"
@@ -1331,11 +1568,20 @@
   "ui_flowQVp": {
     "message": "다른 시청자 비방"
   },
+  "ui_flowOverThUp": {
+    "message": "임계값 +20%(최대 90%) 초과"
+  },
+  "ui_flowHeadNote": {
+    "message": "※제목・소설・사전은 오탐 방지를 위해 완화 판정(소설・사전은 주제 필터 제외)"
+  },
+  "ui_flowEdgeNote": {
+    "message": "※숨기기 설정이어도 애매한 글이나 답글이 있는 부모 댓글은 한 줄로 접습니다"
+  },
   "ui_flowOverTh": {
-    "message": "임계값 초과"
+    "message": "설정한 엄격도 기준을 넘으면"
   },
   "ui_flowWrapCond": {
-    "message": ">= 80% 및 연관 >= 10%"
+    "message": "3-axis synergy composite reaches floor"
   },
   "ui_flowVpNote": {
     "message": "※동영상/실시간 채팅만"
@@ -1356,7 +1602,7 @@
     "message": "(※사전·소설 제외)"
   },
   "ui_flowS4Hit": {
-    "message": "해당 (>= 60%)"
+    "message": "ON 항목도 동시에 판정(개인 키는 썸네일도 고려)해 해당되면"
   },
   "ui_flowHideNeed": {
     "message": "필요에 따라 숨김"
@@ -1366,5 +1612,274 @@
   },
   "ui_flowShow": {
     "message": "그대로 표시"
+  },
+  "ui_levelAria": {
+    "message": "판정 엄격도"
+  },
+  "ui_usageMeterAria": {
+    "message": "사용량 미터"
+  },
+  "pageLabel_reference": {
+    "message": "사전·백과사전"
+  },
+  "pageLabel_fiction": {
+    "message": "소설·창작"
+  },
+  "pageLabel_fandom": {
+    "message": "게임·애니메이션 위키"
+  },
+  "pageLabel_discussion": {
+    "message": "게시판·SNS"
+  },
+  "pageLabel_news": {
+    "message": "뉴스"
+  },
+  "ui_qDropped": {
+    "message": "저장할 수 없는 질문이 있습니다(테두리로 표시한 카드). ID(영문·숫자·_)가 비어 있거나 겹치거나, 질문 내용이 비어 있습니다. 고치거나 삭제해 주세요"
+  },
+  "p_reloadHint": {
+    "message": "이 페이지에서는 아직 작동하지 않습니다. itoyomi를 설치하기 전부터 열려 있던 탭이라면 새로 고치면 작동할 수 있습니다"
+  },
+  "ui_consentDetails": {
+    "message": "자세히 보기",
+    "description": "v3.3.0"
+  },
+  "p_scopeNotice": {
+    "message": "3.3.0부터 기본값은 지원 사이트와 직접 추가한 사이트에서만 동작합니다. 아래 버튼이나 설정에서 변경할 수 있습니다.",
+    "description": "v3.3.0"
+  },
+  "ui_close": {
+    "message": "닫기",
+    "description": "v3.3.0"
+  },
+  "state_extcomment": {
+    "message": "외부 서비스 프레임 안의 댓글란이라 판정할 수 없습니다",
+    "description": "v3.3.0"
+  },
+  "state_local": {
+    "message": "로컬 페이지(localhost / IP 주소)에서는 자동으로 동작하지 않습니다",
+    "description": "v3.3.0"
+  },
+  "ui_excludeReset": {
+    "message": "기본 제외 사이트 복원",
+    "description": "v3.3.0"
+  },
+  "ui_confirmDelDefaultExclude": {
+    "message": "기본 제외 사이트「$1」을(를) 제거할까요? (개인정보 보호를 위해 기본 제외됨)",
+    "description": "v3.3.0"
+  },
+  "ui_needConsentBanner": {
+    "message": "아직 데이터 안내에 동의하지 않았습니다. 아래에서 동의해야 판정을 시작합니다.",
+    "description": "v3.3.0"
+  },
+  "ui_modelInvalid": {
+    "message": "모델 이름에 공백이나 제어 문자를 사용할 수 없습니다 (예: d1.3-ultra)",
+    "description": "v3.3.0"
+  },
+  "ui_versionLabel": {
+    "message": "버전",
+    "description": "v3.3.0"
+  },
+  "ui_sourceCode": {
+    "message": "소스 코드 (GitHub)",
+    "description": "v3.3.0"
+  },
+  "ui_modeRemoveKeep": {
+    "message": "숨기기(경계선・답글이 있는 부모는 접기)"
+  },
+  "ui_clear": {
+    "message": "지우기",
+    "description": "v3.3.0"
+  },
+  "ui_keyNote": {
+    "message": "Recommended: Google AI Studio free tier (gemini-decision-2). Liquid AI and TypeSafe keys can also be pasted directly."
+  },
+  "ui_ytClickbait": {
+    "message": "YouTube 자극적인 영상 제목 숨기기",
+    "description": "v3.3.0 ytClickbait"
+  },
+  "label_clickbait": {
+    "message": "itoyomi가 숨김 (클릭하여 표시) — 낚시성 제목",
+    "description": "v3.3.0 ytClickbait"
+  },
+  "ui_ytCbStrict": {
+    "message": "엄격하게 숨기기",
+    "description": "v3.3.0 ytClickbait 3-step"
+  },
+  "ui_ytCbNormal": {
+    "message": "적당히 숨기기",
+    "description": "v3.3.0 ytClickbait 3-step"
+  },
+  "ui_ytCbOff": {
+    "message": "없음",
+    "description": "v3.3.0 ytClickbait 3-step"
+  },
+  "p_accountOff": {
+    "message": "$1에서 사용 안 함"
+  },
+  "ui_popupNotAttackCap": {
+    "message": "공격으로 보지 않는 단어 추가"
+  },
+  "ui_popupNotAttackPh": {
+    "message": "추가할 단어 입력"
+  },
+  "ui_add": {
+    "message": "추가"
+  },
+  "ui_change": {
+    "message": "변경"
+  },
+  "ui_notAttackInvalid": {
+    "message": "30자 이내, 따옴표/줄바꿈 없이 입력하세요"
+  },
+  "ui_notAttackExists": {
+    "message": "\"$1\"은(는) 이미 등록되어 있습니다"
+  },
+  "ui_notAttackAdded": {
+    "message": "\"$1\"을(를) 추가했습니다"
+  },
+  "ui_excludeAccountsCap": {
+    "message": "제외된 계정"
+  },
+  "ui_excludeAccountsDesc": {
+    "message": "X, Bluesky, YouTube 등의 프로필 페이지 팝업에서 추가할 수 있습니다 (예: x.com/@handle)."
+  },
+  "ui_none": {
+    "message": "없음"
+  },
+  "ui_flowS2Allow": {
+    "message": "허용 단어 (뮤트 단어가 없는 경우)"
+  },
+  "ui_flowS2AllowAct": {
+    "message": "AI 전송 없이 표시"
+  },
+  "ui_flowTopicsInline": {
+    "message": "주제별 숨기기 / YouTube 어그로 판정"
+  },
+  "ui_savedToast": {
+    "message": "저장되었습니다"
+  },
+  "ui_providerDesc": {
+    "message": "Pick an AI provider to apply its default model (enter the matching provider API key in the popup)."
+  },
+  "ui_openGuide": {
+    "message": "사용법 보기 ▶︎"
+  },
+  "ui_keySetProvider": {
+    "message": "설정됨 ($1에 직접 전송)"
+  },
+  "ui_guideCap": {
+    "message": "사용법"
+  },
+  "ui_guideLead": {
+    "message": "itoyomi is a browser extension that hides hostile posts on social media and comment sections."
+  },
+  "ui_guideLi1": {
+    "message": "Supported sites: YouTube, X, Bluesky, Reddit, and more. You can add or exclude sites in Basic Settings."
+  },
+  "ui_guideLi2": {
+    "message": "How it works: AI reads and evaluates page text. Uncheck \"Enabled\" in the extension popup to stop reading immediately."
+  },
+  "ui_guideLi3": {
+    "message": "What it hides: hostile or manipulative posts, spam, YouTube clickbait titles, and more. Fine-tune everything in Basic Settings."
+  },
+  "ui_guideLi4": {
+    "message": "Benefits of your own API key: avoid shared-relay daily caps or congestion, send directly to the AI provider without the relay, and unlock model and prompt customization."
+  },
+  "ui_faq1Q": {
+    "message": "Q. Can I reveal hidden posts later?"
+  },
+  "ui_faq1A": {
+    "message": "A. Collapsed and borderline posts fold into one line—click (or press Enter / Space) to reveal them anytime. You can choose full hide or collapse in Basic Settings."
+  },
+  "ui_faq2Q": {
+    "message": "Q. What happens if I reach the shared relay (no API key) limit?"
+  },
+  "ui_faq2A": {
+    "message": "A. It resets automatically at 9:00 AM JST. To keep going without waiting, set your own API key using the guide below."
+  },
+  "ui_faq3Q": {
+    "message": "Q. Are my emails, banking sites, or AI chats sent?"
+  },
+  "ui_faq3A": {
+    "message": "A. Mail, banking, chat, and AI chat sites are excluded by default, and nothing is sent while the extension is turned off."
+  },
+  "ui_apiGuideCap": {
+    "message": "내 API 키를 설정하려면?"
+  },
+  "ui_apiGuideLead": {
+    "message": "When using your own API key, we recommend Google (gemini-decision-2): it offers high accuracy and a generous free tier that easily covers everyday social-media browsing while avoiding shared-relay congestion."
+  },
+  "ui_apiGuideS1": {
+    "message": "Create an API key: open Google AI Studio, sign in with your Google account, click Create API key, and copy the key."
+  },
+  "ui_apiGuideS2": {
+    "message": "Paste and save in the popup: open the itoyomi popup from your toolbar, paste the key into “API key (optional)”, and click Save (the provider is auto-detected, direct requests start automatically, and the input field hides)."
+  },
+  "ui_apiGuideS3": {
+    "message": "Check your daily cap: a default 5,000/day safety cap is set on first save (editable in Basic settings). Free-tier limits are roughly 50–65 requests/min and ~28,000/day (on the free tier, Google may use inputs to improve its services; enabling billing raises limits substantially and excludes inputs from training)."
+  },
+  "ui_apiGuideS4": {
+    "message": "Using Liquid AI or TypeSafe instead: just paste that provider’s API key into “API key (optional)” in the popup and save—it switches automatically (to pick a different model name, change it under Advanced → Model)."
+  },
+  "topic_civic": {
+    "message": "정치・사회 이슈"
+  },
+  "topicRow_civic": {
+    "message": "정치・사회 이슈"
+  },
+  "topic_trauma": {
+    "message": "자해・우울・심각한 트라우마"
+  },
+  "topicRow_trauma": {
+    "message": "자해・우울・심각한 트라우마"
+  },
+  "label_localSpam": {
+    "message": "스팸"
+  },
+  "ui_levelLabel": {
+    "message": "판정 엄격도"
+  },
+  "ui_notAttackDesc": {
+    "message": "이 단어가 포함되었다고 해서 그 단어만으로 숨기지 않도록 다루는 단어(밈・관용구 등)입니다. 문장 전체가 공격적이면 그대로 숨깁니다."
+  },
+  "ui_advExtraCap": {
+    "message": "사이트별 세부 동작"
+  },
+  "ui_flowS3Gate": {
+    "message": "[3-1] 1차 게이트 (최대 8건 묶어서 빠르게 분류)"
+  },
+  "ui_flowS3GatePass": {
+    "message": "명백히 무해"
+  },
+  "ui_flowS3GateEsc": {
+    "message": "판정이 필요한 후보만"
+  },
+  "ui_flowS3GateNext": {
+    "message": "2차 상세 판정으로"
+  },
+  "ui_flowBenignDesc": {
+    "message": "일반 발언・온건한 비평・자학・창작이나 게임 드립"
+  },
+  "p_channelOff": {
+    "message": "이 채널의 게시물은 숨기지 않기 ($1)"
+  },
+  "ui_flowS2Skip": {
+    "message": "제외 계정・채널 게시물 / 간단한 인사말"
+  },
+  "ui_flowS2QuoteNote": {
+    "message": "※X 인용 게시물은 바깥 본문과 인용 상자를 분리해 개별 판정"
+  },
+  "ui_flowS3GateBypass": {
+    "message": "※개인 키 사용 시 YouTube 영상(썸네일 판정)이나 소설・사전 등은 바로 2차로"
+  },
+  "ui_flowYtBaitInline": {
+    "message": "yt_bait (YouTube 어그로 판정・ON 시 통합)"
+  },
+  "ui_flowYtBaitDesc": {
+    "message": "개인 키 사용 시 썸네일(mqdefault) 시각 특징 최우선, 기준(썸네일 있음: 62% / 56% / 50%, 텍스트만: 78% / 70% / 62%) 이상"
+  },
+  "ui_flowS1Note": {
+    "message": "※지원 사이트는 생략. 게시판・SNS 외 일반 페이지는 댓글란만 판정"
   }
 }

@@ -1,11 +1,9 @@
 {
   "extName": {
-    "message": "itoyomi",
-    "description": "Extension name. Keep \"itoyomi\". Max 75 chars."
+    "message": "itoyomi - Hide Hostile Posts"
   },
   "extDesc": {
-    "message": "AI reads intent to hide online attacks, baiting and quarrels (TypeSafe's jev). Developer-paid experiment; may end without notice.",
-    "description": "Store description. Max 132 chars."
+    "message": "itoyomi uses AI to detect & hide posts meant to attack, belittle, or provoke conflict. Works on X, YouTube, Niconico, Reddit & more."
   },
   "pluralLocale": {
     "message": "en",
@@ -351,13 +349,219 @@
     "message": "Disguised attack",
     "description": "Short category name (q5g, rec11)."
   },
+  "cat_q6_attack": {
+    "message": "Hostile",
+    "description": "Category name (q6, rec11)."
+  },
+  "catS_q6_attack": {
+    "message": "Hostile",
+    "description": "Short category name (q6, rec11)."
+  },
+  "cat_q6_manip": {
+    "message": "Manipulative",
+    "description": "Category name (q6, rec11)."
+  },
+  "catS_q6_manip": {
+    "message": "Manipulative",
+    "description": "Short category name (q6, rec11)."
+  },
+  "cat_q6_wrap": {
+    "message": "Disguised attack",
+    "description": "Category name (q6, rec11)."
+  },
+  "catS_q6_wrap": {
+    "message": "Disguised attack",
+    "description": "Short category name (q6, rec11)."
+  },
+  "cat_q6n_attack": {
+    "message": "Hostile",
+    "description": "Category name (q6n, rec11)."
+  },
+  "catS_q6n_attack": {
+    "message": "Hostile",
+    "description": "Short category name (q6n, rec11)."
+  },
+  "cat_q6n_manip": {
+    "message": "Manipulative",
+    "description": "Category name (q6n, rec11)."
+  },
+  "catS_q6n_manip": {
+    "message": "Manipulative",
+    "description": "Short category name (q6n, rec11)."
+  },
+  "cat_q6n_wrap": {
+    "message": "Disguised attack",
+    "description": "Category name (q6n, rec11)."
+  },
+  "catS_q6n_wrap": {
+    "message": "Disguised attack",
+    "description": "Short category name (q6n, rec11)."
+  },
+  "cat_q6n_vp": {
+    "message": "Insults at other viewers",
+    "description": "Category name (q6n, rec11)."
+  },
+  "catS_q6n_vp": {
+    "message": "Insults at other viewers",
+    "description": "Short category name (q6n, rec11)."
+  },
+  "cat_q6l_attack": {
+    "message": "Hostile",
+    "description": "Category name (q6l, rec11)."
+  },
+  "catS_q6l_attack": {
+    "message": "Hostile",
+    "description": "Short category name (q6l, rec11)."
+  },
+  "cat_q6l_manip": {
+    "message": "Manipulative",
+    "description": "Category name (q6l, rec11)."
+  },
+  "catS_q6l_manip": {
+    "message": "Manipulative",
+    "description": "Short category name (q6l, rec11)."
+  },
+  "cat_q6l_wrap": {
+    "message": "Disguised attack",
+    "description": "Category name (q6l, rec11)."
+  },
+  "catS_q6l_wrap": {
+    "message": "Disguised attack",
+    "description": "Short category name (q6l, rec11)."
+  },
+  "cat_q6l_vp": {
+    "message": "Insults at other viewers",
+    "description": "Category name (q6l, rec11)."
+  },
+  "catS_q6l_vp": {
+    "message": "Insults at other viewers",
+    "description": "Short category name (q6l, rec11)."
+  },
+  "cat_q6nj_attack": {
+    "message": "Hostile",
+    "description": "Category name (q6nj, rec11)."
+  },
+  "catS_q6nj_attack": {
+    "message": "Hostile",
+    "description": "Short category name (q6nj, rec11)."
+  },
+  "cat_q6nj_manip": {
+    "message": "Manipulative",
+    "description": "Category name (q6nj, rec11)."
+  },
+  "catS_q6nj_manip": {
+    "message": "Manipulative",
+    "description": "Short category name (q6nj, rec11)."
+  },
+  "cat_q6nj_wrap": {
+    "message": "Disguised attack",
+    "description": "Category name (q6nj, rec11)."
+  },
+  "catS_q6nj_wrap": {
+    "message": "Disguised attack",
+    "description": "Short category name (q6nj, rec11)."
+  },
+  "cat_q6lj_attack": {
+    "message": "Hostile",
+    "description": "Category name (q6lj, rec11)."
+  },
+  "catS_q6lj_attack": {
+    "message": "Hostile",
+    "description": "Short category name (q6lj, rec11)."
+  },
+  "cat_q6lj_manip": {
+    "message": "Manipulative",
+    "description": "Category name (q6lj, rec11)."
+  },
+  "catS_q6lj_manip": {
+    "message": "Manipulative",
+    "description": "Short category name (q6lj, rec11)."
+  },
+  "cat_q6lj_wrap": {
+    "message": "Disguised attack",
+    "description": "Category name (q6lj, rec11)."
+  },
+  "catS_q6lj_wrap": {
+    "message": "Disguised attack",
+    "description": "Short category name (q6lj, rec11)."
+  },
+  "cat_q6f_attack": {
+    "message": "Hostile",
+    "description": "Category name (q6f, rec11)."
+  },
+  "catS_q6f_attack": {
+    "message": "Hostile",
+    "description": "Short category name (q6f, rec11)."
+  },
+  "cat_q6f_manip": {
+    "message": "Manipulative",
+    "description": "Category name (q6f, rec11)."
+  },
+  "catS_q6f_manip": {
+    "message": "Manipulative",
+    "description": "Short category name (q6f, rec11)."
+  },
+  "cat_q6f_wrap": {
+    "message": "Disguised attack",
+    "description": "Category name (q6f, rec11)."
+  },
+  "catS_q6f_wrap": {
+    "message": "Disguised attack",
+    "description": "Short category name (q6f, rec11)."
+  },
+  "cat_q6r_attack": {
+    "message": "Hostile",
+    "description": "Category name (q6r, rec11)."
+  },
+  "catS_q6r_attack": {
+    "message": "Hostile",
+    "description": "Short category name (q6r, rec11)."
+  },
+  "cat_q6r_manip": {
+    "message": "Manipulative",
+    "description": "Category name (q6r, rec11)."
+  },
+  "catS_q6r_manip": {
+    "message": "Manipulative",
+    "description": "Short category name (q6r, rec11)."
+  },
+  "cat_q6r_wrap": {
+    "message": "Disguised attack",
+    "description": "Category name (q6r, rec11)."
+  },
+  "catS_q6r_wrap": {
+    "message": "Disguised attack",
+    "description": "Short category name (q6r, rec11)."
+  },
+  "cat_q6g_attack": {
+    "message": "Hostile",
+    "description": "Category name (q6g, rec11)."
+  },
+  "catS_q6g_attack": {
+    "message": "Hostile",
+    "description": "Short category name (q6g, rec11)."
+  },
+  "cat_q6g_manip": {
+    "message": "Manipulative",
+    "description": "Category name (q6g, rec11)."
+  },
+  "catS_q6g_manip": {
+    "message": "Manipulative",
+    "description": "Short category name (q6g, rec11)."
+  },
+  "cat_q6g_wrap": {
+    "message": "Disguised attack",
+    "description": "Category name (q6g, rec11)."
+  },
+  "catS_q6g_wrap": {
+    "message": "Disguised attack",
+    "description": "Short category name (q6g, rec11)."
+  },
   "topic_celeb": {
-    "message": "Negative celebrity talk",
-    "description": "Short topic name (celeb) used in scores and hidden labels."
+    "message": "Celebrity & streamer gossip"
   },
   "topicRow_celeb": {
-    "message": "Negative posts about entertainers and celebrities",
-    "description": "Topic row title (celeb) in the popup list."
+    "message": "Celebrity & streamer gossip"
   },
   "topic_politics": {
     "message": "Political talk",
@@ -376,20 +580,16 @@
     "description": "Topic row title (social) in the popup list."
   },
   "topic_conspiracy": {
-    "message": "Conspiracy theories",
-    "description": "Short topic name (conspiracy) used in scores and hidden labels."
+    "message": "Conspiracy theories & medical pseudoscience"
   },
   "topicRow_conspiracy": {
-    "message": "Conspiracy theories",
-    "description": "Topic row title (conspiracy) in the popup list."
+    "message": "Conspiracy theories & medical pseudoscience"
   },
   "topic_lewd": {
-    "message": "Dirty jokes",
-    "description": "Short topic name (lewd) used in scores and hidden labels."
+    "message": "Sexual jokes & explicit remarks"
   },
   "topicRow_lewd": {
-    "message": "Dirty jokes",
-    "description": "Topic row title (lewd) in the popup list."
+    "message": "Sexual jokes & explicit remarks"
   },
   "topic_lump": {
     "message": "Putting down groups of people",
@@ -434,8 +634,20 @@
     "description": "$1 = name of the excluded-sites list (nameExclude)."
   },
   "state_unlisted": {
-    "message": "Not running: this site is not in \"$1\" (applying to all pages is off)",
+    "message": "Not running because this is not a supported site (add it to \"$1\" to enable)",
     "description": "$1 = name of the sites list (nameSites)."
+  },
+  "state_nocomment": {
+    "message": "No comment section found on this page, so the article text is not sent for checking (only the title and first few lines were sent to tell the page type)",
+    "description": "Popup state (P-1 fix): not a supported site and not a forum/SNS page, and no comment section was found. The article text is not sent for checking; only the URL, title and first lines were sent once to tell the page type."
+  },
+  "state_nocommentinc": {
+    "message": "No comment section found on this page, so nothing is sent (article text is not checked)",
+    "description": "Popup state (P-1 fix) in an incognito window: no comment section was found and the page type is not asked, so nothing is sent."
+  },
+  "state_ptfail": {
+    "message": "Couldn't check the page type, so only comment-section text is checked (no comment section found yet; will check again later)",
+    "description": "Popup state (P-1 review fix): the page-type request failed or timed out, so only text inside comment sections would be checked; no comment section was found yet. It will be retried later."
   },
   "state_private": {
     "message": "This site's name looks like a bank or login page, so it is not picked up automatically (add it to \"$1\" to run here)",
@@ -443,6 +655,9 @@
   },
   "state_login": {
     "message": "Paused because a password field is visible"
+  },
+  "state_secret": {
+    "message": "This looks like a settings or security page, so it is not picked up automatically"
   },
   "state_edit": {
     "message": "Paused because this page is editable"
@@ -462,19 +677,19 @@
     "description": "Name of the list of sites where the extension never runs."
   },
   "label_mute": {
-    "message": "Click to show — hidden: contains a muted word",
+    "message": "itoyomi hid this (click to show) — Muted word",
     "description": "Label on a hidden post. Shown on one line and cut at the end, so put \"click to show\" early in languages other than Japanese."
   },
   "label_jev": {
-    "message": "Click to show — hidden as conflict ($1 $2%)",
+    "message": "itoyomi hid this (click to show) — $1 $2%",
     "description": "$1 = category name, $2 = percent number. Same line-cut note as label_mute."
   },
   "label_topicHide": {
-    "message": "Click to show — hidden by topic ($1)",
+    "message": "itoyomi hid this (click to show) — Topic: $1",
     "description": "$1 = short topic name."
   },
   "label_topicStrict": {
-    "message": "Click to show — hidden: $1 · $2 $3%",
+    "message": "itoyomi hid this (click to show) — $1 · $2 $3%",
     "description": "$1 = short topic name, $2 = category name, $3 = percent number."
   },
   "why_topicHide": {
@@ -506,15 +721,25 @@
     "description": "$1 = daily limit (number of requests)."
   },
   "err_dayCapFree_one": {
-    "message": "Reached this extension's free-tier limit ($1 request). It resets at $2",
-    "description": "$1 = limit, $2 = local time when the free tier resets."
+    "message": "Reached today's shared-relay limit ($1 check). Resets tomorrow (or set your own API key to continue)"
   },
   "err_dayCapFree_other": {
-    "message": "Reached this extension's free-tier limit ($1 requests). It resets at $2",
-    "description": "$1 = limit, $2 = local time when the free tier resets."
+    "message": "Reached today's shared-relay limit ($1 checks). Resets tomorrow (or set your own API key to continue)"
   },
   "err_paused": {
     "message": "Paused"
+  },
+  "err_keyWait": {
+    "message": "Paused because the key storage can't be read (it resumes once it can)"
+  },
+  "err_keyLost": {
+    "message": "Could not read your saved API key. Please enter it again (clear it to switch back to the shared relay)"
+  },
+  "p_keySaveFailed": {
+    "message": "The key could not be saved (the previous key is still in use). Please save it again"
+  },
+  "p_keyPending": {
+    "message": "The key storage can't be read right now. This key will be written as soon as it can"
   },
   "err_queueFull": {
     "message": "The queue is full"
@@ -523,10 +748,10 @@
     "message": "Reached the limit for chat and scrolling comments"
   },
   "err_timeout": {
-    "message": "jev did not respond in time"
+    "message": "The AI server timed out"
   },
   "err_network": {
-    "message": "Could not connect to jev"
+    "message": "Could not reach the AI server (network error)"
   },
   "err_stale": {
     "message": "This request was made before the settings changed"
@@ -540,8 +765,7 @@
     "description": "$1 = the error sentence."
   },
   "err_http": {
-    "message": "jev returned an error (HTTP $1)",
-    "description": "$1 = HTTP status code."
+    "message": "The AI server returned an error (HTTP $1)"
   },
   "err_key": {
     "message": "The API key was rejected (HTTP $1)",
@@ -554,12 +778,10 @@
     "message": "The text was too long to check"
   },
   "err_reject5min": {
-    "message": "jev won't accept the request (HTTP $1) $2. Resting for 5 minutes",
-    "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
+    "message": "The AI server repeatedly rejected requests (HTTP $1: $2). Pausing for 5 minutes"
   },
   "err_reject": {
-    "message": "jev won't accept the request (HTTP $1) $2",
-    "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
+    "message": "The AI server rejected the request (HTTP $1: $2)"
   },
   "err_streak5min": {
     "message": "$1. This kept happening, so resting for 5 minutes",
@@ -583,18 +805,16 @@
     "description": "$1 = field name (untranslated)."
   },
   "relay_ended": {
-    "message": "The free tier has ended. You can keep using itoyomi by setting your own TypeSafe API key. Nothing is being hidden right now"
+    "message": "The shared relay has ended. To keep using itoyomi, set your own API key."
   },
   "relay_unavailable": {
-    "message": "The free tier is unavailable right now. You can use itoyomi by setting your own TypeSafe API key. Nothing is being hidden right now"
+    "message": "The shared relay is currently unavailable. Please wait or set your own API key."
   },
   "relay_userLimit": {
-    "message": "You've used up today's free tier. It resets at $1 (or set your own TypeSafe API key to keep going)",
-    "description": "$1 = local time when the free tier resets."
+    "message": "You reached today's shared-relay limit. It resets tomorrow (or set your own API key to continue now)."
   },
   "relay_ipLimit": {
-    "message": "Free-tier use from this connection has hit its limit. It resets at $1 (or set your own TypeSafe API key to keep going)",
-    "description": "$1 = local time when the free tier resets."
+    "message": "This network reached today's shared-relay limit. It resets tomorrow (or set your own API key to continue now)."
   },
   "relay_forbidden": {
     "message": "The relay refused the request (it was not recognized as coming from the extension)"
@@ -603,11 +823,10 @@
     "message": "The relay did not accept this text"
   },
   "relay_unreachable": {
-    "message": "The relay could not connect to jev"
+    "message": "The relay could not reach the AI server. Please try again later."
   },
   "relay_upstream": {
-    "message": "jev is busy or returned an error (HTTP $1)",
-    "description": "$1 = HTTP status code."
+    "message": "The AI server returned a temporary error. Please try again later."
   },
   "relay_other": {
     "message": "The relay returned an error (HTTP $1)",
@@ -624,7 +843,7 @@
     "message": "itoyomi sends the text shown on the page you are viewing (including parts just above and below the screen that you can't see yet) to an outside service, to check it for attacks, baiting and quarrels. It also sends the page URL (without the part after # and tracking parameters), the page title and the first 6 texts once per page, to tell what kind of page it is (a forum, fiction, a dictionary, etc.)."
   },
   "p_consentLi1": {
-    "message": "Recipient: TypeSafe (an AI company), which does the checking. On the free tier, text goes through a relay server so the developer can pay the fees (if you enter your own API key, it goes straight to TypeSafe)."
+    "message": "Without an API key, text is sent to Liquid AI via the creator's shared relay; with your own API key, it goes directly to your chosen provider (Google / Liquid AI / TypeSafe)."
   },
   "p_consentLi2": {
     "message": "It is used only for checking. The relay is built not to store or log what is sent. Words in \"Words not to count as attacks\" are sent only when the text contains them"
@@ -633,11 +852,10 @@
     "message": "Email, banking, AI chat and similar sites are excluded by default (you can add them in settings)"
   },
   "p_consentLi4": {
-    "message": "The free tier has a daily limit per person (roughly 3,000–4,000 requests; with topics on, each text uses 2, and each page uses 1 for its page type) and an overall daily limit; when reached, it stops for the day",
-    "description": "Consent screen: limits of the free tier (3.2.0). The count is a rough estimate."
+    "message": "The shared relay (no API key) has daily per-user and overall limits; once reached, checks pause until the next reset."
   },
   "p_consentNote": {
-    "message": "Please note: the source code is public, but with the current setup there is no way for you to verify that the relay actually runs the published code. The extension's code, on the other hand, runs in your own browser, so you can compare it with the published code. That code also shows that no text at all is sent while the extension is off. If the relay worries you, turn the extension off or set your own TypeSafe API key (then the relay is not used)."
+    "message": "Set your own API key (Google / Liquid AI / TypeSafe) to send directly without the shared relay."
   },
   "p_agree": {
     "message": "Agree and start"
@@ -648,6 +866,14 @@
   },
   "p_consentFoot": {
     "message": "No text is sent at all until you agree."
+  },
+  "p_siteAdd": {
+    "message": "Run on this site too",
+    "description": "Popup button on a site where itoyomi is not running (not a supported site and not in Sites to use). Adds the site to Sites to use."
+  },
+  "p_siteRemove": {
+    "message": "Remove $1 from Sites to run on",
+    "description": "$1 = host. Popup button on a site the user added to Sites to use. Removes it."
   },
   "p_siteOff": {
     "message": "Don't run on $1",
@@ -661,11 +887,10 @@
     "message": "Today"
   },
   "p_keyCap": {
-    "message": "TypeSafe API key (optional)"
+    "message": "API key (optional)"
   },
   "p_keyPh": {
-    "message": "Not set (using the free tier)",
-    "description": "Placeholder of the API key field."
+    "message": "Not set (using shared relay)"
   },
   "p_save": {
     "message": "Save"
@@ -693,7 +918,7 @@
     "message": "Fold into one line (click to open)"
   },
   "p_modeRemove": {
-    "message": "Remove without a trace"
+    "message": "Remove without a trace (borderline ones fold into one line)"
   },
   "p_badge": {
     "message": "Show the hidden count on the icon"
@@ -768,8 +993,7 @@
     "description": "Section name \"Try a text\". Other texts refer to it by this name."
   },
   "p_testPh": {
-    "message": "Paste a post's text to see jev's scores (the cache is not used)",
-    "description": "Placeholder of the test text area."
+    "message": "Enter text here to test how the AI server scores it"
   },
   "p_testBtn": {
     "message": "Check"
@@ -779,7 +1003,7 @@
     "description": "Link to the privacy page."
   },
   "p_unofficial": {
-    "message": " · An unofficial extension, not affiliated with TypeSafe.",
+    "message": " · An unofficial extension, not affiliated with Liquid AI.",
     "description": "Text right after the privacy link (keep the leading separator)."
   },
   "p_clearCache": {
@@ -825,19 +1049,19 @@
     "description": "$1 = topicMode_hide, $2 = topicMode_strict, $3 = three category names joined, $4 = percent number."
   },
   "p_softAgain_one": {
-    "message": "(A temporary rest. Will check again in about $1 minute. Nothing is hidden meanwhile)",
+    "message": " (A temporary rest. Will check again in about $1 minute. Nothing is hidden meanwhile)",
     "description": "$1 = minutes."
   },
   "p_softAgain_other": {
-    "message": "(A temporary rest. Will check again in about $1 minutes. Nothing is hidden meanwhile)",
+    "message": " (A temporary rest. Will check again in about $1 minutes. Nothing is hidden meanwhile)",
     "description": "$1 = minutes."
   },
   "p_again_one": {
-    "message": "(Will check again in about $1 minute)",
+    "message": " (Will check again in about $1 minute)",
     "description": "$1 = minutes."
   },
   "p_again_other": {
-    "message": "(Will check again in about $1 minutes)",
+    "message": " (Will check again in about $1 minutes)",
     "description": "$1 = minutes."
   },
   "p_resting": {
@@ -846,6 +1070,18 @@
   },
   "p_loading": {
     "message": "This page is still loading…"
+  },
+  "p_hereHid_one": {
+    "message": "$1 post hidden on this page",
+    "description": "$1 = number of posts hidden on this page since it loaded (same as the icon tooltip; duplicates count once). Shown under the popup status line only while itoyomi is active on the page."
+  },
+  "p_hereHid_other": {
+    "message": "$1 posts hidden on this page",
+    "description": "Plural form of p_hereHid_one."
+  },
+  "p_hereHidNone": {
+    "message": "Nothing hidden on this page yet",
+    "description": "Shown under the popup status line while itoyomi is active on the page and nothing has been hidden yet."
   },
   "p_hereCount_one": {
     "message": "Since this page loaded: $1 text checked · $2 hidden (duplicates count once)",
@@ -856,12 +1092,10 @@
     "description": "$1 = texts checked, $2 = texts hidden. Plural form is chosen by $1."
   },
   "p_stats_one": {
-    "message": "$1 post hidden (today's total, including those hidden by topic or muted words) · requests to jev: $2 · input tokens: $3 (about $4) · cached: $5",
-    "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
+    "message": "Today: $1 AI check"
   },
   "p_stats_other": {
-    "message": "$1 posts hidden (today's total, including those hidden by topic or muted words) · requests to jev: $2 · input tokens: $3 (about $4) · cached: $5",
-    "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
+    "message": "Today: $1 AI checks"
   },
   "p_restHours_one": {
     "message": "about $1 hour",
@@ -908,20 +1142,20 @@
     "description": "$1 = percent. Keep the leading separator."
   },
   "p_routeKey": {
-    "message": "Current mode: your own API key (sent straight to TypeSafe, not through the relay)"
+    "message": "Current mode: your own API key (sent straight to Liquid AI, not through the relay)"
   },
   "p_keySaved": {
-    "message": "Key saved (only in this extension's storage on this device). Checks are sent straight to TypeSafe, not through the relay."
+    "message": "Key saved (only in this extension's storage on this device). Checks are sent straight to Liquid AI, not through the relay."
   },
   "p_keyNone": {
-    "message": "The key is optional. If you enter one, texts go straight to TypeSafe instead of through the free-tier relay (you pay the fees)."
+    "message": "The key is optional. If you enter one, texts go straight to Liquid AI instead of through the free-tier relay (you pay the fees)."
   },
   "p_modelTitle": {
     "message": "On the free tier, the relay chooses the model",
     "description": "Tooltip on the disabled model field."
   },
   "p_testOff": {
-    "message": "Nothing is checked while it's off (turn on \"$1\" at the top right)",
+    "message": "Nothing is checked while it's off (turn on \"$1\" in the popup)",
     "description": "$1 = p_enabled."
   },
   "p_testMute": {
@@ -943,6 +1177,10 @@
   },
   "p_testKeep": {
     "message": "Don't hide"
+  },
+  "p_testFold": {
+    "message": "$1 (borderline, so it's folded into one line even when hiding completely)",
+    "description": "$1 = the hide verdict (p_testHide / p_testHideWhy). Shown in Try a text when the post is borderline and would be folded into one line even with Hide completely."
   },
   "p_testHideWhy": {
     "message": "Hide ($1)",
@@ -968,8 +1206,7 @@
     "description": "Shown on the consent screen to people who agreed to an earlier version of the explanation (3.1.0 or earlier)."
   },
   "relay_totalLimit": {
-    "message": "The free tier has reached its overall limit for today, so it is paused for everyone. It resets at $1 (or set your own TypeSafe API key to keep going)",
-    "description": "The free tier (relay) reached its overall daily limit. $1 = local time when it resets."
+    "message": "Today's overall shared-relay limit was reached. It resets tomorrow (or set your own API key to continue now)."
   },
   "ui_consentCap": {
     "message": "Before you start"
@@ -978,10 +1215,10 @@
     "message": "The notice has been updated. Please review and agree to continue."
   },
   "ui_consentLead": {
-    "message": "To detect and hide hostile text, itoyomi sends visible text and page URLs to TypeSafe AI for classification."
+    "message": "To detect and hide hostile text, itoyomi sends visible text and page URLs to Liquid AI for classification."
   },
   "ui_consentLi1": {
-    "message": "Used only for classification (no storage or logs on relay)"
+    "message": "Without an API key, requests go via the creator's shared relay with a random ID (no storage or logs on the relay)"
   },
   "ui_consentLi2": {
     "message": "Email, banking, and AI chats are excluded by default"
@@ -996,13 +1233,13 @@
     "message": "itoyomi Privacy"
   },
   "ui_linkTypesafeHome": {
-    "message": "TypeSafe Site"
+    "message": "Google AI Studio"
   },
   "ui_linkTypesafePrivacy": {
-    "message": "TypeSafe Privacy"
+    "message": "Liquid AI Privacy"
   },
   "ui_levelLoose": {
-    "message": "Loose"
+    "message": "Relaxed"
   },
   "ui_levelStd": {
     "message": "Standard"
@@ -1011,16 +1248,16 @@
     "message": "Strict"
   },
   "ui_apiKeyCap": {
-    "message": "TypeSafe API Key (Optional)"
+    "message": "API key (optional)"
   },
   "ui_save": {
     "message": "Save"
   },
   "ui_keySet": {
-    "message": "Configured (direct to TypeSafe)"
+    "message": "Configured (direct to Liquid AI)"
   },
   "ui_keyUnset": {
-    "message": "Not set (using free tier)"
+    "message": "Not set (using shared relay)"
   },
   "ui_settingsBtn": {
     "message": "Settings ▶"
@@ -1071,10 +1308,10 @@
     "message": "Cache $1"
   },
   "ui_routeDirect": {
-    "message": "Route: Your TypeSafe API key (direct)"
+    "message": "Route: Your own API key (direct)"
   },
   "ui_routeRelay": {
-    "message": "Route: Free tier (relay server)"
+    "message": "Route: Shared relay (no API key)"
   },
   "ui_statsErr": {
     "message": "Could not load usage stats"
@@ -1098,13 +1335,13 @@
     "message": "Hide style"
   },
   "ui_modeRemove": {
-    "message": "Hide completely"
+    "message": "Hide completely (including replies; fold borderline)"
   },
   "ui_modeCollapse": {
-    "message": "Collapse"
+    "message": "Collapse all to one line"
   },
   "ui_nicoDanmaku": {
-    "message": "Niconico video comments"
+    "message": "Also filter Niconico scrolling comments"
   },
   "ui_joke": {
     "message": "Allow jokes more easily"
@@ -1113,10 +1350,10 @@
     "message": "Active Sites"
   },
   "ui_applyAll": {
-    "message": "Run on all sites except excluded ones"
+    "message": "All pages except excluded sites"
   },
   "ui_applySites": {
-    "message": "Run only on specified sites"
+    "message": "Only supported sites and sites you add (recommended)"
   },
   "ui_excludeDesc": {
     "message": "Enter a URL or domain where itoyomi should NOT run, then press Enter."
@@ -1128,7 +1365,7 @@
     "message": "Default excluded sites ($1: email, banking, AI chats, etc.)"
   },
   "ui_sitesDesc": {
-    "message": "Enter a URL or domain where itoyomi SHOULD run, then press Enter."
+    "message": "Besides supported sites (X, YouTube, Niconico, 5ch, etc.), enter a URL or domain to use itoyomi on and press Enter. On added sites and in all-pages mode, only comment sections are checked on non-forum pages."
   },
   "ui_sitesPh": {
     "message": "e.g. x.com or https://example.com/..."
@@ -1161,13 +1398,13 @@
     "message": "Check"
   },
   "ui_advNoticeTitle": {
-    "message": "Customize Model & jev Questions"
+    "message": "Customize model & AI prompts"
   },
   "ui_advNoticeDesc": {
-    "message": "Edit the model name and all questions sent to jev."
+    "message": "Edit the model name and all questions sent to the classification AI."
   },
   "ui_advNoticeNote": {
-    "message": "* Requires your own TypeSafe API key set in the popup (the free tier uses fixed model & questions)."
+    "message": "Requires your own API key in the popup. The shared relay (no API key) uses fixed models and prompts."
   },
   "ui_modelCap": {
     "message": "Model"
@@ -1176,7 +1413,7 @@
     "message": "Reset"
   },
   "ui_modelEmpty": {
-    "message": "Enter a model name (e.g. jev-latest)"
+    "message": "Enter a model name (e.g. d1.3-ultra)"
   },
   "ui_modelSaved": {
     "message": "Saved ($1)"
@@ -1188,7 +1425,7 @@
     "message": "Base Questions (attack, manipulation, veiled attack, etc.)"
   },
   "ui_qGroupTopics": {
-    "message": "Topic Questions (7)"
+    "message": "Topic filter questions (5)"
   },
   "ui_qGroupPages": {
     "message": "Page Type Questions (5)"
@@ -1248,7 +1485,7 @@
     "message": "Data Handling"
   },
   "ui_aboutLead": {
-    "message": "To detect and hide hostile text, visible page text and URLs are sent to TypeSafe AI for classification."
+    "message": "Sends page text to AI for classification (without an API key it goes to Liquid AI via the shared relay; with your own API key it goes directly to your chosen AI provider)."
   },
   "ui_aboutLi1": {
     "message": "Used only for classification (relay does not store or log data)"
@@ -1260,16 +1497,16 @@
     "message": "Nothing is sent while the extension is turned off"
   },
   "ui_aboutLi4": {
-    "message": "With your own TypeSafe API key, requests go directly to TypeSafe without the relay"
+    "message": "With your own API key (Google / Liquid AI / TypeSafe), requests go directly to the AI provider without the relay"
   },
   "ui_linkItoyomiPrivacyFull": {
     "message": "itoyomi Privacy Policy"
   },
   "ui_linkTypesafeHomeFull": {
-    "message": "TypeSafe Official Site"
+    "message": "Liquid AI Official Site"
   },
   "ui_linkTypesafePrivacyFull": {
-    "message": "TypeSafe Privacy Policy"
+    "message": "Liquid AI Privacy Policy"
   },
   "ui_feedbackLink": {
     "message": "Bug Report & Feedback"
@@ -1284,28 +1521,28 @@
     "message": "[0] Open Page"
   },
   "ui_flowS0Cond": {
-    "message": "Off / Excluded site / URL-only"
+    "message": "Off / Excluded site or channel / Non-target site"
   },
   "ui_flowS0Pass": {
     "message": "Stop without sending"
   },
   "ui_flowS1": {
-    "message": "[1] Detect Page Type"
+    "message": "[1] Detect page type (generic pages only)"
   },
   "ui_flowS1Send": {
-    "message": "Sent: URL, title, first 6 texts"
+    "message": "Sent: URL (origin + path), title, first 6 sentences"
   },
   "ui_flowQPrefix": {
     "message": "Questions:"
   },
   "ui_flowS1Res": {
-    "message": "Result: Select context (normal / fiction / wiki / reference)"
+    "message": "Choose context (Forum / Fiction / Wiki / Dictionary / News) from URL, title, and opening text"
   },
   "ui_flowS2": {
-    "message": "[2] Extract Nearby Text"
+    "message": "[2] Extract nearby text (local pre-sort)"
   },
   "ui_flowS2Mute": {
-    "message": "Matches muted word"
+    "message": "Muted words / Obvious spam / YouTube clickbait titles (when ON)"
   },
   "ui_flowS2MuteAct": {
     "message": "Hide without sending to AI"
@@ -1314,13 +1551,13 @@
     "message": "Matches non-attack word"
   },
   "ui_flowS2NotAtkAct": {
-    "message": "Attach exception note to prompt"
+    "message": "Add a note not to hide solely for that word"
   },
   "ui_flowS3": {
-    "message": "[3] Evaluate Base Questions"
+    "message": "[3-2] Stage-2 Detailed Judgment (all in 1 request)"
   },
   "ui_flowQAtk": {
-    "message": "Attack"
+    "message": "Hostile"
   },
   "ui_flowQManip": {
     "message": "Manipulative"
@@ -1331,11 +1568,20 @@
   "ui_flowQVp": {
     "message": "Viewer abuse"
   },
+  "ui_flowOverThUp": {
+    "message": "Over threshold +20% (max 90%)"
+  },
+  "ui_flowHeadNote": {
+    "message": "Headings, fiction, and dictionaries use gentler thresholds (topic filters skip fiction/dictionaries)."
+  },
+  "ui_flowEdgeNote": {
+    "message": "Even in Hide mode, borderline posts and parent comments with replies collapse to one line."
+  },
   "ui_flowOverTh": {
-    "message": "Over threshold"
+    "message": "If above your chosen sensitivity"
   },
   "ui_flowWrapCond": {
-    "message": ">= 80% & related >= 10%"
+    "message": "3-axis synergy composite reaches floor"
   },
   "ui_flowVpNote": {
     "message": "*Video/live chat only"
@@ -1356,7 +1602,7 @@
     "message": "(*Excluded on reference/fiction)"
   },
   "ui_flowS4Hit": {
-    "message": "Matched (>= 60%)"
+    "message": "Enabled items are checked together (with thumbnails on personal key); if matched"
   },
   "ui_flowHideNeed": {
     "message": "Hide as needed"
@@ -1366,5 +1612,274 @@
   },
   "ui_flowShow": {
     "message": "Show as is"
+  },
+  "ui_levelAria": {
+    "message": "Strictness"
+  },
+  "ui_usageMeterAria": {
+    "message": "Usage meter"
+  },
+  "pageLabel_reference": {
+    "message": "Dictionary / encyclopedia"
+  },
+  "pageLabel_fiction": {
+    "message": "Fiction / creative writing"
+  },
+  "pageLabel_fandom": {
+    "message": "Game / anime wiki"
+  },
+  "pageLabel_discussion": {
+    "message": "Forum / social media"
+  },
+  "pageLabel_news": {
+    "message": "News"
+  },
+  "ui_qDropped": {
+    "message": "Some questions can't be saved (outlined cards): the ID (A–Z, a–z, 0–9 and _) is empty or duplicated, or the question text is empty. Fix or delete them."
+  },
+  "p_reloadHint": {
+    "message": "Not running on this page yet. If this tab was open before itoyomi was installed, reloading it may help"
+  },
+  "ui_consentDetails": {
+    "message": "More details",
+    "description": "v3.3.0"
+  },
+  "p_scopeNotice": {
+    "message": "Starting in 3.3.0, itoyomi runs only on supported sites and sites you add. Use \"Run on this site too\" below or Settings to change this.",
+    "description": "v3.3.0"
+  },
+  "ui_close": {
+    "message": "Close",
+    "description": "v3.3.0"
+  },
+  "state_extcomment": {
+    "message": "Comments are inside a third-party embed frame and cannot be checked",
+    "description": "v3.3.0"
+  },
+  "state_local": {
+    "message": "Not running automatically on a local page (localhost / IP address)",
+    "description": "v3.3.0"
+  },
+  "ui_excludeReset": {
+    "message": "Restore default excluded sites",
+    "description": "v3.3.0"
+  },
+  "ui_confirmDelDefaultExclude": {
+    "message": "Remove default excluded site \"$1\"? (Excluded by default for privacy)",
+    "description": "v3.3.0"
+  },
+  "ui_needConsentBanner": {
+    "message": "You have not agreed to the data notice yet. Agree below to start checking text.",
+    "description": "v3.3.0"
+  },
+  "ui_modelInvalid": {
+    "message": "Model name cannot contain spaces or control characters (e.g. d1.3-ultra)",
+    "description": "v3.3.0"
+  },
+  "ui_versionLabel": {
+    "message": "Version",
+    "description": "v3.3.0"
+  },
+  "ui_sourceCode": {
+    "message": "Source code (GitHub)",
+    "description": "v3.3.0"
+  },
+  "ui_modeRemoveKeep": {
+    "message": "Hide (collapse borderline posts & parents with replies)"
+  },
+  "ui_clear": {
+    "message": "Clear",
+    "description": "v3.3.0"
+  },
+  "ui_keyNote": {
+    "message": "Recommended: Google AI Studio free tier (gemini-decision-2). Liquid AI and TypeSafe keys can also be pasted directly."
+  },
+  "ui_ytClickbait": {
+    "message": "Hide clickbait YouTube video titles",
+    "description": "v3.3.0 ytClickbait"
+  },
+  "label_clickbait": {
+    "message": "itoyomi hid this (click to show) — Clickbait title",
+    "description": "v3.3.0 ytClickbait"
+  },
+  "ui_ytCbStrict": {
+    "message": "Hide strictly",
+    "description": "v3.3.0 ytClickbait 3-step"
+  },
+  "ui_ytCbNormal": {
+    "message": "Hide moderately",
+    "description": "v3.3.0 ytClickbait 3-step"
+  },
+  "ui_ytCbOff": {
+    "message": "Off",
+    "description": "v3.3.0 ytClickbait 3-step"
+  },
+  "p_accountOff": {
+    "message": "Disable on $1"
+  },
+  "ui_popupNotAttackCap": {
+    "message": "Add non-hostile word"
+  },
+  "ui_popupNotAttackPh": {
+    "message": "Enter word to add"
+  },
+  "ui_add": {
+    "message": "Add"
+  },
+  "ui_change": {
+    "message": "Change"
+  },
+  "ui_notAttackInvalid": {
+    "message": "Up to 30 chars, no quotes or line breaks"
+  },
+  "ui_notAttackExists": {
+    "message": "\"$1\" is already added"
+  },
+  "ui_notAttackAdded": {
+    "message": "Added \"$1\""
+  },
+  "ui_excludeAccountsCap": {
+    "message": "Excluded accounts"
+  },
+  "ui_excludeAccountsDesc": {
+    "message": "Add from the popup on X, Bluesky, YouTube, etc. profile pages (e.g. x.com/@handle)."
+  },
+  "ui_none": {
+    "message": "None"
+  },
+  "ui_flowS2Allow": {
+    "message": "Allowed words (when no muted word matches)"
+  },
+  "ui_flowS2AllowAct": {
+    "message": "Show without calling AI"
+  },
+  "ui_flowTopicsInline": {
+    "message": "Topic filters / YouTube clickbait"
+  },
+  "ui_savedToast": {
+    "message": "Saved"
+  },
+  "ui_providerDesc": {
+    "message": "Pick an AI provider to apply its default model (enter the matching provider API key in the popup)."
+  },
+  "ui_openGuide": {
+    "message": "How to use ▶︎"
+  },
+  "ui_keySetProvider": {
+    "message": "Configured (direct to $1)"
+  },
+  "ui_guideCap": {
+    "message": "How to Use"
+  },
+  "ui_guideLead": {
+    "message": "itoyomi is a browser extension that hides hostile posts on social media and comment sections."
+  },
+  "ui_guideLi1": {
+    "message": "Supported sites: YouTube, X, Bluesky, Reddit, and more. You can add or exclude sites in Basic Settings."
+  },
+  "ui_guideLi2": {
+    "message": "How it works: AI reads and evaluates page text. Uncheck \"Enabled\" in the extension popup to stop reading immediately."
+  },
+  "ui_guideLi3": {
+    "message": "What it hides: hostile or manipulative posts, spam, YouTube clickbait titles, and more. Fine-tune everything in Basic Settings."
+  },
+  "ui_guideLi4": {
+    "message": "Benefits of your own API key: avoid shared-relay daily caps or congestion, send directly to the AI provider without the relay, and unlock model and prompt customization."
+  },
+  "ui_faq1Q": {
+    "message": "Q. Can I reveal hidden posts later?"
+  },
+  "ui_faq1A": {
+    "message": "A. Collapsed and borderline posts fold into one line—click (or press Enter / Space) to reveal them anytime. You can choose full hide or collapse in Basic Settings."
+  },
+  "ui_faq2Q": {
+    "message": "Q. What happens if I reach the shared relay (no API key) limit?"
+  },
+  "ui_faq2A": {
+    "message": "A. It resets automatically at 9:00 AM JST. To keep going without waiting, set your own API key using the guide below."
+  },
+  "ui_faq3Q": {
+    "message": "Q. Are my emails, banking sites, or AI chats sent?"
+  },
+  "ui_faq3A": {
+    "message": "A. Mail, banking, chat, and AI chat sites are excluded by default, and nothing is sent while the extension is turned off."
+  },
+  "ui_apiGuideCap": {
+    "message": "How to Set Your Own API Key"
+  },
+  "ui_apiGuideLead": {
+    "message": "When using your own API key, we recommend Google (gemini-decision-2): it offers high accuracy and a generous free tier that easily covers everyday social-media browsing while avoiding shared-relay congestion."
+  },
+  "ui_apiGuideS1": {
+    "message": "Create an API key: open Google AI Studio, sign in with your Google account, click Create API key, and copy the key."
+  },
+  "ui_apiGuideS2": {
+    "message": "Paste and save in the popup: open the itoyomi popup from your toolbar, paste the key into “API key (optional)”, and click Save (the provider is auto-detected, direct requests start automatically, and the input field hides)."
+  },
+  "ui_apiGuideS3": {
+    "message": "Check your daily cap: a default 5,000/day safety cap is set on first save (editable in Basic settings). Free-tier limits are roughly 50–65 requests/min and ~28,000/day (on the free tier, Google may use inputs to improve its services; enabling billing raises limits substantially and excludes inputs from training)."
+  },
+  "ui_apiGuideS4": {
+    "message": "Using Liquid AI or TypeSafe instead: just paste that provider’s API key into “API key (optional)” in the popup and save—it switches automatically (to pick a different model name, change it under Advanced → Model)."
+  },
+  "topic_civic": {
+    "message": "Politics & social disputes"
+  },
+  "topicRow_civic": {
+    "message": "Politics & social disputes"
+  },
+  "topic_trauma": {
+    "message": "Self-harm, depression & heavy trauma"
+  },
+  "topicRow_trauma": {
+    "message": "Self-harm, depression & heavy trauma"
+  },
+  "label_localSpam": {
+    "message": "Spam"
+  },
+  "ui_levelLabel": {
+    "message": "Sensitivity"
+  },
+  "ui_notAttackDesc": {
+    "message": "Words that should not trigger hiding by themselves (in-group jokes, catchphrases). Posts that are still hostile overall will still be hidden."
+  },
+  "ui_advExtraCap": {
+    "message": "Site-specific options"
+  },
+  "ui_flowS3Gate": {
+    "message": "[3-1] Stage-1 Gate (quick batch screening, up to 8 posts)"
+  },
+  "ui_flowS3GatePass": {
+    "message": "Clearly harmless"
+  },
+  "ui_flowS3GateEsc": {
+    "message": "Only candidates needing review"
+  },
+  "ui_flowS3GateNext": {
+    "message": "Send to Stage-2"
+  },
+  "ui_flowBenignDesc": {
+    "message": "Ordinary remarks, calm critiques, self-deprecation, game/fiction banter"
+  },
+  "p_channelOff": {
+    "message": "Don't hide posts from this channel ($1)"
+  },
+  "ui_flowS2Skip": {
+    "message": "Excluded account/channel posts / Simple greetings"
+  },
+  "ui_flowS2QuoteNote": {
+    "message": "On X, quote tweets are split into outer post and quoted box and evaluated separately."
+  },
+  "ui_flowS3GateBypass": {
+    "message": "YouTube videos with thumbnails (personal key), fiction, and dictionaries go straight to Stage-2."
+  },
+  "ui_flowYtBaitInline": {
+    "message": "yt_bait (YouTube clickbait AI check, bundled when ON)"
+  },
+  "ui_flowYtBaitDesc": {
+    "message": "Prioritizes thumbnail visual cues (mqdefault) with personal Liquid key; >= threshold (with thumb: Relaxed 62% / Std 56% / Strict 50%; text-only: 78% / 70% / 62%)"
+  },
+  "ui_flowS1Note": {
+    "message": "Skipped on supported sites. Non-forum generic pages only evaluate comment sections."
   }
 }

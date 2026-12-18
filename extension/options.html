@@ -11,7 +11,7 @@
     --track: color-mix(in srgb, currentColor 8%, transparent);
     --track-border: color-mix(in srgb, currentColor 28%, transparent);
     --status-on: #15803d;
-    --status-no: #d97706;
+    --status-no: #b45309; /* 白地で 5.0:1（#d97706 は 3.2:1 で読みにくい） */
     --link: #2563eb;
     --tab-c1: #16a34a;
     --tab-c2: #b45309;
@@ -48,10 +48,10 @@
     scrollbar-gutter: stable;
   }
   body {
-    font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
-    max-width: 760px;
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 28px 24px 64px;
+    padding: 32px 28px 72px;
     box-sizing: border-box;
   }
   header {
@@ -61,7 +61,7 @@
     margin-bottom: 16px;
   }
   h1 {
-    font-size: 20px;
+    font-size: 24px;
     margin: 0;
   }
   a {
@@ -107,13 +107,13 @@
     margin-bottom: 16px;
   }
   .cap {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
     margin-bottom: 10px;
   }
   .dim {
     color: var(--dim);
-    font-size: 12px;
+    font-size: 14px;
   }
   label {
     display: block;
@@ -122,6 +122,10 @@
     display: flex;
     gap: 8px;
     align-items: center;
+  }
+  .row > button {
+    flex-shrink: 0; /* 隣の文が長くても、ボタンの字を縦に割らない */
+    white-space: nowrap;
   }
   input[type=text], input[type=password], select, textarea {
     font: inherit;
@@ -148,6 +152,10 @@
   }
   button:hover {
     opacity: 0.85;
+  }
+  button:disabled, button:disabled:hover {
+    opacity: 0.5 !important; /* .btn-primary:hover の 0.85 に負けないよう、:hover つきでも書く */
+    cursor: default;
   }
   .btn-primary {
     border: none;
@@ -203,7 +211,7 @@
     border: none;
     color: var(--dim);
     padding: 0 4px;
-    font-size: 15px;
+    font-size: 17px;
     line-height: 1;
   }
   .word-del:hover {
@@ -220,7 +228,7 @@
     background: var(--track);
     border: 1px solid var(--line);
     margin-bottom: 16px;
-    font-size: 13px;
+    font-size: 15px;
   }
   .q-card {
     border: 1px solid var(--line);
@@ -250,7 +258,7 @@
     margin-bottom: 0;
   }
   .q-field label {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--dim);
     margin-bottom: 4px;
   }
@@ -265,7 +273,7 @@
     flex: 1;
   }
   #qState {
-    font-size: 13px;
+    font-size: 15px;
     color: var(--status-on);
   }
   #testOut {
@@ -286,7 +294,7 @@
     border: 1px solid var(--line);
   }
   .usage-val {
-    font-size: 16px;
+    font-size: 19px;
     font-weight: 600;
     margin-top: 2px;
   }
@@ -298,7 +306,7 @@
   .sub-details > summary {
     cursor: pointer;
     color: var(--dim);
-    font-size: 12px;
+    font-size: 14px;
     user-select: none;
   }
   .sub-details[open] > summary {
@@ -345,7 +353,7 @@
     right: 0;
     bottom: -2px;
     font-family: var(--ansi-mono);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1;
     color: var(--ansi-line);
     overflow: hidden;
@@ -363,7 +371,7 @@
     bottom: -3px;
     transform: translateX(-50%);
     font-family: var(--ansi-mono);
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1;
     color: CanvasText;
     background: Canvas;
@@ -390,7 +398,7 @@
     right: 0;
     top: 0;
     font-family: var(--ansi-mono);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1;
     color: var(--ansi-line);
     overflow: hidden;
@@ -446,7 +454,7 @@
   }
   #statMeterPct {
     font-family: var(--ansi-mono);
-    font-size: 13px;
+    font-size: 15px;
     min-width: 48px;
     text-align: right;
   }
@@ -456,7 +464,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    font-size: 13px;
+    font-size: 15px;
   }
   .limit-row input {
     width: 140px;
@@ -477,7 +485,7 @@
     align-items: center;
     gap: 8px;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 16px;
   }
   .adv-group > summary::-webkit-details-marker {
     display: none;
@@ -485,7 +493,7 @@
   .adv-group > summary::before {
     content: '▶';
     font-family: var(--ansi-mono);
-    font-size: 11px;
+    font-size: 13px;
     color: var(--dim);
   }
   .adv-group[open] > summary {
@@ -507,7 +515,7 @@
     align-items: center;
     gap: 8px;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 16px;
   }
   .adv-plain > summary::-webkit-details-marker {
     display: none;
@@ -515,7 +523,7 @@
   .adv-plain > summary::before {
     content: '▶';
     font-family: var(--ansi-mono);
-    font-size: 11px;
+    font-size: 13px;
     color: var(--dim);
   }
   .adv-plain[open] > summary {
@@ -525,7 +533,7 @@
     content: '▼';
   }
   .q-state {
-    font-size: 13px;
+    font-size: 15px;
     color: var(--status-on);
   }
 
@@ -534,7 +542,7 @@
     position: relative;
     padding: 16px 20px;
     font-family: var(--ansi-mono);
-    font-size: 12.5px;
+    font-size: 14.5px;
     line-height: 1.6;
   }
   .flow-wrap .dim {
@@ -623,7 +631,7 @@
     top: 0;
     white-space: nowrap;
     color: CanvasText;
-    font-size: 11.5px;
+    font-size: 13.5px;
   }
   .flow-hide { color: var(--flow-hide); font-weight: 600; }
   .flow-pass { color: var(--flow-pass); font-weight: 600; }
@@ -651,7 +659,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     font-family: var(--ansi-mono);
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1;
     pointer-events: none;
     user-select: none;
@@ -707,7 +715,7 @@
     background: none !important;
     color: var(--dim) !important;
     font-family: inherit !important;
-    font-size: 13px;
+    font-size: 15px;
     text-align: left;
     cursor: pointer;
     white-space: nowrap;
@@ -730,7 +738,7 @@
     gap: 6px;
   }
   #topics .tname {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 500;
   }
 
@@ -776,19 +784,180 @@
     right: 0;
     top: 2px;
     font-family: var(--ansi-mono);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1;
     color: var(--ansi-line);
     overflow: hidden;
     white-space: nowrap;
     pointer-events: none;
   }
+  #saveToast {
+    position: fixed;
+    top: 14px;
+    right: 18px;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--status-on);
+    background: color-mix(in srgb, Canvas 94%, var(--status-on) 6%);
+    color: var(--status-on);
+    box-shadow: 0 2px 10px color-mix(in srgb, CanvasText 18%, transparent);
+    font-family: var(--ansi-mono);
+    font-size: 15px;
+    font-weight: 600;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+  }
+  #saveToast.show {
+    opacity: 1;
+  }
+  .provider-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .guide-list {
+    margin: 6px 0 0;
+    padding-left: 20px;
+    line-height: 1.7;
+  }
+  .guide-list li + li {
+    margin-top: 4px;
+  }
+  .faq-item {
+    margin-top: 10px;
+  }
+  .faq-q {
+    font-weight: 600;
+  }
+  .faq-a {
+    margin-top: 2px;
+  }
+  .level-wrap {
+    max-width: 340px;
+  }
+  .level-slider {
+    position: relative;
+    height: 36px;
+    display: flex;
+    align-items: center;
+  }
+  .level-slider:has(#level:focus-visible) .level-thumb {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .level-track {
+    position: relative;
+    width: 100%;
+    height: 14px;
+    border-radius: 0;
+    border: 1px solid var(--ansi-line);
+    background: var(--track);
+    box-sizing: border-box;
+  }
+  .level-dot {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    font-family: var(--ansi-mono);
+    font-size: 14px;
+    line-height: 1;
+  }
+  .level-dot[data-stop="0"] { left: 16px; }
+  .level-dot[data-stop="1"] { left: 50%; }
+  .level-dot[data-stop="2"] { left: calc(100% - 16px); }
+  .level-dot[data-stop="0"]::before { content: '░░'; color: color-mix(in srgb, CanvasText 52%, transparent); }
+  .level-dot[data-stop="1"]::before { content: '▒▒'; color: color-mix(in srgb, CanvasText 78%, transparent); }
+  .level-dot[data-stop="2"]::before { content: '▓▓'; color: color-mix(in srgb, CanvasText 90%, transparent); }
+  .level-thumb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 30px;
+    border-radius: 0;
+    box-sizing: border-box;
+    background: Canvas;
+    border: 1.5px solid var(--thumb-color, CanvasText);
+    transform: translate(-50%, -50%);
+    transition: left 0.16s cubic-bezier(0.25, 0.8, 0.25, 1);
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .level-thumb::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    background: var(--thumb-color, CanvasText);
+    -webkit-mask-image: var(--thumb-tex);
+    mask-image: var(--thumb-tex);
+  }
+  .level-thumb[data-pos="0"] {
+    left: 16px;
+    --thumb-color: color-mix(in srgb, CanvasText 52%, transparent);
+    --thumb-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Ctext x='0' y='12' font-family='monospace' font-size='14'%3E░%3C/text%3E%3C/svg%3E");
+  }
+  .level-thumb[data-pos="1"] {
+    left: 50%;
+    --thumb-color: color-mix(in srgb, CanvasText 78%, transparent);
+    --thumb-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Ctext x='0' y='12' font-family='monospace' font-size='14'%3E▒%3C/text%3E%3C/svg%3E");
+  }
+  .level-thumb[data-pos="2"] {
+    left: calc(100% - 16px);
+    --thumb-color: CanvasText;
+    --thumb-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Ctext x='0' y='12' font-family='monospace' font-size='14'%3E▓%3C/text%3E%3C/svg%3E");
+  }
+  #level {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .level-labels {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    margin-top: 4px;
+  }
+  .level-btn {
+    background: none;
+    border: none;
+    padding: 2px 4px;
+    color: var(--dim);
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .level-btn[data-level="0"] { justify-self: start; }
+  .level-btn[data-level="1"] { justify-self: center; }
+  .level-btn[data-level="2"] { justify-self: end; }
+  .level-btn:hover, .level-btn.active {
+    color: CanvasText;
+  }
+  .level-btn.active {
+    font-weight: 600;
+  }
 </style>
 </head>
 <body>
+<div id="saveToast" role="status" aria-live="polite" hidden></div>
 <header>
   <h1 id="pageTitle">itoyomi 設定</h1>
 </header>
+
+<section id="consentBanner" class="card" hidden>
+  <div style="margin-bottom:8px" data-i18n="ui_needConsentBanner">まだ利用への同意が完了していません。判定を始めるには同意してください。</div>
+  <button type="button" id="optionsAgree" class="btn-primary" data-i18n="ui_consentAgree">同意して始める</button>
+</section>
 
 <nav class="tabs" role="tablist">
   <button type="button" class="tab-btn active" data-tab="criteria" role="tab" aria-selected="true" data-i18n="ui_tabBasic">基本設定</button>
@@ -801,10 +970,10 @@
   <section class="card">
     <div class="row" style="justify-content:space-between;margin-bottom:10px">
       <div class="cap" style="margin:0" data-i18n="ui_usageCap">今日の使用量</div>
-      <button type="button" id="refreshStats" style="padding:3px 10px;font-size:12px" data-i18n="ui_refresh">更新</button>
+      <button type="button" id="refreshStats" style="padding:3px 10px;font-size: 14px" data-i18n="ui_refresh">更新</button>
     </div>
     <div class="usage-meter-wrap">
-      <div class="usage-meter-box" aria-label="使用量メーター">
+      <div class="usage-meter-box" aria-label="使用量メーター" data-i18n-aria-label="ui_usageMeterAria">
         <div class="usage-meter-fill" id="statMeterFill" data-lv="1"></div>
       </div>
       <b id="statMeterPct">0%</b>
@@ -839,22 +1008,42 @@
   <section class="card">
     <div class="cap" data-i18n="ui_displayCap">表示と動作</div>
     <div style="margin-bottom:12px">
+      <div class="dim" style="margin-bottom:6px" data-i18n="ui_levelLabel">判定の厳しさ</div>
+      <div class="level-wrap">
+        <div class="level-slider">
+          <div class="level-track" aria-hidden="true">
+            <span class="level-dot" data-stop="0"></span>
+            <span class="level-dot" data-stop="1"></span>
+            <span class="level-dot" data-stop="2"></span>
+          </div>
+          <div class="level-thumb" id="levelThumb" data-pos="1" aria-hidden="true"></div>
+          <input type="range" id="level" min="0" max="2" step="1" value="1" aria-label="判定の厳しさ" data-i18n-aria-label="ui_levelAria">
+        </div>
+        <div class="level-labels">
+          <button type="button" class="level-btn" data-level="0" data-i18n="ui_levelLoose">緩い</button>
+          <button type="button" class="level-btn active" data-level="1" data-i18n="ui_levelStd">標準</button>
+          <button type="button" class="level-btn" data-level="2" data-i18n="ui_levelStrict">厳しい</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-bottom:12px">
       <div class="dim" style="margin-bottom:6px" data-i18n="ui_modeLabel">隠し方</div>
       <div id="modeToggle"></div>
     </div>
     <label style="margin-top:10px"><input type="checkbox" id="badge"> <span data-i18n="p_badge">隠した件数をアイコンに出す</span></label>
-    <label style="margin-top:6px"><input type="checkbox" id="nicoDanmaku"> <span data-i18n="ui_nicoDanmaku">ニコニコ動画のコメント</span></label>
-    <label style="margin-top:6px"><input type="checkbox" id="joke"> <span data-i18n="ui_joke">冗談を表示させやすくする</span></label>
+    <label style="margin-top:6px"><input type="checkbox" id="ytClickbait"> <span data-i18n="ui_ytClickbait">YouTube の煽る動画タイトルを非表示にする</span></label>
+    <label style="margin-top:6px"><input type="checkbox" id="nicoDanmaku"> <span data-i18n="ui_nicoDanmaku">ニコニコ動画のコメント（流れるコメント）も判定する</span></label>
   </section>
 
   <section class="card">
     <div class="cap" data-i18n="ui_sitesCap">適用するサイト</div>
     <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
-      <label><input type="radio" name="applyMode" id="modeAll" value="all"> <span data-i18n="ui_applyAll">除外サイト以外の全ページで動く</span></label>
-      <label><input type="radio" name="applyMode" id="modeSites" value="sites"> <span data-i18n="ui_applySites">指定したサイトだけで動かす</span></label>
+      <label><input type="radio" name="applyMode" id="modeSites" value="sites"> <span data-i18n="ui_applySites">対応サイトと、自分で足したサイトだけ（おすすめ）</span></label>
+      <label><input type="radio" name="applyMode" id="modeAll" value="all"> <span data-i18n="ui_applyAll">除外サイト以外の全ページ</span></label>
     </div>
 
     <div id="excludeBox">
+      <div style="font-weight:600;margin-bottom:4px" data-i18n="nameExclude">使わないサイト</div>
       <div class="dim" style="margin-bottom:8px" data-i18n="ui_excludeDesc">itoyomi を使わない URL またはドメインを入力して Enter で追加できます。</div>
       <div class="word-blocks">
         <div class="word-items" id="excludeUserItems"></div>
@@ -862,11 +1051,19 @@
       </div>
       <details class="sub-details">
         <summary id="excludeDefaultSummary">既定の対象外サイト（メール・銀行・AI チャットなど）</summary>
+        <div style="margin:6px 0"><button type="button" id="resetDefaultExclude" style="font-size: 14px" data-i18n="ui_excludeReset">既定の対象外サイトを戻す</button></div>
         <div class="word-items" id="excludeDefaultItems"></div>
       </details>
     </div>
 
-    <div id="sitesBox" hidden>
+    <div id="excludeAccountsBox" style="margin-top:12px">
+      <div style="font-weight:600;margin-bottom:4px" data-i18n="ui_excludeAccountsCap">使わないアカウント</div>
+      <div class="dim" style="margin-bottom:8px" data-i18n="ui_excludeAccountsDesc">X・Bluesky・YouTube などのユーザーページでポップアップから追加できます（例: x.com/@handle）。</div>
+      <div class="word-items" id="excludeAccountItems"></div>
+    </div>
+
+    <div id="sitesBox">
+      <div style="font-weight:600;margin-bottom:4px" data-i18n="nameSites">使うサイト</div>
       <div class="dim" style="margin-bottom:8px" data-i18n="ui_sitesDesc">itoyomi を使う URL またはドメインを入力して Enter で追加できます。</div>
       <div class="word-blocks">
         <div class="word-items" id="sitesItems"></div>
@@ -890,6 +1087,7 @@
 
   <section class="card">
     <div class="cap" data-i18n="ui_notAttackCap">攻撃とみなさない語</div>
+    <div class="dim" style="margin-bottom:8px" data-i18n="ui_notAttackDesc">これが入っているからといって、その語単体を理由に必ず非表示にすることのないように扱う語（身内ノリ・定型句など）。文全体が攻撃的な場合は通常どおり隠します。</div>
     <div class="word-blocks">
       <div class="word-items" id="notAttackItems"></div>
       <input type="text" class="word-input" id="notAttackInput" autocomplete="off" spellcheck="false" placeholder="語句を入力して Enter で追加" data-i18n-placeholder="ui_wordPh">
@@ -909,15 +1107,21 @@
 <!-- 大項目 2：高度な設定 -->
 <main id="tab-advanced" hidden>
   <section class="card">
-    <div class="cap" data-i18n="ui_advNoticeTitle">モデル・jev への問いのカスタマイズ</div>
-    <div data-i18n="ui_advNoticeDesc">モデル名や、jev に送るすべての問いを自由に編集できます。</div>
-    <div class="dim" style="margin-top:4px" data-i18n="ui_advNoticeNote">※ 反映にはポップアップで自分の TypeSafe API キーを設定する必要があります。無料枠では固定のモデル・問いが使われます。</div>
+    <div class="cap" data-i18n="ui_advNoticeTitle">モデル・AI への問いのカスタマイズ</div>
+    <div data-i18n="ui_advNoticeDesc">モデル名や、判定用 AI に送るすべての問いを自由に編集できます。</div>
+    <div class="dim" style="margin-top:4px" data-i18n="ui_advNoticeNote">※ 反映にはポップアップで自分の API キーを設定する必要があります。キー未設定（中継サーバー）時は固定のモデル・問いが使われます。</div>
   </section>
 
   <section class="card">
-    <div class="cap" data-i18n="ui_modelCap">使用モデル（model）</div>
+    <div class="cap" data-i18n="ui_modelCap">使用モデル（プロバイダ / model）</div>
+    <div class="dim" style="margin-bottom:6px" data-i18n="ui_providerDesc">利用する AI プロバイダを選ぶと既定モデルが自動で設定されます（対応するプロバイダの API キーをポップアップに設定してください）。</div>
+    <div class="provider-row" role="group" aria-label="AI プロバイダ">
+      <button type="button" data-provider="google" data-provider-model="gemini-decision-2">Google (gemini-decision-2)</button>
+      <button type="button" data-provider="liquid" data-provider-model="d1.3-ultra">Liquid AI (d1.3-ultra)</button>
+      <button type="button" data-provider="typesafe" data-provider-model="jev-latest">TypeSafe (jev-latest)</button>
+    </div>
     <div class="row">
-      <input type="text" id="modelInput" autocomplete="off" spellcheck="false" style="flex:1;min-width:0;font-family:var(--ansi-mono)" placeholder="jev-latest">
+      <input type="text" id="modelInput" autocomplete="off" spellcheck="false" style="flex:1;min-width:0;font-family:var(--ansi-mono)" placeholder="gemini-decision-2">
       <button type="button" id="saveModel" class="btn-primary" data-i18n="ui_save">保存</button>
       <button type="button" id="resetModel" data-i18n="ui_resetDefault">既定に戻す</button>
     </div>
@@ -938,7 +1142,7 @@
     </details>
 
     <details class="adv-group">
-      <summary data-i18n="ui_qGroupTopics">「話題で隠す」の問い（7問）</summary>
+      <summary data-i18n="ui_qGroupTopics">「話題で隠す」の問い（5問）</summary>
       <div id="topicQList"></div>
       <div class="q-actions">
         <button type="button" id="saveTopicQ" class="btn-primary" data-i18n="ui_saveChanges">変更を保存</button>
@@ -966,45 +1170,44 @@
       <div class="flow-wrap">
         <div class="flow-box">
           <div class="flow-title"><span data-i18n="ui_flowS0">[0] ページを開く</span></div>
-          <div class="flow-sub">└─ <span data-i18n="ui_flowS0Cond">オフ / 除外サイト / URLのみ</span> ──&gt; <span class="flow-pass" data-i18n="ui_flowS0Pass">何も送らず終了</span></div>
+          <div class="flow-sub">└─ <span data-i18n="ui_flowS0Cond">オフ / 除外サイト・チャンネル / 対象外サイト</span> ──&gt; <span class="flow-pass" data-i18n="ui_flowS0Pass">何も送らず終了</span></div>
         </div>
         <div class="flow-arrow" aria-hidden="true"><span class="flow-stem">│</span><span>▼</span></div>
 
         <div class="flow-box">
-          <div class="flow-title"><span data-i18n="ui_flowS1">[1] ページの種類を判定</span></div>
-          <div class="flow-sub" data-i18n="ui_flowS1Send">送信: URL・タイトル・最初の6文</div>
-          <div class="flow-sub"><span data-i18n="ui_flowQPrefix">問い:</span> <span class="flow-q">discussion / fiction / fandom / reference / news</span></div>
-          <div class="flow-sub" data-i18n="ui_flowS1Res">結果: 文脈を選択 (通常 / 小説 / wiki / 辞書・百科事典)</div>
+          <div class="flow-title"><span data-i18n="ui_flowS1">[1] ページの種類を判定（汎用ページのみ）</span></div>
+          <div class="flow-sub" data-i18n="ui_flowS1Res">URL・タイトル・冒頭文から文脈（掲示板 / 小説 / wiki / 辞書 / ニュース）を選択</div>
+          <div class="flow-sub dim" data-i18n="ui_flowS1Note">※対応サイトでは省略。掲示板・SNS以外の汎用ページはコメント欄のみ判定</div>
         </div>
         <div class="flow-arrow" aria-hidden="true"><span class="flow-stem">│</span><span>▼</span></div>
 
         <div class="flow-box">
-          <div class="flow-title"><span data-i18n="ui_flowS2">[2] 画面付近の文を抽出</span></div>
-          <div class="flow-sub">├─ <span data-i18n="ui_flowS2Mute">ミュート語に一致</span> ───────&gt; <span class="flow-hide" data-i18n="ui_flowS2MuteAct">AIに送らず隠す</span></div>
-          <div class="flow-sub">└─ <span data-i18n="ui_flowS2NotAtk">攻撃とみなさない語に一致</span> ─&gt; <span data-i18n="ui_flowS2NotAtkAct">問いに例外の注を添付</span></div>
+          <div class="flow-title"><span data-i18n="ui_flowS2">[2] 画面付近の文を抽出（手元で仕分け）</span></div>
+          <div class="flow-sub">├─ <span data-i18n="ui_flowS2Skip">除外アカウント・チャンネルの投稿 / 定型あいさつ</span> ─&gt; <span class="flow-pass" data-i18n="ui_flowS2AllowAct">AIに送らず表示</span></div>
+          <div class="flow-sub">├─ <span data-i18n="ui_flowS2Mute">ミュート語 / 定型スパム / YouTubeの定型煽りタイトル(ON時)</span> ─&gt; <span class="flow-hide" data-i18n="ui_flowS2MuteAct">AIに送らず隠す</span></div>
+          <div class="flow-sub">├─ <span data-i18n="ui_flowS2Allow">許可する語（ミュート語がない場合）</span> ─&gt; <span class="flow-pass" data-i18n="ui_flowS2AllowAct">AIに送らず表示</span></div>
+          <div class="flow-sub">└─ <span data-i18n="ui_flowS2NotAtk">攻撃とみなさない語に一致</span> ─&gt; <span data-i18n="ui_flowS2NotAtkAct">その語だけでは隠さない注記を添える</span></div>
         </div>
         <div class="flow-arrow" aria-hidden="true"><span class="flow-stem">│</span><span>▼</span></div>
 
         <div class="flow-box">
-          <div class="flow-title"><span data-i18n="ui_flowS3">[3] 基本の問いで判定</span></div>
-          <div class="flow-sub">- <span class="flow-q">attack (<span data-i18n="ui_flowQAtk">攻撃的</span>)</span> : <span data-i18n="ui_flowOverTh">しきい値オーバー</span> ─&gt; <span class="flow-hide" data-i18n="ui_flowHide">隠す</span></div>
-          <div class="flow-sub">- <span class="flow-q">manip (<span data-i18n="ui_flowQManip">操作的</span>)</span> : <span data-i18n="ui_flowOverTh">しきい値オーバー</span> ─&gt; <span class="flow-hide" data-i18n="ui_flowHide">隠す</span></div>
-          <div class="flow-sub">- <span class="flow-q">wrap (<span data-i18n="ui_flowQWrap">ごまかした攻撃</span>)</span> : <span data-i18n="ui_flowWrapCond">&gt;= 80% かつ関連 &gt;= 10%</span> ─&gt; <span class="flow-hide" data-i18n="ui_flowHide">隠す</span></div>
-          <div class="flow-sub">- <span class="flow-q">vp (<span data-i18n="ui_flowQVp">他視聴者への罵り</span>)</span> <span class="dim" data-i18n="ui_flowVpNote">※動画/配信コメのみ</span> ─&gt; <span class="flow-hide" data-i18n="ui_flowHide">隠す</span></div>
+          <div class="flow-title"><span data-i18n="ui_flowS3Gate">[3-1] 1次ゲート（最大8件をまとめて素早く仕分け）</span></div>
+          <div class="flow-sub">├─ <span data-i18n="ui_flowS3GatePass">明らかに無害</span> ─&gt; <span class="flow-pass" data-i18n="ui_flowShow">そのまま表示する</span></div>
+          <div class="flow-sub">└─ <span data-i18n="ui_flowS3GateEsc">判定が必要な候補のみ</span> ─&gt; <span data-i18n="ui_flowS3GateNext">2次詳細判定へ</span></div>
+          <div class="flow-sub dim" data-i18n="ui_flowS3GateBypass">※自分のキー使用時の YouTube 動画（サムネ判定）や小説・辞書などは直接 2 次へ</div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"><span class="flow-stem">│</span><span>▼</span></div>
+
+        <div class="flow-box">
+          <div class="flow-title"><span data-i18n="ui_flowS3">[3-2] 2次詳細判定（1往復でまとめて判定）</span></div>
+          <div class="flow-sub">- <span data-i18n="ui_flowBenignDesc">通常の発言・穏当な批評・自虐・創作やゲームのノリ</span> ─&gt; <span class="flow-pass" data-i18n="ui_flowShow">そのまま表示する</span></div>
+          <div class="flow-sub">- <span class="flow-q"><span data-i18n="ui_flowQAtk">攻撃的</span>・<span data-i18n="ui_flowQWrap">ごまかした攻撃</span>・<span data-i18n="ui_flowQManip">操作的</span></span> : <span data-i18n="ui_flowOverTh">設定した厳しさの基準を超えたら</span> ─&gt; <span class="flow-hide" data-i18n="ui_flowHide">隠す</span></div>
+          <div class="flow-sub">- <span class="flow-q" data-i18n="ui_flowTopicsInline">話題で隠す / YouTube煽り判定</span> : <span data-i18n="ui_flowS4Hit">ONの項目も同時に判定（自分のキー時はサムネ画像も考慮）し、該当したら</span> ─&gt; <span class="flow-hide" data-i18n="ui_flowHide">隠す</span></div>
+          <div class="flow-sub dim" data-i18n="ui_flowHeadNote">※見出し・小説・辞書は誤検知を防ぐため緩めに判定（小説・辞書は話題フィルタ対象外）</div>
+          <div class="flow-sub dim" data-i18n="ui_flowEdgeNote">※「消す」設定でも、際どい投稿や返信がある親コメントは 1 行にたたみます</div>
         </div>
         <div class="flow-arrow" aria-hidden="true">
           <span class="flow-stem">│<span class="flow-stem-label" data-i18n="ui_flowNoneHit">すべて該当しない</span></span>
-          <span>▼</span>
-        </div>
-
-        <div class="flow-box">
-          <div class="flow-title"><span data-i18n="ui_flowS4">[4] 話題の問い</span><span class="dim" data-i18n="ui_flowS4Note">※話題設定がオンの時のみ</span></div>
-          <div class="flow-sub"><span class="flow-q">celeb / politics / social / conspiracy</span></div>
-          <div class="flow-sub"><span class="flow-q">lewd / lump / spam</span> <span class="dim" data-i18n="ui_flowS4Excl">(※辞書・小説は対象外)</span></div>
-          <div class="flow-sub">└─ <span data-i18n="ui_flowS4Hit">該当 (&gt;= 60%)</span> ──&gt; <span class="flow-hide" data-i18n="ui_flowHideNeed">必要に応じて隠す</span></div>
-        </div>
-        <div class="flow-arrow" aria-hidden="true">
-          <span class="flow-stem">│<span class="flow-stem-label" data-i18n="ui_flowNotHit">該当しない</span></span>
           <span>▼</span>
         </div>
 
@@ -1028,23 +1231,48 @@
 <!-- 大項目 3：itoyomiについて -->
 <main id="tab-privacy" hidden>
   <section class="card">
-    <div class="cap" data-i18n="ui_aboutDataCap">データの取り扱いについて</div>
-    <p style="margin:0 0 10px" data-i18n="ui_aboutLead">攻撃的な文を見つけて隠すために、閲覧中のページの文章や URL を AI（TypeSafe）へ送って判定します。</p>
-    <ul class="policy-list">
-      <li data-i18n="ui_aboutLi1">判定にだけ使用します（中継サーバーは保存・ログを残しません）</li>
-      <li data-i18n="ui_aboutLi2">メール・銀行・AI チャットなどは既定で対象外です</li>
-      <li data-i18n="ui_aboutLi3">拡張機能をオフにしている間は、文章を一切送信しません</li>
-      <li data-i18n="ui_aboutLi4">ご自身の TypeSafe API キーを設定すると、中継を通らず直接 TypeSafe へ送信されます</li>
+    <div class="cap" data-i18n="ui_guideCap">使い方</div>
+    <p style="margin:0 0 8px" data-i18n="ui_guideLead">itoyomiは、SNSやコメント欄で攻撃的な投稿を隠す拡張機能です。</p>
+    <ul class="guide-list">
+      <li data-i18n="ui_guideLi1">対応しているサイト：Youtube、X、Bluesky、Redditなど。「基本設定」から追加/除外できます。</li>
+      <li data-i18n="ui_guideLi2">仕組み：テキストをAIが読み取り判定します。拡張機能のアイコンをクリックし「有効」のチェックを外すと読み取りは停止します。</li>
+      <li data-i18n="ui_guideLi3">隠す内容：攻撃的/操作的な文、荒らし、youtubeの煽るタイトルなど。「基本設定」から細かく設定できます。</li>
+      <li data-i18n="ui_guideLi4">自分の API キーを使うメリット：共有中継の 1 日上限や混雑を気にせず使え、中継サーバーを通らず直接 AI へ送信されるためより安心です（モデルや判定基準のカスタマイズも解放されます）。</li>
     </ul>
-    <div class="policy-links">
-      <a href="https://atemizu.github.io/itoyomi/privacy.html" target="_blank" rel="noopener" data-i18n="ui_linkItoyomiPrivacyFull">itoyomi プライバシーポリシー</a>
-      <a href="https://typesafe.ai/" target="_blank" rel="noopener" data-i18n="ui_linkTypesafeHomeFull">TypeSafe 公式サイト</a>
-      <a href="https://typesafe.ai/legal/privacy-policy" target="_blank" rel="noopener" data-i18n="ui_linkTypesafePrivacyFull">TypeSafe プライバシーポリシー</a>
+
+    <div class="faq-item">
+      <div class="faq-q" data-i18n="ui_faq3Q">Q. メールや銀行、AI チャットの内容も送られますか？</div>
+      <div class="faq-a dim" data-i18n="ui_faq3A">A. メール・銀行・チャット・AI チャットなどは既定で対象外になっており、拡張機能をオフにしている間も送信しません。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" data-i18n="ui_faq2Q">Q. 共有中継（キー未設定）の上限に達したらどうなりますか？</div>
+      <div class="faq-a dim" data-i18n="ui_faq2A">A. 日本時間の午前 9 時に自動でリセットされます。待たずに使い続けたい場合は、下の案内からご自身の API キーを設定してください。</div>
     </div>
   </section>
 
   <section class="card">
-    <a id="feedbackLink" href="https://docs.google.com/forms/d/e/1FAIpQLSdF94TPNxJtp5lRJ2OnymuKlKHPBNZQkgsGZOQ9KJ3eJhOfnQ/viewform" target="_blank" rel="noopener" data-i18n="ui_feedbackLink">不具合報告・ご意見</a>
+    <div class="cap" data-i18n="ui_apiGuideCap">自分の API キーを設定するには？</div>
+    <p style="margin:0 0 8px" data-i18n="ui_apiGuideLead">自分の API キーを使う場合は、無料枠があり精度も高い Google（gemini-decision-2）がおすすめです。通常の SNS 閲覧であれば無料枠内で十分に利用でき、共有中継の混雑も避けられます。</p>
+    <ol class="guide-list">
+      <li><span data-i18n="ui_apiGuideS1">API キーを発行する：Google AI Studio を開き、Google アカウントでログインして「API キーを作成」からキーを発行・コピーします。</span> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a></li>
+      <li data-i18n="ui_apiGuideS2">ポップアップに貼り付けて保存：ツールバーから itoyomi のポップアップを開き、「API キー（任意）」欄に貼り付けて「保存」を押します（キーの種類を自動判定して直接送信に切り替わり、保存後に入力欄は隠れます）。</li>
+      <li data-i18n="ui_apiGuideS3">1 日の上限を確認する：初回保存時は自動で 5,000 件/日の上限が入ります（基本設定から変更可）。無料枠の目安は 1 分あたり約 50〜65 件・1 日あたり約 28,000 件です（無料枠では入力データが Google のサービス改善に使われる場合があります。課金設定を有効にすると上限が大幅に増え、学習にも使われません）。</li>
+      <li><span data-i18n="ui_apiGuideS4">Liquid AI / TypeSafe を使いたい場合：それぞれの API キーをポップアップの「API キー（任意）」欄にそのまま貼り付けて保存すると自動で切り替わります（別のモデル名を使いたい場合は「高度な設定」→「使用モデル」から変更できます）。</span> <a href="https://www.liquid.ai/" target="_blank" rel="noopener noreferrer">Liquid AI</a> / <a href="https://www.typesafe.ai/" target="_blank" rel="noopener noreferrer">TypeSafe</a></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="policy-links">
+      <a href="https://atemizu.github.io/itoyomi/privacy.html" target="_blank" rel="noopener noreferrer" data-i18n="ui_linkItoyomiPrivacyFull">itoyomi プライバシーポリシー</a>
+      <a href="https://www.liquid.ai/" target="_blank" rel="noopener noreferrer" data-i18n="ui_linkTypesafeHomeFull">Liquid AI 公式サイト</a>
+      <a href="https://www.liquid.ai/privacy-policy" target="_blank" rel="noopener noreferrer" data-i18n="ui_linkTypesafePrivacyFull">Liquid AI プライバシーポリシー</a>
+      <a href="https://github.com/atemizu/itoyomi" target="_blank" rel="noopener noreferrer" data-i18n="ui_sourceCode">ソースコード (GitHub)</a>
+    </div>
+    <div id="aboutVersion" class="dim" style="margin-top:8px;font-size: 14px"></div>
+  </section>
+
+  <section class="card">
+    <a id="feedbackLink" href="https://docs.google.com/forms/d/e/1FAIpQLSdF94TPNxJtp5lRJ2OnymuKlKHPBNZQkgsGZOQ9KJ3eJhOfnQ/viewform" target="_blank" rel="noopener noreferrer" data-i18n="ui_feedbackLink">不具合報告・ご意見</a>
   </section>
 </main>
 

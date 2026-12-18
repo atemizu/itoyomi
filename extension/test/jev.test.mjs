@@ -157,7 +157,7 @@ test('background: キーなしは中継へ、文と ID だけ', async () => {
   assert.match(b.calls[0].init.headers['X-Install-Id'], /^[0-9a-f]{32}$/);
   assert.equal(b.local.installId, b.calls[0].init.headers['X-Install-Id']);
   const s = await b.ask({ type: 'stats' });
-  assert.equal(s.route, 'relay'); assert.equal(s.budget, 0.5); assert.equal(s.limit, 4000);
+  assert.equal(s.route, 'relay'); assert.equal(s.budget, 0.5); assert.equal(s.limit, 5000);
 });
 
 test('background: キーありは直接、中継には触れない', async () => {

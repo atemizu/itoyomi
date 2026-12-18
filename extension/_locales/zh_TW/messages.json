@@ -1,11 +1,9 @@
 {
   "extName": {
-    "message": "itoyomi",
-    "description": "Extension name. Keep \"itoyomi\". Max 75 chars."
+    "message": "itoyomi - 隱藏敵意貼文"
   },
   "extDesc": {
-    "message": "由 AI 依意圖辨識並隱藏網路上攻擊、煽動、爭吵的文字。判定使用 TypeSafe 的 jev。目前為實驗，使用費由開發者負擔（可能不經預告結束）。",
-    "description": "Store description. Max 132 chars."
+    "message": "itoyomi 使用 AI 辨識並隱藏意圖攻擊、貶低或挑起對立的貼文。支援 X、YouTube、Niconico、Reddit 等網站。"
   },
   "pluralLocale": {
     "message": "zh-TW",
@@ -351,13 +349,219 @@
     "message": "偽裝的攻擊",
     "description": "Short category name (q5g, rec11)."
   },
+  "cat_q6_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q6, rec11)."
+  },
+  "catS_q6_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q6, rec11)."
+  },
+  "cat_q6_manip": {
+    "message": "操弄性",
+    "description": "Category name (q6, rec11)."
+  },
+  "catS_q6_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q6, rec11)."
+  },
+  "cat_q6_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q6, rec11)."
+  },
+  "catS_q6_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q6, rec11)."
+  },
+  "cat_q6n_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q6n, rec11)."
+  },
+  "catS_q6n_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q6n, rec11)."
+  },
+  "cat_q6n_manip": {
+    "message": "操弄性",
+    "description": "Category name (q6n, rec11)."
+  },
+  "catS_q6n_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q6n, rec11)."
+  },
+  "cat_q6n_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q6n, rec11)."
+  },
+  "catS_q6n_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q6n, rec11)."
+  },
+  "cat_q6n_vp": {
+    "message": "辱罵其他觀眾",
+    "description": "Category name (q6n, rec11)."
+  },
+  "catS_q6n_vp": {
+    "message": "辱罵其他觀眾",
+    "description": "Short category name (q6n, rec11)."
+  },
+  "cat_q6l_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q6l, rec11)."
+  },
+  "catS_q6l_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q6l, rec11)."
+  },
+  "cat_q6l_manip": {
+    "message": "操弄性",
+    "description": "Category name (q6l, rec11)."
+  },
+  "catS_q6l_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q6l, rec11)."
+  },
+  "cat_q6l_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q6l, rec11)."
+  },
+  "catS_q6l_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q6l, rec11)."
+  },
+  "cat_q6l_vp": {
+    "message": "辱罵其他觀眾",
+    "description": "Category name (q6l, rec11)."
+  },
+  "catS_q6l_vp": {
+    "message": "辱罵其他觀眾",
+    "description": "Short category name (q6l, rec11)."
+  },
+  "cat_q6nj_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q6nj, rec11)."
+  },
+  "catS_q6nj_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q6nj, rec11)."
+  },
+  "cat_q6nj_manip": {
+    "message": "操弄性",
+    "description": "Category name (q6nj, rec11)."
+  },
+  "catS_q6nj_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q6nj, rec11)."
+  },
+  "cat_q6nj_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q6nj, rec11)."
+  },
+  "catS_q6nj_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q6nj, rec11)."
+  },
+  "cat_q6lj_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q6lj, rec11)."
+  },
+  "catS_q6lj_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q6lj, rec11)."
+  },
+  "cat_q6lj_manip": {
+    "message": "操弄性",
+    "description": "Category name (q6lj, rec11)."
+  },
+  "catS_q6lj_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q6lj, rec11)."
+  },
+  "cat_q6lj_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q6lj, rec11)."
+  },
+  "catS_q6lj_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q6lj, rec11)."
+  },
+  "cat_q6f_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q6f, rec11)."
+  },
+  "catS_q6f_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q6f, rec11)."
+  },
+  "cat_q6f_manip": {
+    "message": "操弄性",
+    "description": "Category name (q6f, rec11)."
+  },
+  "catS_q6f_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q6f, rec11)."
+  },
+  "cat_q6f_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q6f, rec11)."
+  },
+  "catS_q6f_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q6f, rec11)."
+  },
+  "cat_q6r_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q6r, rec11)."
+  },
+  "catS_q6r_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q6r, rec11)."
+  },
+  "cat_q6r_manip": {
+    "message": "操弄性",
+    "description": "Category name (q6r, rec11)."
+  },
+  "catS_q6r_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q6r, rec11)."
+  },
+  "cat_q6r_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q6r, rec11)."
+  },
+  "catS_q6r_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q6r, rec11)."
+  },
+  "cat_q6g_attack": {
+    "message": "攻擊性",
+    "description": "Category name (q6g, rec11)."
+  },
+  "catS_q6g_attack": {
+    "message": "攻擊性",
+    "description": "Short category name (q6g, rec11)."
+  },
+  "cat_q6g_manip": {
+    "message": "操弄性",
+    "description": "Category name (q6g, rec11)."
+  },
+  "catS_q6g_manip": {
+    "message": "操弄性",
+    "description": "Short category name (q6g, rec11)."
+  },
+  "cat_q6g_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Category name (q6g, rec11)."
+  },
+  "catS_q6g_wrap": {
+    "message": "偽裝的攻擊",
+    "description": "Short category name (q6g, rec11)."
+  },
   "topic_celeb": {
-    "message": "名人的負面話題",
-    "description": "Short topic name (celeb) used in scores and hidden labels."
+    "message": "藝人・實況主八卦"
   },
   "topicRow_celeb": {
-    "message": "關於演藝圈與名人的負面貼文",
-    "description": "Topic row title (celeb) in the popup list."
+    "message": "藝人・實況主八卦"
   },
   "topic_politics": {
     "message": "政治話題",
@@ -376,20 +580,16 @@
     "description": "Topic row title (social) in the popup list."
   },
   "topic_conspiracy": {
-    "message": "陰謀論",
-    "description": "Short topic name (conspiracy) used in scores and hidden labels."
+    "message": "陰謀論・偽科學醫療"
   },
   "topicRow_conspiracy": {
-    "message": "陰謀論",
-    "description": "Topic row title (conspiracy) in the popup list."
+    "message": "陰謀論・偽科學醫療"
   },
   "topic_lewd": {
-    "message": "黃色笑話",
-    "description": "Short topic name (lewd) used in scores and hidden labels."
+    "message": "黃色笑話・性相關話題"
   },
   "topicRow_lewd": {
-    "message": "黃色笑話",
-    "description": "Topic row title (lewd) in the popup list."
+    "message": "黃色笑話・性相關話題"
   },
   "topic_lump": {
     "message": "一概而論地貶低某類人的話",
@@ -434,8 +634,20 @@
     "description": "$1 = name of the excluded-sites list (nameExclude)."
   },
   "state_unlisted": {
-    "message": "這個網站不在「$1」中，因此沒有運作（套用到所有頁面已關閉）",
+    "message": "非支援網站，已暫停（新增至「$1」即可啟用）",
     "description": "$1 = name of the sites list (nameSites)."
+  },
+  "state_nocomment": {
+    "message": "此頁面找不到留言區，因此不會把文章內文送去判定（為了判斷頁面類型，只送出了標題和開頭幾行）",
+    "description": "Popup state (P-1 fix): not a supported site and not a forum/SNS page, and no comment section was found. The article text is not sent for checking; only the URL, title and first lines were sent once to tell the page type."
+  },
+  "state_nocommentinc": {
+    "message": "此頁面找不到留言區，因此不傳送任何內容（不判定文章內文）",
+    "description": "Popup state (P-1 fix) in an incognito window: no comment section was found and the page type is not asked, so nothing is sent."
+  },
+  "state_ptfail": {
+    "message": "無法確認頁面類型，因此只判定留言區的文字（尚未找到留言區，稍後會再次確認）",
+    "description": "Popup state (P-1 review fix): the page-type request failed or timed out, so only text inside comment sections would be checked; no comment section was found yet. It will be retried later."
   },
   "state_private": {
     "message": "這個網站的名稱看起來像銀行或登入頁，因此不會自動擷取（加入「$1」即可運作）",
@@ -443,6 +655,9 @@
   },
   "state_login": {
     "message": "頁面上有密碼欄位，因此已暫停"
+  },
+  "state_secret": {
+    "message": "這個頁面看起來像設定或安全性頁面，因此不會自動擷取"
   },
   "state_edit": {
     "message": "這是可編輯的頁面，因此已暫停"
@@ -462,19 +677,19 @@
     "description": "Name of the list of sites where the extension never runs."
   },
   "label_mute": {
-    "message": "點擊顯示 — 已隱藏：含有靜音字詞",
+    "message": "itoyomi 已隱藏（點擊顯示）— 靜音詞",
     "description": "Label on a hidden post. Shown on one line and cut at the end, so put \"click to show\" early in languages other than Japanese."
   },
   "label_jev": {
-    "message": "點擊顯示 — 已隱藏對立性內容（$1 $2%）",
+    "message": "itoyomi 已隱藏（點擊顯示）— $1 $2%",
     "description": "$1 = category name, $2 = percent number. Same line-cut note as label_mute."
   },
   "label_topicHide": {
-    "message": "點擊顯示 — 已依話題（$1）隱藏",
+    "message": "itoyomi 已隱藏（點擊顯示）— 話題：$1",
     "description": "$1 = short topic name."
   },
   "label_topicStrict": {
-    "message": "點擊顯示 — 已依 $1、$2 $3% 隱藏",
+    "message": "itoyomi 已隱藏（點擊顯示）— $1 · $2 $3%",
     "description": "$1 = short topic name, $2 = category name, $3 = percent number."
   },
   "why_topicHide": {
@@ -506,15 +721,25 @@
     "description": "$1 = daily limit (number of requests)."
   },
   "err_dayCapFree_one": {
-    "message": "已達免費額度在本端的上限（$1 則）。將於 $2 恢復",
-    "description": "$1 = limit, $2 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $2)."
+    "message": "Reached today's shared-relay limit ($1 check). Resets tomorrow (or set your own API key to continue)"
   },
   "err_dayCapFree_other": {
-    "message": "已達免費額度在本端的上限（$1 則）。將於 $2 恢復",
-    "description": "$1 = limit, $2 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $2)."
+    "message": "Reached today's shared-relay limit ($1 checks). Resets tomorrow (or set your own API key to continue)"
   },
   "err_paused": {
     "message": "已暫停"
+  },
+  "err_keyWait": {
+    "message": "無法讀取金鑰的儲存位置，因此已暫停（可以讀取後會恢復）"
+  },
+  "err_keyLost": {
+    "message": "Could not read your saved API key. Please enter it again (clear it to switch back to the shared relay)"
+  },
+  "p_keySaveFailed": {
+    "message": "無法儲存金鑰（仍在使用先前的金鑰）。請再儲存一次"
+  },
+  "p_keyPending": {
+    "message": "目前無法讀取金鑰的儲存位置。一旦可以讀取，就會寫入這把金鑰"
   },
   "err_queueFull": {
     "message": "等待佇列已滿"
@@ -523,10 +748,10 @@
     "message": "已達聊天與彈幕留言的上限"
   },
   "err_timeout": {
-    "message": "jev 未在時限內回應"
+    "message": "The AI server timed out"
   },
   "err_network": {
-    "message": "無法連線到 jev"
+    "message": "Could not reach the AI server (network error)"
   },
   "err_stale": {
     "message": "這是設定變更前的查詢"
@@ -540,8 +765,7 @@
     "description": "$1 = the error sentence."
   },
   "err_http": {
-    "message": "jev 回傳了錯誤（HTTP $1）",
-    "description": "$1 = HTTP status code."
+    "message": "The AI server returned an error (HTTP $1)"
   },
   "err_key": {
     "message": "API 金鑰無效（HTTP $1）",
@@ -554,12 +778,10 @@
     "message": "文字太長，無法判定"
   },
   "err_reject5min": {
-    "message": "jev 不接受請求（HTTP $1）$2。休息 5 分鐘",
-    "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
+    "message": "The AI server repeatedly rejected requests (HTTP $1: $2). Pausing for 5 minutes"
   },
   "err_reject": {
-    "message": "jev 不接受請求（HTTP $1）$2",
-    "description": "$1 = HTTP status code, $2 = server detail text (untranslated)."
+    "message": "The AI server rejected the request (HTTP $1: $2)"
   },
   "err_streak5min": {
     "message": "$1。連續發生，休息 5 分鐘",
@@ -583,18 +805,16 @@
     "description": "$1 = field name (untranslated)."
   },
   "relay_ended": {
-    "message": "免費額度已結束。設定您自己的 TypeSafe API 金鑰即可使用。目前不會隱藏任何內容"
+    "message": "The shared relay has ended. To keep using itoyomi, set your own API key."
   },
   "relay_unavailable": {
-    "message": "免費額度目前無法使用。設定您自己的 TypeSafe API 金鑰即可使用。目前不會隱藏任何內容"
+    "message": "The shared relay is currently unavailable. Please wait or set your own API key."
   },
   "relay_userLimit": {
-    "message": "今天的免費額度已用完。將於 $1 恢復（設定您自己的 TypeSafe API 金鑰即可使用）",
-    "description": "$1 = local time when the free tier resets (Japanese text keeps \"9 am Japan time\" and does not use $1)."
+    "message": "You reached today's shared-relay limit. It resets tomorrow (or set your own API key to continue now)."
   },
   "relay_ipLimit": {
-    "message": "來自這個網路連線的免費額度已達上限。將於 $1 恢復（設定您自己的 TypeSafe API 金鑰即可使用）",
-    "description": "$1 = local time when the free tier resets (Japanese text does not use $1)."
+    "message": "This network reached today's shared-relay limit. It resets tomorrow (or set your own API key to continue now)."
   },
   "relay_forbidden": {
     "message": "中繼伺服器不接受請求（未被認定為來自擴充功能的請求）"
@@ -603,11 +823,10 @@
     "message": "中繼伺服器不接受這段文字"
   },
   "relay_unreachable": {
-    "message": "中繼伺服器無法連線到 jev"
+    "message": "The relay could not reach the AI server. Please try again later."
   },
   "relay_upstream": {
-    "message": "jev 繁忙或回傳了錯誤（HTTP $1）",
-    "description": "$1 = HTTP status code."
+    "message": "The AI server returned a temporary error. Please try again later."
   },
   "relay_other": {
     "message": "中繼伺服器回傳了錯誤（HTTP $1）",
@@ -624,7 +843,7 @@
     "message": "itoyomi 會將瀏覽中頁面顯示的文字（包含畫面上下方不遠處、尚未看到的部分）傳送到外部，以判定是否為攻擊、煽動或爭吵。此外，為了分辨頁面的類型（討論區、小說、辭典等），每個頁面還會傳送一次頁面的 URL（去掉 # 之後的部分和追蹤參數）、標題與最先的 6 則文字。"
   },
   "p_consentLi1": {
-    "message": "傳送對象：進行判定的 TypeSafe（AI 公司）。使用免費額度時，會經過開發者為支付使用費而設置的中繼伺服器（若填入自己的 API 金鑰，則直接傳送給 TypeSafe）。"
+    "message": "Without an API key, text is sent to Liquid AI via the creator's shared relay; with your own API key, it goes directly to your chosen provider (Google / Liquid AI / TypeSafe)."
   },
   "p_consentLi2": {
     "message": "只用於判定。中繼伺服器的設計不會保存、也不會記錄傳送的內容。「不視為攻擊的字詞」中的字詞，只有在文字含有該字詞時才會傳送"
@@ -633,11 +852,10 @@
     "message": "電子郵件、銀行、AI 聊天等預設不在範圍內（可在設定中加入）"
   },
   "p_consentLi4": {
-    "message": "免費額度有每人每天的上限（約 3,000～4,000 次。開啟話題後每則文字用 2 次，頁面類型每個頁面用 1 次），也有整體的每日上限；達到後當天會停止",
-    "description": "Consent screen: limits of the free tier (3.2.0). The count is a rough estimate."
+    "message": "The shared relay (no API key) has daily per-user and overall limits; once reached, checks pause until the next reset."
   },
   "p_consentNote": {
-    "message": "注意事項：原始碼已公開，但關於中繼伺服器，以目前的機制，使用者無法確認公開的程式碼與實際運作的程式是否相同。另一方面，擴充功能的程式碼在使用者的瀏覽器中執行，因此可以與公開的程式碼比對確認。從這些程式碼也能看出，關閉期間完全不會傳送任何文字。若對中繼伺服器有疑慮，請關閉擴充功能，或設定您自己的 TypeSafe API 金鑰（就不會經過中繼伺服器）。"
+    "message": "Set your own API key (Google / Liquid AI / TypeSafe) to send directly without the shared relay."
   },
   "p_agree": {
     "message": "同意並開始"
@@ -648,6 +866,14 @@
   },
   "p_consentFoot": {
     "message": "在您同意之前，完全不會傳送任何文字。"
+  },
+  "p_siteAdd": {
+    "message": "也在此網站運作",
+    "description": "Popup button on a site where itoyomi is not running (not a supported site and not in Sites to use). Adds the site to Sites to use."
+  },
+  "p_siteRemove": {
+    "message": "將 $1 從使用的網站中移除",
+    "description": "$1 = host. Popup button on a site the user added to Sites to use. Removes it."
   },
   "p_siteOff": {
     "message": "不在 $1 使用",
@@ -661,11 +887,10 @@
     "message": "今天"
   },
   "p_keyCap": {
-    "message": "TypeSafe 的 API 金鑰（選填）"
+    "message": "API key (optional)"
   },
   "p_keyPh": {
-    "message": "未設定（使用免費額度）",
-    "description": "Placeholder of the API key field."
+    "message": "Not set (using shared relay)"
   },
   "p_save": {
     "message": "儲存"
@@ -693,7 +918,7 @@
     "message": "摺疊成 1 行（點擊展開）"
   },
   "p_modeRemove": {
-    "message": "完全移除，不留痕跡"
+    "message": "完全移除，不留痕跡（邊緣內容摺疊成 1 行）"
   },
   "p_badge": {
     "message": "在圖示上顯示已隱藏的數量"
@@ -768,8 +993,7 @@
     "description": "Section name \"Try a text\". Other texts refer to it by this name."
   },
   "p_testPh": {
-    "message": "貼上貼文的文字，即可顯示 jev 的分數（不使用快取）",
-    "description": "Placeholder of the test text area."
+    "message": "Enter text here to test how the AI server scores it"
   },
   "p_testBtn": {
     "message": "判定"
@@ -779,7 +1003,7 @@
     "description": "Link to the privacy page (Japanese only)."
   },
   "p_unofficial": {
-    "message": " ・ 這是與 TypeSafe 公司無關的非官方擴充功能。",
+    "message": " ・ 這是與 Liquid AI 公司無關的非官方擴充功能。",
     "description": "Text right after the privacy link (keep the leading separator)."
   },
   "p_clearCache": {
@@ -847,6 +1071,18 @@
   "p_loading": {
     "message": "這個頁面仍在載入中…"
   },
+  "p_hereHid_one": {
+    "message": "已在此頁面隱藏 $1 則",
+    "description": "$1 = number of posts hidden on this page since it loaded (same as the icon tooltip; duplicates count once). Shown under the popup status line only while itoyomi is active on the page."
+  },
+  "p_hereHid_other": {
+    "message": "已在此頁面隱藏 $1 則",
+    "description": "Plural form of p_hereHid_one."
+  },
+  "p_hereHidNone": {
+    "message": "此頁面尚未隱藏任何內容",
+    "description": "Shown under the popup status line while itoyomi is active on the page and nothing has been hidden yet."
+  },
   "p_hereCount_one": {
     "message": "自載入這個頁面後：檢查的文字 $1 ・ 隱藏的文字 $2（相同文字算 1 則）",
     "description": "$1 = texts checked, $2 = texts hidden. Plural form is chosen by $1."
@@ -856,12 +1092,10 @@
     "description": "$1 = texts checked, $2 = texts hidden. Plural form is chosen by $1."
   },
   "p_stats_one": {
-    "message": "已隱藏貼文 $1 則（今日合計，包含依話題與靜音字詞隱藏的部分）・ 向 jev 查詢 $2 次 ・ 輸入 $3 個 token（約 $4）・ 快取 $5 筆",
-    "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
+    "message": "Today: $1 AI check"
   },
   "p_stats_other": {
-    "message": "已隱藏貼文 $1 則（今日合計，包含依話題與靜音字詞隱藏的部分）・ 向 jev 查詢 $2 次 ・ 輸入 $3 個 token（約 $4）・ 快取 $5 筆",
-    "description": "$1 = hidden today, $2 = requests, $3 = input tokens, $4 = cost already written with a dollar sign (e.g. \"$0.0001\"; Chrome mangles a literal $$ next to a substitution), $5 = cache entries. Plural form chosen by $1."
+    "message": "Today: $1 AI checks"
   },
   "p_restHours_one": {
     "message": "約 $1 小時",
@@ -908,20 +1142,20 @@
     "description": "$1 = percent. Keep the leading separator."
   },
   "p_routeKey": {
-    "message": "目前模式：自己的 API 金鑰（不經過中繼伺服器，直接傳送給 TypeSafe）"
+    "message": "目前模式：自己的 API 金鑰（不經過中繼伺服器，直接傳送給 Liquid AI）"
   },
   "p_keySaved": {
-    "message": "金鑰已儲存（僅存於這台裝置的擴充功能儲存空間）。判定不經過中繼伺服器，直接傳送給 TypeSafe。"
+    "message": "金鑰已儲存（僅存於這台裝置的擴充功能儲存空間）。判定不經過中繼伺服器，直接傳送給 Liquid AI。"
   },
   "p_keyNone": {
-    "message": "金鑰為選填。填入後不經過免費額度的中繼伺服器，直接傳送給 TypeSafe（費用由您自行負擔）。"
+    "message": "金鑰為選填。填入後不經過免費額度的中繼伺服器，直接傳送給 Liquid AI（費用由您自行負擔）。"
   },
   "p_modelTitle": {
     "message": "使用免費額度時，模型由中繼伺服器決定",
     "description": "Tooltip on the disabled model field."
   },
   "p_testOff": {
-    "message": "關閉期間不進行判定（請開啟右上角的「$1」）",
+    "message": "關閉期間不進行判定（請在彈出視窗中開啟「$1」）",
     "description": "$1 = p_enabled."
   },
   "p_testMute": {
@@ -943,6 +1177,10 @@
   },
   "p_testKeep": {
     "message": "不隱藏"
+  },
+  "p_testFold": {
+    "message": "$1（邊緣內容：即使完全隱藏也摺疊成 1 行）",
+    "description": "$1 = the hide verdict (p_testHide / p_testHideWhy). Shown in Try a text when the post is borderline and would be folded into one line even with Hide completely."
   },
   "p_testHideWhy": {
     "message": "隱藏（$1）",
@@ -968,8 +1206,7 @@
     "description": "Shown on the consent screen to people who agreed to an earlier version of the explanation (3.1.0 or earlier)."
   },
   "relay_totalLimit": {
-    "message": "今天免費額度已達到整體上限，所有人的免費額度都已暫停。將於 $1 恢復（設定您自己的 TypeSafe API 金鑰即可使用）",
-    "description": "The free tier (relay) reached its overall daily limit. $1 = local time when it resets."
+    "message": "Today's overall shared-relay limit was reached. It resets tomorrow (or set your own API key to continue now)."
   },
   "ui_consentCap": {
     "message": "開始之前"
@@ -978,13 +1215,13 @@
     "message": "說明已更新，請確認並同意後繼續使用。"
   },
   "ui_consentLead": {
-    "message": "為了辨識並隱藏攻擊性內容，itoyomi 會將目前頁面上的文字與 URL 傳送至 TypeSafe AI 判定。"
+    "message": "為了辨識並隱藏攻擊性內容，itoyomi 會將目前頁面上的文字與 URL 傳送至 Liquid AI 判定。"
   },
   "ui_consentLi1": {
-    "message": "僅用於判定（中繼伺服器不儲存、不留紀錄）"
+    "message": "Without an API key, requests go via the creator's shared relay with a random ID (no storage or logs on the relay)"
   },
   "ui_consentLi2": {
-    "message": "信箱、銀行、AI 聊天等網站預設排除"
+    "message": "信箱、銀行與 AI 聊天預設不偵測"
   },
   "ui_consentLi3": {
     "message": "關閉擴充功能期間不會傳送任何內容"
@@ -996,10 +1233,10 @@
     "message": "itoyomi 隱私權"
   },
   "ui_linkTypesafeHome": {
-    "message": "TypeSafe 官網"
+    "message": "Google AI Studio"
   },
   "ui_linkTypesafePrivacy": {
-    "message": "TypeSafe 隱私權"
+    "message": "Liquid AI 隱私權"
   },
   "ui_levelLoose": {
     "message": "寬鬆"
@@ -1011,16 +1248,16 @@
     "message": "嚴格"
   },
   "ui_apiKeyCap": {
-    "message": "TypeSafe API 金鑰（選填）"
+    "message": "API key (optional)"
   },
   "ui_save": {
     "message": "儲存"
   },
   "ui_keySet": {
-    "message": "已設定（直連 TypeSafe）"
+    "message": "已設定（直連 Liquid AI）"
   },
   "ui_keyUnset": {
-    "message": "未設定（使用免費額度）"
+    "message": "Not set (using shared relay)"
   },
   "ui_settingsBtn": {
     "message": "設定 ▶"
@@ -1071,10 +1308,10 @@
     "message": "快取 $1"
   },
   "ui_routeDirect": {
-    "message": "路徑：自有 TypeSafe API 金鑰（直連）"
+    "message": "Route: Your own API key (direct)"
   },
   "ui_routeRelay": {
-    "message": "路徑：免費額度（中繼伺服器）"
+    "message": "Route: Shared relay (no API key)"
   },
   "ui_statsErr": {
     "message": "無法取得用量資料"
@@ -1098,13 +1335,13 @@
     "message": "隱藏方式"
   },
   "ui_modeRemove": {
-    "message": "完全隱藏"
+    "message": "完全隱藏（連同回覆；邊界內容摺疊）"
   },
   "ui_modeCollapse": {
-    "message": "摺疊"
+    "message": "全部折疊為一行"
   },
   "ui_nicoDanmaku": {
-    "message": "Niconico 彈幕留言"
+    "message": "同時判定 Niconico 彈幕"
   },
   "ui_joke": {
     "message": "較容易放行玩笑內容"
@@ -1113,10 +1350,10 @@
     "message": "適用網站"
   },
   "ui_applyAll": {
-    "message": "除排除網站外於所有頁面運作"
+    "message": "除排除網站外的所有頁面"
   },
   "ui_applySites": {
-    "message": "僅在指定網站運作"
+    "message": "僅支援的網站與你新增的網站（建議）"
   },
   "ui_excludeDesc": {
     "message": "輸入不使用 itoyomi 的網址或網域，按 Enter 新增。"
@@ -1128,7 +1365,7 @@
     "message": "預設排除網站（$1 個：信箱、銀行、AI 聊天等）"
   },
   "ui_sitesDesc": {
-    "message": "輸入要使用 itoyomi 的網址或網域，按 Enter 新增。"
+    "message": "除支援網站（X、YouTube、Niconico、5ch 等）外，可輸入網址或網域並按 Enter 新增。在新增的網站與全網頁模式下，非論壇頁面僅偵測留言區。"
   },
   "ui_sitesPh": {
     "message": "例: x.com 或 https://example.com/..."
@@ -1161,13 +1398,13 @@
     "message": "判定"
   },
   "ui_advNoticeTitle": {
-    "message": "自訂模型與 jev 問題"
+    "message": "Customize model & AI prompts"
   },
   "ui_advNoticeDesc": {
-    "message": "可自由編輯模型名稱與傳送給 jev 的所有問題。"
+    "message": "Edit the model name and all questions sent to the classification AI."
   },
   "ui_advNoticeNote": {
-    "message": "※ 須於彈出視窗設定自己的 TypeSafe API 金鑰才會生效（免費額度使用固定模型與問題）。"
+    "message": "Requires your own API key in the popup. The shared relay (no API key) uses fixed models and prompts."
   },
   "ui_modelCap": {
     "message": "使用模型（model）"
@@ -1176,7 +1413,7 @@
     "message": "恢復預設"
   },
   "ui_modelEmpty": {
-    "message": "請輸入模型名稱（例: jev-latest）"
+    "message": "請輸入模型名稱（例: d1.3-ultra）"
   },
   "ui_modelSaved": {
     "message": "已儲存（$1）"
@@ -1188,7 +1425,7 @@
     "message": "基礎問題（攻擊、操控、隱晦攻擊等）"
   },
   "ui_qGroupTopics": {
-    "message": "話題隱藏問題（7 題）"
+    "message": "依話題隱藏的問題（5 題）"
   },
   "ui_qGroupPages": {
     "message": "頁面類型判定問題（5 題）"
@@ -1248,7 +1485,7 @@
     "message": "資料處理說明"
   },
   "ui_aboutLead": {
-    "message": "為了辨識並隱藏攻擊性內容，目前頁面的文字與 URL 會傳送至 TypeSafe AI 判定。"
+    "message": "Sends page text to AI for classification (without an API key it goes to Liquid AI via the shared relay; with your own API key it goes directly to your chosen AI provider)."
   },
   "ui_aboutLi1": {
     "message": "僅用於判定（中繼伺服器不儲存資料或紀錄）"
@@ -1260,16 +1497,16 @@
     "message": "關閉擴充功能期間不會傳送任何文字"
   },
   "ui_aboutLi4": {
-    "message": "設定自己的 TypeSafe API 金鑰後將直接傳送至 TypeSafe"
+    "message": "With your own API key (Google / Liquid AI / TypeSafe), requests go directly to the AI provider without the relay"
   },
   "ui_linkItoyomiPrivacyFull": {
     "message": "itoyomi 隱私權政策"
   },
   "ui_linkTypesafeHomeFull": {
-    "message": "TypeSafe 官方網站"
+    "message": "Liquid AI 官方網站"
   },
   "ui_linkTypesafePrivacyFull": {
-    "message": "TypeSafe 隱私權政策"
+    "message": "Liquid AI 隱私權政策"
   },
   "ui_feedbackLink": {
     "message": "問題回報與建議"
@@ -1284,28 +1521,28 @@
     "message": "[0] 開啟頁面"
   },
   "ui_flowS0Cond": {
-    "message": "關閉 / 排除網站 / 純 URL"
+    "message": "關閉 / 排除網站・頻道 / 非目標網站"
   },
   "ui_flowS0Pass": {
     "message": "不傳送並結束"
   },
   "ui_flowS1": {
-    "message": "[1] 判定頁面類型"
+    "message": "[1] 判定頁面類型（僅通用頁面）"
   },
   "ui_flowS1Send": {
-    "message": "傳送: URL、標題、前 6 段文字"
+    "message": "傳送: URL（來源+路徑）・標題・前 6 句"
   },
   "ui_flowQPrefix": {
     "message": "問題:"
   },
   "ui_flowS1Res": {
-    "message": "結果: 選擇語境 (一般 / 小說 / wiki / 詞典百科)"
+    "message": "依 URL・標題・開頭文字選擇語境（論壇 / 小說 / Wiki / 辭典 / 新聞）"
   },
   "ui_flowS2": {
-    "message": "[2] 擷取畫面附近文字"
+    "message": "[2] 擷取附近文字（本機預篩）"
   },
   "ui_flowS2Mute": {
-    "message": "符合靜音字詞"
+    "message": "靜音詞 / 明顯洗版 / YouTube 標題黨（開啟時）"
   },
   "ui_flowS2MuteAct": {
     "message": "不送給 AI 直接隱藏"
@@ -1314,10 +1551,10 @@
     "message": "符合不視為攻擊的字詞"
   },
   "ui_flowS2NotAtkAct": {
-    "message": "於問題附加例外說明"
+    "message": "附加說明，不單獨因該詞隱藏"
   },
   "ui_flowS3": {
-    "message": "[3] 基礎問題判定"
+    "message": "[3-2] 二階段詳細判定（一次往返全部判定）"
   },
   "ui_flowQAtk": {
     "message": "攻擊性"
@@ -1331,11 +1568,20 @@
   "ui_flowQVp": {
     "message": "辱罵其他觀眾"
   },
+  "ui_flowOverThUp": {
+    "message": "超過閾值 +20%（上限 90%）"
+  },
+  "ui_flowHeadNote": {
+    "message": "※標題・小說・辭典會放寬標準以防誤判（小說・辭典不套用話題過濾）"
+  },
+  "ui_flowEdgeNote": {
+    "message": "※即使設為隱藏，臨界貼文與有回覆的父留言仍會折疊為一行"
+  },
   "ui_flowOverTh": {
-    "message": "超過閾值"
+    "message": "超過設定的嚴格度標準則"
   },
   "ui_flowWrapCond": {
-    "message": ">= 80% 且關聯 >= 10%"
+    "message": "3-axis synergy composite reaches floor"
   },
   "ui_flowVpNote": {
     "message": "※僅影片/直播留言"
@@ -1356,7 +1602,7 @@
     "message": "(※詞典·小說除外)"
   },
   "ui_flowS4Hit": {
-    "message": "符合 (>= 60%)"
+    "message": "同時判定已開啟項（自有金鑰時結合縮圖），命中則"
   },
   "ui_flowHideNeed": {
     "message": "依需要隱藏"
@@ -1366,5 +1612,274 @@
   },
   "ui_flowShow": {
     "message": "照常顯示"
+  },
+  "ui_levelAria": {
+    "message": "判定嚴格程度"
+  },
+  "ui_usageMeterAria": {
+    "message": "用量計"
+  },
+  "pageLabel_reference": {
+    "message": "辭典·百科"
+  },
+  "pageLabel_fiction": {
+    "message": "小說·創作"
+  },
+  "pageLabel_fandom": {
+    "message": "遊戲·動畫 wiki"
+  },
+  "pageLabel_discussion": {
+    "message": "論壇·社群媒體"
+  },
+  "pageLabel_news": {
+    "message": "新聞"
+  },
+  "ui_qDropped": {
+    "message": "有無法儲存的問題（加框的卡片）：ID（英文字母、數字和 _）為空或重複，或問題文字為空。請修改或刪除"
+  },
+  "p_reloadHint": {
+    "message": "尚未在這個頁面上運作。如果這個分頁在安裝 itoyomi 之前就已開啟，重新載入後可能會運作"
+  },
+  "ui_consentDetails": {
+    "message": "查看詳情",
+    "description": "v3.3.0"
+  },
+  "p_scopeNotice": {
+    "message": "從 3.3.0 起，預設僅在支援網站與您手動新增的網站上運作。可使用下方按鈕或在設定中更改。",
+    "description": "v3.3.0"
+  },
+  "ui_close": {
+    "message": "關閉",
+    "description": "v3.3.0"
+  },
+  "state_extcomment": {
+    "message": "留言位於第三方嵌入框架中，無法偵測",
+    "description": "v3.3.0"
+  },
+  "state_local": {
+    "message": "本機頁面（localhost / IP 位址）預設不自動執行",
+    "description": "v3.3.0"
+  },
+  "ui_excludeReset": {
+    "message": "還原預設排除網站",
+    "description": "v3.3.0"
+  },
+  "ui_confirmDelDefaultExclude": {
+    "message": "確定移除預設排除網站「$1」嗎？（基於隱私保護預設排除）",
+    "description": "v3.3.0"
+  },
+  "ui_needConsentBanner": {
+    "message": "您尚未同意資料使用說明。請點擊下方按鈕同意後開始偵測。",
+    "description": "v3.3.0"
+  },
+  "ui_modelInvalid": {
+    "message": "模型名稱不能包含空白或控制字元（例如 d1.3-ultra）",
+    "description": "v3.3.0"
+  },
+  "ui_versionLabel": {
+    "message": "版本",
+    "description": "v3.3.0"
+  },
+  "ui_sourceCode": {
+    "message": "原始碼 (GitHub)",
+    "description": "v3.3.0"
+  },
+  "ui_modeRemoveKeep": {
+    "message": "隱藏（臨界內容與有回覆的父留言折疊）"
+  },
+  "ui_clear": {
+    "message": "清除",
+    "description": "v3.3.0"
+  },
+  "ui_keyNote": {
+    "message": "Recommended: Google AI Studio free tier (gemini-decision-2). Liquid AI and TypeSafe keys can also be pasted directly."
+  },
+  "ui_ytClickbait": {
+    "message": "隱藏 YouTube 標題黨影片標題",
+    "description": "v3.3.0 ytClickbait"
+  },
+  "label_clickbait": {
+    "message": "itoyomi 已隱藏（點擊顯示）— 標題黨",
+    "description": "v3.3.0 ytClickbait"
+  },
+  "ui_ytCbStrict": {
+    "message": "嚴格隱藏",
+    "description": "v3.3.0 ytClickbait 3-step"
+  },
+  "ui_ytCbNormal": {
+    "message": "適度隱藏",
+    "description": "v3.3.0 ytClickbait 3-step"
+  },
+  "ui_ytCbOff": {
+    "message": "關閉",
+    "description": "v3.3.0 ytClickbait 3-step"
+  },
+  "p_accountOff": {
+    "message": "不在 $1 使用"
+  },
+  "ui_popupNotAttackCap": {
+    "message": "新增不視為攻擊的詞"
+  },
+  "ui_popupNotAttackPh": {
+    "message": "輸入詞語以新增"
+  },
+  "ui_add": {
+    "message": "新增"
+  },
+  "ui_change": {
+    "message": "變更"
+  },
+  "ui_notAttackInvalid": {
+    "message": "請輸入30字以內、不含引號或換行的詞"
+  },
+  "ui_notAttackExists": {
+    "message": "「$1」已新增"
+  },
+  "ui_notAttackAdded": {
+    "message": "已新增「$1」"
+  },
+  "ui_excludeAccountsCap": {
+    "message": "排除的帳號"
+  },
+  "ui_excludeAccountsDesc": {
+    "message": "可在 X、Bluesky、YouTube 等用戶頁面透過彈窗新增（例: x.com/@handle）。"
+  },
+  "ui_none": {
+    "message": "無"
+  },
+  "ui_flowS2Allow": {
+    "message": "允許詞（未命中靜音詞時）"
+  },
+  "ui_flowS2AllowAct": {
+    "message": "不送AI直接顯示"
+  },
+  "ui_flowTopicsInline": {
+    "message": "依話題隱藏 / YouTube 標題黨判定"
+  },
+  "ui_savedToast": {
+    "message": "已儲存"
+  },
+  "ui_providerDesc": {
+    "message": "Pick an AI provider to apply its default model (enter the matching provider API key in the popup)."
+  },
+  "ui_openGuide": {
+    "message": "查看用法 ▶︎"
+  },
+  "ui_keySetProvider": {
+    "message": "已設定（直接傳送至 $1）"
+  },
+  "ui_guideCap": {
+    "message": "使用方法"
+  },
+  "ui_guideLead": {
+    "message": "itoyomi is a browser extension that hides hostile posts on social media and comment sections."
+  },
+  "ui_guideLi1": {
+    "message": "Supported sites: YouTube, X, Bluesky, Reddit, and more. You can add or exclude sites in Basic Settings."
+  },
+  "ui_guideLi2": {
+    "message": "How it works: AI reads and evaluates page text. Uncheck \"Enabled\" in the extension popup to stop reading immediately."
+  },
+  "ui_guideLi3": {
+    "message": "What it hides: hostile or manipulative posts, spam, YouTube clickbait titles, and more. Fine-tune everything in Basic Settings."
+  },
+  "ui_guideLi4": {
+    "message": "Benefits of your own API key: avoid shared-relay daily caps or congestion, send directly to the AI provider without the relay, and unlock model and prompt customization."
+  },
+  "ui_faq1Q": {
+    "message": "Q. Can I reveal hidden posts later?"
+  },
+  "ui_faq1A": {
+    "message": "A. Collapsed and borderline posts fold into one line—click (or press Enter / Space) to reveal them anytime. You can choose full hide or collapse in Basic Settings."
+  },
+  "ui_faq2Q": {
+    "message": "Q. What happens if I reach the shared relay (no API key) limit?"
+  },
+  "ui_faq2A": {
+    "message": "A. It resets automatically at 9:00 AM JST. To keep going without waiting, set your own API key using the guide below."
+  },
+  "ui_faq3Q": {
+    "message": "Q. Are my emails, banking sites, or AI chats sent?"
+  },
+  "ui_faq3A": {
+    "message": "A. Mail, banking, chat, and AI chat sites are excluded by default, and nothing is sent while the extension is turned off."
+  },
+  "ui_apiGuideCap": {
+    "message": "如何設定自己的 API 金鑰？"
+  },
+  "ui_apiGuideLead": {
+    "message": "When using your own API key, we recommend Google (gemini-decision-2): it offers high accuracy and a generous free tier that easily covers everyday social-media browsing while avoiding shared-relay congestion."
+  },
+  "ui_apiGuideS1": {
+    "message": "Create an API key: open Google AI Studio, sign in with your Google account, click Create API key, and copy the key."
+  },
+  "ui_apiGuideS2": {
+    "message": "Paste and save in the popup: open the itoyomi popup from your toolbar, paste the key into “API key (optional)”, and click Save (the provider is auto-detected, direct requests start automatically, and the input field hides)."
+  },
+  "ui_apiGuideS3": {
+    "message": "Check your daily cap: a default 5,000/day safety cap is set on first save (editable in Basic settings). Free-tier limits are roughly 50–65 requests/min and ~28,000/day (on the free tier, Google may use inputs to improve its services; enabling billing raises limits substantially and excludes inputs from training)."
+  },
+  "ui_apiGuideS4": {
+    "message": "Using Liquid AI or TypeSafe instead: just paste that provider’s API key into “API key (optional)” in the popup and save—it switches automatically (to pick a different model name, change it under Advanced → Model)."
+  },
+  "topic_civic": {
+    "message": "政治・社會爭議"
+  },
+  "topicRow_civic": {
+    "message": "政治・社會爭議"
+  },
+  "topic_trauma": {
+    "message": "自傷・憂鬱・嚴重創傷"
+  },
+  "topicRow_trauma": {
+    "message": "自傷・憂鬱・嚴重創傷"
+  },
+  "label_localSpam": {
+    "message": "垃圾洗版"
+  },
+  "ui_levelLabel": {
+    "message": "判定嚴格度"
+  },
+  "ui_notAttackDesc": {
+    "message": "不會僅因包含該詞就強制隱藏的詞語（圈內梗、常用語等）。若整段內容仍具攻擊性，仍會正常隱藏。"
+  },
+  "ui_advExtraCap": {
+    "message": "網站專屬選項"
+  },
+  "ui_flowS3Gate": {
+    "message": "[3-1] 一階段閘道（最多 8 則合併快速篩選）"
+  },
+  "ui_flowS3GatePass": {
+    "message": "明顯無害"
+  },
+  "ui_flowS3GateEsc": {
+    "message": "僅需進一步判定的候選"
+  },
+  "ui_flowS3GateNext": {
+    "message": "進入二階段詳細判定"
+  },
+  "ui_flowBenignDesc": {
+    "message": "一般發言・溫和批評・自嘲・創作與遊戲梗"
+  },
+  "p_channelOff": {
+    "message": "不隱藏此頻道的貼文（$1）"
+  },
+  "ui_flowS2Skip": {
+    "message": "排除帳號・頻道的貼文 / 常見問候語"
+  },
+  "ui_flowS2QuoteNote": {
+    "message": "※X 引用貼文會將外層本文與引用框拆分後分別判定"
+  },
+  "ui_flowS3GateBypass": {
+    "message": "※使用自有金鑰時的 YouTube 影片（縮圖判定）及小說・辭典直接進入二階段"
+  },
+  "ui_flowYtBaitInline": {
+    "message": "yt_bait（YouTube 標題黨 AI 判定・開啟時合併）"
+  },
+  "ui_flowYtBaitDesc": {
+    "message": "自有金鑰時優先看縮圖（mqdefault）視覺特徵，>= 門檻（含圖: 62% / 56% / 50%，純文字: 78% / 70% / 62%）"
+  },
+  "ui_flowS1Note": {
+    "message": "※支援站點自動略過。非論壇/社群通用頁僅判定留言區"
   }
 }

@@ -1,39 +1,88 @@
-import { DEFAULTS, DEFAULT_QUESTIONS_LIST, DEFAULT_TOPIC_QUESTIONS_LIST, DEFAULT_PAGE_QUESTIONS_LIST, PRICE_PER_MTOK, mergeSettings } from './jev.js';
+import { DEFAULTS, DEFAULT_QUESTIONS_LIST, DEFAULT_TOPIC_QUESTIONS_LIST, DEFAULT_PAGE_QUESTIONS_LIST, PRICE_PER_MTOK, mergeSettings, isDefaultQuestions, providerOf } from './jev.js';
 
 const $ = (id) => document.getElementById(id);
 const T = globalThis.jevT;
 const L = (k, fb, ...args) => T(k, ...args) || fb;
 globalThis.jevApplyI18n(document);
 
-const extName = T('extName') || chrome.runtime.getManifest().name;
+const extName = chrome.runtime.getManifest().short_name || 'itoyomi';
 document.title = $('pageTitle').textContent = L('ui_optionsTitle', `${extName} 設定`, extName);
+if ($('aboutVersion')) $('aboutVersion').textContent = `${L('ui_versionLabel', 'バージョン')}: v${chrome.runtime.getManifest().version}`;
 
 const fbUrl = T('ui_feedbackUrl');
 if (fbUrl && $('feedbackLink')) $('feedbackLink').href = fbUrl;
 
 let settings = { ...DEFAULTS };
 
+const BRAILLE = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+let saveAnimTimer = null, saveHideTimer = null;
+function showSavedFeedback() {
+  const el = $('saveToast');
+  if (!el) return;
+  clearInterval(saveAnimTimer);
+  clearTimeout(saveHideTimer);
+  el.hidden = false;
+  el.classList.add('show');
+  let step = 0;
+  el.textContent = BRAILLE[0];
+  saveAnimTimer = setInterval(() => {
+    step++;
+    if (step < BRAILLE.length) {
+      el.textContent = BRAILLE[step];
+    } else {
+      clearInterval(saveAnimTimer);
+      saveAnimTimer = null;
+      el.textContent = L('ui_savedToast', '保存されました');
+      saveHideTimer = setTimeout(() => {
+        el.classList.remove('show');
+        saveHideTimer = setTimeout(() => { el.hidden = true; }, 200);
+      }, 2000);
+    }
+  }, 55);
+}
+
 async function save(patch) {
   settings = { ...settings, ...patch };
   settings.siSeen = globalThis.JEV_DEFAULT_SITES;
+  settings.sitesUser = true; // 読み込んだ一覧（前の版の保存値は jevSites が読み替え済み）を、今の版の形として固定する
+  if (settings.dailyLimit > 0) settings.limitUser = true; // 前の版から引き継いだ上限も同じ
   settings.exSeen = globalThis.JEV_DEFAULT_EXCLUDE;
   await chrome.storage.local.set({ settings });
+  showSavedFeedback();
 }
 
 // ---- タブ切り替え（基本設定 ↔ 高度な設定 ↔ itoyomiについて） ----
-function setTab(name) {
-  for (const btn of document.querySelectorAll('.tab-btn')) {
+const tabBtns = [...document.querySelectorAll('.tab-btn')];
+function setTab(name, focus = false) {
+  for (const btn of tabBtns) {
     const on = btn.dataset.tab === name;
     btn.classList.toggle('active', on);
     btn.setAttribute('aria-selected', String(on));
+    btn.tabIndex = on ? 0 : -1;
+    if (on && focus) btn.focus();
   }
   $('tab-criteria').hidden = name !== 'criteria';
   $('tab-advanced').hidden = name !== 'advanced';
   $('tab-privacy').hidden = name !== 'privacy';
 }
-for (const btn of document.querySelectorAll('.tab-btn')) {
+if (location.hash === '#about' || location.hash === '#privacy') setTab('privacy');
+else if (location.hash === '#advanced') setTab('advanced');
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#about' || location.hash === '#privacy') setTab('privacy');
+  else if (location.hash === '#advanced') setTab('advanced');
+  else if (location.hash === '#basic' || location.hash === '#criteria') setTab('criteria');
+});
+tabBtns.forEach((btn, idx) => {
   btn.onclick = () => setTab(btn.dataset.tab);
-}
+  btn.addEventListener('keydown', (e) => {
+    let next = -1;
+    if (e.key === 'ArrowRight') next = (idx + 1) % tabBtns.length;
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + tabBtns.length) % tabBtns.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabBtns.length - 1;
+    if (next >= 0) { e.preventDefault(); setTab(tabBtns[next].dataset.tab, true); }
+  });
+});
 
 // ---- 単語ブロック入力 ----
 function renderWordBlocks(itemsId, words, field) {
@@ -85,7 +134,9 @@ function setupWordBlocks(itemsId, inputId, field, normalize) {
 const ROW_H = 22;
 function createVerticalToggle(options, onChange) {
   const root = Object.assign(document.createElement('div'), { className: 'vtoggle' });
+  root.setAttribute('role', 'group');
   const rail = Object.assign(document.createElement('div'), { className: 'vtoggle-rail' });
+  rail.setAttribute('aria-hidden', 'true');
   rail.style.height = `${options.length * ROW_H}px`;
 
   options.forEach((opt, i) => {
@@ -105,6 +156,7 @@ function createVerticalToggle(options, onChange) {
       className: 'vtoggle-opt',
       textContent: opt.label,
     });
+    btn.setAttribute('aria-pressed', 'false');
     btn.onclick = () => { setValue(opt.value); onChange(opt.value); };
     labels.append(btn);
     return btn;
@@ -122,39 +174,60 @@ function createVerticalToggle(options, onChange) {
     if (idx < 0) idx = options.length - 1;
     thumb.style.top = `${idx * ROW_H + ROW_H / 2}px`;
     thumb.dataset.tier = options[idx].tier;
-    btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+    btns.forEach((b, i) => {
+      b.classList.toggle('active', i === idx);
+      b.setAttribute('aria-pressed', String(i === idx));
+    });
   }
 
   root.append(rail, labels);
   return { el: root, setValue };
 }
 
-// ---- 隠し方（2段階縦トグル） ----
+// ---- 判定の厳しさ（ポップアップと同じ 3 段階横トグル。双方向同期） ----
+const LEVEL_THRESHOLDS = [0.7, 0.5, 0.3];
+const thresholdToLevel = (th) => (th >= 0.6 ? 0 : th <= 0.4 ? 2 : 1);
+function syncLevelButtons(th) {
+  const lv = thresholdToLevel(th);
+  if ($('level')) $('level').value = String(lv);
+  if ($('levelThumb')) $('levelThumb').dataset.pos = String(lv);
+  for (const btn of document.querySelectorAll('.level-btn')) {
+    btn.classList.toggle('active', Number(btn.dataset.level) === lv);
+  }
+}
+function applyLevel(lv) {
+  const idx = Math.max(0, Math.min(2, Number(lv)));
+  const th = LEVEL_THRESHOLDS[idx] ?? DEFAULTS.threshold;
+  syncLevelButtons(th);
+  save({ threshold: th, thUser: true });
+}
+if ($('level')) $('level').oninput = (e) => applyLevel(e.target.value);
+for (const btn of document.querySelectorAll('.level-btn')) {
+  btn.onclick = () => applyLevel(btn.dataset.level);
+}
+
+// ---- 隠し方（2択） ----
 const modeToggle = createVerticalToggle(
   [
-    { value: 'remove', label: L('ui_modeRemove', '非表示'), tier: 'high' },
-    { value: 'collapse', label: L('ui_modeCollapse', '折りたたむ'), tier: 'low' },
+    { value: 'remove_keep', label: L('ui_modeRemoveKeep', '消す（際どいもの・返信がある親はたたむ）'), tier: 'high' },
+    { value: 'collapse', label: L('ui_modeCollapse', 'すべて1行にたたむ'), tier: 'low' },
   ],
   (val) => save({ mode: val, modeUser: true }),
 );
 $('modeToggle').append(modeToggle.el);
 
-// ---- 話題で隠す（2段階／3段階縦トグル） ----
-const TOPIC_TIER = { hide: 'high', strict: 'mid', off: 'low' };
-const topicToggles = new Map();
+// ---- 話題で隠す（4項目の ON/OFF チェックボックス） ----
+const topicChecks = new Map();
 for (const [k] of globalThis.JEV_TOPICS) {
   const name = globalThis.jevTopicRow(k);
-  const modes = [...globalThis.jevTopicModes(k), 'off'];
-  const opts = modes.map((v) => ({
-    value: v,
-    label: globalThis.jevTopicModeName(v),
-    tier: TOPIC_TIER[v] || 'low',
-  }));
-  const toggle = createVerticalToggle(opts, (val) => save({ topics: { ...settings.topics, [k]: val } }));
-  topicToggles.set(k, toggle);
-  const row = Object.assign(document.createElement('div'), { className: 'trow' });
-  row.append(Object.assign(document.createElement('div'), { className: 'tname', textContent: name }), toggle.el);
-  $('topics').append(row);
+  const label = document.createElement('label');
+  label.style.marginTop = topicChecks.size ? '6px' : '0';
+  const chk = Object.assign(document.createElement('input'), { type: 'checkbox' });
+  chk.onchange = () => save({ topics: { ...settings.topics, [k]: chk.checked ? 'hide' : 'off' } });
+  topicChecks.set(k, chk);
+  const span = Object.assign(document.createElement('span'), { textContent: name });
+  label.append(chk, ' ', span);
+  $('topics').append(label);
 }
 
 // ---- 高度な設定：jev への問い一覧 ----
@@ -216,7 +289,8 @@ function renderQuestions() {
 }
 
 $('addQ').onclick = () => {
-  const n = draftQuestions.length + 1;
+  let n = draftQuestions.length + 1;
+  while (draftQuestions.some((q) => q.key === `custom_${n}`)) n++; // 追加 → 削除 → 追加で同じ ID にならないように
   draftQuestions.push({
     key: `custom_${n}`,
     label: L('ui_customQDefaultLabel', `カスタム問い ${n}`, String(n)),
@@ -230,12 +304,26 @@ $('addQ').onclick = () => {
 
 $('saveQ').onclick = async () => {
   const normalized = globalThis.jevCustomQuestions(draftQuestions);
+  { // 保存できないカード（ID が空・重なっている・質問文が空）に枠を付ける。保存を押すたびに全部のカードを付け直す。落ちる決まりは defaults.js の jevCustomQuestions と同じ
+    const seenKeys = new Set(), cards = $('qList').querySelectorAll('.q-card');
+    draftQuestions.forEach((q, i) => {
+      const key = String(q.key || '').trim().replace(/[^a-zA-Z0-9_]/g, ''), bad = !key || !String(q.instructions || '').trim() || seenKeys.has(key);
+      if (key && !bad) seenKeys.add(key);
+      if (cards[i]) cards[i].style.outline = bad ? '2px solid var(--status-no)' : '';
+    });
+  }
   if (!normalized) {
     $('qState').textContent = L('ui_qInvalid', '有効な問い（ID と質問文）を 1 つ以上入力してください');
     return;
   }
+  if (normalized.length < draftQuestions.length) { // ID が空・重なっている・質問文が空の問いは保存で落ちる。黙って消さず、カードを残して直してもらう
+    $('qState').textContent = L('ui_qDropped', '保存できない問いがあります（枠で示したカード）。ID（半角の英数字と _）が空か重なっている、または質問文が空です。直すか削除してください');
+    return;
+  }
   draftQuestions = normalized.map((q) => ({ ...q }));
-  await save({ customQuestions: normalized });
+  // 既定と同じ内容（編集していない保存）は、カスタムの問いにしない（null = 既定）
+  const same = isDefaultQuestions(normalized);
+  await save({ customQuestions: same ? null : normalized });
   renderQuestions();
   $('qState').textContent = L('ui_qSavedCount', `保存しました（${normalized.length} 問）`, String(normalized.length));
 };
@@ -347,6 +435,7 @@ function renderExclude() {
     const del = Object.assign(document.createElement('button'), { type: 'button', className: 'word-del', textContent: '×', title: delText });
     del.setAttribute('aria-label', `${delText}: ${h}`);
     del.onclick = () => {
+      if (DEFAULT_EXCLUDE_SET.has(h) && !confirm(L('ui_confirmDelDefaultExclude', `既定の対象外サイト「${h}」を外しますか？`, h))) return;
       const next = settings.exclude.filter((x) => x !== h);
       save({ exclude: next }).then(renderExclude);
     };
@@ -356,6 +445,37 @@ function renderExclude() {
   $('excludeUserItems').replaceChildren(...userHosts.map(makePill));
   $('excludeDefaultItems').replaceChildren(...defaultHosts.map(makePill));
   $('excludeDefaultSummary').textContent = L('ui_excludeDefaults', `既定の対象外サイト（${defaultHosts.length} 件：メール・銀行・AI チャットなど）`, String(defaultHosts.length));
+  if ($('excludeAccountItems')) {
+    const accs = settings.excludeAccounts || [];
+    const names = settings.excludeAccountNames || {};
+    const pills = accs.map((a) => {
+      const label = names[a] && names[a] !== a ? `${names[a]} (${a})` : a;
+      const row = Object.assign(document.createElement('div'), { className: 'word-block' });
+      const span = Object.assign(document.createElement('span'), { className: 'word-text', textContent: label });
+      const del = Object.assign(document.createElement('button'), { type: 'button', className: 'word-del', textContent: '×', title: delText });
+      del.setAttribute('aria-label', `${delText}: ${label}`);
+      del.onclick = () => {
+        const nextAccs = (settings.excludeAccounts || []).filter((x) => x !== a);
+        const nextNames = { ...(settings.excludeAccountNames || {}) };
+        delete nextNames[a];
+        save({ excludeAccounts: nextAccs, excludeAccountNames: nextNames }).then(renderExclude);
+      };
+      row.append(span, del);
+      return row;
+    });
+    if (!pills.length) {
+      const empty = Object.assign(document.createElement('span'), { className: 'dim', textContent: L('ui_none', 'なし') });
+      $('excludeAccountItems').replaceChildren(empty);
+    } else {
+      $('excludeAccountItems').replaceChildren(...pills);
+    }
+  }
+}
+if ($('resetDefaultExclude')) {
+  $('resetDefaultExclude').onclick = () => {
+    const merged = [...new Set([...settings.exclude, ...globalThis.JEV_DEFAULT_EXCLUDE])];
+    save({ exclude: merged }).then(renderExclude);
+  };
 }
 
 function setupExcludeInput() {
@@ -425,24 +545,48 @@ function setupSitesInput() {
 }
 setupSitesInput();
 
-$('modeAll').onchange = () => { if ($('modeAll').checked) save({ generic: true }).then(show); };
-$('modeSites').onchange = () => { if ($('modeSites').checked) save({ generic: false }).then(show); };
+// 判定範囲: 選んだ印（scopeUser）を付けて保存する（印の無い保存値は、新しい既定 = 対応サイトと使うサイトだけ、として読む）
+$('modeAll').onchange = () => { if ($('modeAll').checked) save({ generic: true, scopeUser: true }).then(show); };
+$('modeSites').onchange = () => { if ($('modeSites').checked) save({ generic: false, scopeUser: true }).then(show); };
 
-// ---- 高度な設定：使用モデル（model） ----
+// ---- 高度な設定：使用モデル（プロバイダ / model） ----
+function syncProviderButtons(model) {
+  const activeP = providerOf(model || DEFAULTS.model);
+  for (const btn of document.querySelectorAll('[data-provider]')) {
+    const on = btn.dataset.provider === activeP;
+    btn.classList.toggle('btn-primary', on);
+    btn.setAttribute('aria-pressed', String(on));
+  }
+}
 $('saveModel').onclick = async () => {
   const v = $('modelInput').value.trim();
   if (!v) {
-    $('modelState').textContent = L('ui_modelEmpty', 'モデル名を入力してください（例: jev-latest）');
+    $('modelState').textContent = L('ui_modelEmpty', 'モデル名を入力してください（例: d1.3-ultra）');
+    return;
+  }
+  if (/[\s\p{C}]/u.test(v)) {
+    $('modelState').textContent = L('ui_modelInvalid', 'モデル名に空白や制御文字は使えません（例: d1.3-ultra）');
     return;
   }
   await save({ model: v });
+  syncProviderButtons(v);
   $('modelState').textContent = L('ui_modelSaved', `保存しました（${v}）`, v);
 };
 $('resetModel').onclick = async () => {
   await save({ model: DEFAULTS.model });
   $('modelInput').value = DEFAULTS.model;
+  syncProviderButtons(DEFAULTS.model);
   $('modelState').textContent = L('ui_modelReset', `既定（${DEFAULTS.model}）に戻しました`, DEFAULTS.model);
 };
+for (const btn of document.querySelectorAll('[data-provider]')) {
+  btn.onclick = async () => {
+    const v = btn.dataset.providerModel;
+    $('modelInput').value = v;
+    await save({ model: v });
+    syncProviderButtons(v);
+    $('modelState').textContent = L('ui_modelSaved', `保存しました（${v}）`, v);
+  };
+}
 
 // ---- 今日の使用量 ----
 function renderUsageMeter(ratio, unlimited) {
@@ -459,13 +603,14 @@ function renderUsageMeter(ratio, unlimited) {
   $('statMeterPct').textContent = `${Math.round(pct)}%`;
 }
 
+let limitShown = null; // 上限の欄に最後に入れた保存値
 async function showStats() {
   try {
     const r = await chrome.runtime.sendMessage({ type: 'stats' });
     if (!r || !r.stats) return;
     const s = r.stats;
-    const calls = r.hasKey ? (s.calls || 0) : (s.relayCalls || 0);
-    const tok = r.hasKey ? (s.inTok || 0) : (s.relayTok || s.inTok || 0);
+    const calls = r.hasKey ? (s.keyCalls || 0) : (s.relayCalls || 0); // 自分のキーの件数は、キーで送った分だけ（無料枠の分を混ぜない）
+    const tok = r.hasKey ? (s.keyTok || 0) : (s.relayTok || s.inTok || 0); // 前の版の形の stats は背景の load() で数にしてある
     const usd = `$${((tok / 1e6) * PRICE_PER_MTOK).toFixed(4)}`;
     const hasLimit = typeof r.limit === 'number' && r.limit > 0;
     const unlimited = r.hasKey && !hasLimit;
@@ -480,12 +625,14 @@ async function showStats() {
       ? L('ui_approxUsdCache', `約 ${usd} / キャッシュ ${cachedStr}`, usd, cachedStr)
       : (r.budget !== null ? L('ui_budgetLeft', `残り ${Math.round(r.budget * 100)}%`, String(Math.round(r.budget * 100))) : L('ui_cacheLabel', `キャッシュ ${cachedStr}`, cachedStr));
     const routeLabel = r.hasKey
-      ? L('ui_routeDirect', '経路：自分の TypeSafe API キー（直接送信）')
-      : L('ui_routeRelay', '経路：無料枠（中継サーバー）');
+      ? L('ui_routeDirect', '経路：自分の API キー（直接送信）')
+      : L('ui_routeRelay', '経路：中継サーバー（キー未設定）');
     $('statNote').textContent = r.pauseMsg ? `${routeLabel} / ${r.pauseMsg}` : routeLabel;
     $('limitRow').hidden = !r.hasKey;
-    if (document.activeElement !== $('dailyLimitInput')) {
-      $('dailyLimitInput').value = settings.dailyLimit > 0 ? String(settings.dailyLimit) : '';
+    const lim = settings.dailyLimit > 0 ? String(settings.dailyLimit) : '';
+    if (lim !== limitShown && document.activeElement !== $('dailyLimitInput')) { // 前に欄へ入れた保存値と同じなら触らない（打ちかけの値を消さない）
+      $('dailyLimitInput').value = lim;
+      limitShown = lim;
     }
   } catch {
     $('statNote').textContent = L('ui_statsErr', '使用量を取得できませんでした');
@@ -497,6 +644,7 @@ $('saveDailyLimit').onclick = async () => {
   if (!raw || raw === '0') {
     await save({ dailyLimit: 0, limitUser: true });
     $('dailyLimitState').textContent = L('ui_dailyLimitUnlimited', '無制限に設定しました');
+    limitShown = null; // 保存した直後は、保存値で欄を書き直す
     showStats();
     return;
   }
@@ -507,27 +655,31 @@ $('saveDailyLimit').onclick = async () => {
   }
   await save({ dailyLimit: n, limitUser: true });
   $('dailyLimitState').textContent = L('ui_dailyLimitSaved', `上限を ${n.toLocaleString()} 回に設定しました`, n.toLocaleString());
+  limitShown = null;
   showStats();
 };
 
 // ---- 画面反映 ----
 function show() {
+  if ($('consentBanner')) $('consentBanner').hidden = globalThis.jevConsented(settings);
+  syncLevelButtons(settings.threshold);
   modeToggle.setValue(settings.mode);
   $('badge').checked = !!settings.badge;
   $('nicoDanmaku').checked = settings.nicoDanmaku;
-  $('joke').checked = !!settings.joke;
+  $('ytClickbait').checked = globalThis.jevYtClickbait(settings.ytClickbait);
   const isAll = !!settings.generic;
   $('modeAll').checked = isAll;
   $('modeSites').checked = !isAll;
-  $('excludeBox').hidden = !isAll;
-  $('sitesBox').hidden = isAll;
+  $('excludeBox').hidden = false; // 除外は対応サイトにも効く。使うサイトの欄も、どちらを選んでいても見える（F-11）
+  $('sitesBox').hidden = false;
   if (document.activeElement !== $('modelInput')) $('modelInput').value = settings.model || DEFAULTS.model;
+  syncProviderButtons(settings.model || DEFAULTS.model);
   renderExclude();
   renderSites();
   renderWordBlocks('muteItems', settings.mute, 'mute');
   renderWordBlocks('notAttackItems', settings.notAttack, 'notAttack');
-  for (const [k, toggle] of topicToggles) {
-    toggle.setValue(settings.topics[k]);
+  for (const [k, chk] of topicChecks) {
+    chk.checked = settings.topics[k] === 'hide';
   }
 }
 
@@ -545,23 +697,29 @@ chrome.storage.onChanged.addListener((ch, area) => {
     settings = mergeSettings(ch.settings.newValue);
     show();
   }
-  if (area === 'local' && (ch.apiKey || ch.stats)) {
+  if (area === 'local' && (ch.hasKey || ch.keyRev || ch.stats)) { // キーそのものは storage に無い。有無（hasKey）と保存の回数（keyRev）の変化で
     showStats();
   }
 });
 
 // ---- イベント ----
+if ($('optionsAgree')) $('optionsAgree').onclick = () => save({ consent: true, consentVer: globalThis.JEV_CONSENT_VER }).then(() => { show(); showStats(); });
 $('badge').onchange = (e) => save({ badge: e.target.checked });
 $('nicoDanmaku').onchange = (e) => save({ nicoDanmaku: e.target.checked });
-$('joke').onchange = (e) => save({ joke: e.target.checked });
+$('ytClickbait').onchange = (e) => save({ ytClickbait: e.target.checked });
 
 setupWordBlocks('muteItems', 'muteInput', 'mute', globalThis.jevMuteWords);
 setupWordBlocks('notAttackItems', 'notAttackInput', 'notAttack', globalThis.jevNotAttackWords);
 
-async function runTest(textId, outId) {
+async function runTest(textId, outId, btnId) {
   const text = $(textId).value.trim();
   if (!text) return;
-  const out = $(outId);
+  const out = $(outId), btn = $(btnId);
+  if (btn.disabled) return;
+  btn.disabled = true; // 実行中は押せない（応答が遅いと時間切れまで 30 秒ほどかかる。連打で依頼を増やさない）
+  try { await runTest1(text, out); } catch { out.textContent = T('p_testNoReply'); } finally { btn.disabled = false; }
+}
+async function runTest1(text, out) {
   if (!settings.enabled) { out.textContent = T('p_testOff', T('p_enabled')); return; }
   const ws = globalThis.jevWordStop(text, globalThis.jevWordList(settings.mute), globalThis.jevWordList(settings.allow)) || {};
   if (ws.mute) { out.textContent = T('p_testMute', ws.mute); return; }
@@ -576,10 +734,13 @@ async function runTest(textId, outId) {
     : globalThis.jevQset(sc.qv).keys;
   const parts = keys.map((c) => `${globalThis.jevCatName(sc.qv, c, false, settings.customQuestions)} ${Math.round(sc[c] * 100)}%`);
   const tp = r.topics ? T('p_testTopics', globalThis.JEV_TOPICS.map(([k]) => `${globalThis.jevTopicLabel(k)} ${Math.round(r.topics[k] * 100)}%`).join(' / ')) : '';
-  const verdictText = !v.hide ? T('p_testKeep') : v.by === 'topic' ? T('p_testHideWhy', globalThis.jevTopicWhy(v.th))
+  const verdictText0 = !v.hide ? T('p_testKeep') : v.by === 'topic' ? T('p_testHideWhy', globalThis.jevTopicWhy(v.th))
     : v.by === 'jev' ? T('p_testHide') : T('p_testHideWhy', `${globalThis.jevCatName(v.qv, v.top, false, settings.customQuestions)} ${Math.round(v.score * 100)}%`);
-  out.textContent = T('p_testResult', verdictText, parts.join(' / ')) + tp;
+  const verdictText = v.hide && v.edge && settings.mode !== 'collapse' ? T('p_testFold', verdictText0) : verdictText0; // 際どい（案 2）: 「非表示」でも 1 行にたたむことを出す（見出しでない文として判定）
+  const ytCbNote = settings.ytClickbait && globalThis.jevYtClickbaitHit(text, settings.ytClickbait, settings.threshold) && !globalThis.jevNotAttackHits(text, settings.notAttack).length
+    ? ' ※YouTube動画タイトルなら煽り判定で非表示' : '';
+  out.textContent = T('p_testResult', verdictText, parts.join(' / ')) + tp + ytCbNote;
 }
 
-$('test').onclick = () => runTest('testText', 'testOut');
-$('advTest').onclick = () => runTest('advTestText', 'advTestOut');
+$('test').onclick = () => runTest('testText', 'testOut', 'test');
+$('advTest').onclick = () => runTest('advTestText', 'advTestOut', 'advTest');

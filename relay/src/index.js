@@ -8,12 +8,20 @@ import { handle } from './core.js';
 
 // 1 つの DO が「ある ID の 1 日分」「ある IP の 1 日分」「全体の 1 日分」のどれかを数える。IP は日ごとに混ぜた値にして、生の IP は残さない。
 export class Meter extends DurableObject {
-  async check(kind, limitUsd, newId, maxIds) {
+  async check(kind, limitUsd, newId, maxIds, reserveUsd = 0) {
     const st = (await this.ctx.storage.get('s')) || { spent: 0, ids: [] };
-    if (st.spent >= limitUsd) return { ok: false, reason: kind, spent: st.spent };
+    if (st.spent >= limitUsd - 1e-12) return { ok: false, reason: kind, spent: st.spent };
+    let dirty = false;
     if (kind === 'ip' && newId && !st.ids.includes(newId)) {
       if (st.ids.length >= maxIds) return { ok: false, reason: 'ip_ids', spent: st.spent };
       st.ids.push(newId);
+      dirty = true;
+    }
+    if (reserveUsd > 0) {
+      st.spent += reserveUsd;
+      dirty = true;
+    }
+    if (dirty) {
       await this.ctx.storage.put('s', st);
       if ((await this.ctx.storage.getAlarm()) == null) await this.ctx.storage.setAlarm(Date.now() + 36 * 3600e3);
     }
@@ -21,7 +29,7 @@ export class Meter extends DurableObject {
   }
   async add(usd) {
     const st = (await this.ctx.storage.get('s')) || { spent: 0, ids: [] };
-    st.spent += usd;
+    st.spent = Math.max(0, st.spent + usd);
     await this.ctx.storage.put('s', st);
     if ((await this.ctx.storage.getAlarm()) == null) await this.ctx.storage.setAlarm(Date.now() + 36 * 3600e3);
   }

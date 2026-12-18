@@ -1,21 +1,24 @@
-/* 目隠しの見た目。generic.js の CSS と同じ規則（そちらはシャドウ DOM 用）。変えるときは両方。 */
-[data-jevh="remove"] { display: none !important; }
-[data-jevh="collapse"] { font-size: 0 !important; line-height: 0 !important; letter-spacing: 0 !important; word-spacing: 0 !important; text-indent: 0 !important; min-height: 0 !important; cursor: pointer !important; }
-[data-jevh="collapse"] > :not([data-jevk]) { display: none !important; }
-[data-jevh="collapse"] > [data-jevk] { font-size: var(--jev-fs, 1rem) !important; line-height: var(--jev-lh, normal) !important; letter-spacing: normal !important; word-spacing: normal !important; cursor: auto !important; }
-[data-jevh="collapse"]::before { all: initial !important; content: attr(data-jevh-label) !important; display: block !important; box-sizing: border-box !important; contain: inline-size !important; flex: 1 1 0% !important; -webkit-box-flex: 1 !important; min-width: 0 !important; grid-column: 1 / -1 !important; padding: 6px 10px !important; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif !important; color: rgb(113, 118, 123) !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; cursor: pointer !important; }
-[data-jevh="collapse"]:hover::before { color: rgb(29, 155, 240) !important; }
-[data-jevh="collapse"]::after, [data-jevh="collapse"]::marker { content: none !important; }
-[data-jevh="collapse"]::first-letter, [data-jevh="collapse"]::first-line { all: unset !important; }
-[data-jevh="collapse"][data-jevc]::before { padding: 2px 10px !important; font-size: 11px !important; }
+/* 目隠しの見た目。generic.js の CSS と同じ規則（そちらはシャドウ DOM 用）。変えるときは両方。
+   どの規則も、この文書で itoyomi が動いているとき（同意済み・有効・除外でない）に content.js が付ける印 :root[data-jevon] の下に限る（同意の前・オフ・除外のページで、ページが自分で付けた属性に効かないように） */
+:root[data-jevon] [data-jevh="remove"] { display: none !important; }
+:root[data-jevon] [data-jevh="collapse"] { font-size: 0 !important; line-height: 0 !important; letter-spacing: 0 !important; word-spacing: 0 !important; text-indent: 0 !important; min-height: 0 !important; cursor: pointer !important; }
+:root[data-jevon] [data-jevh="collapse"] > :not([data-jevk]) { display: none !important; }
+:root[data-jevon] [data-jevh="collapse"] > [data-jevk] { font-size: var(--jev-fs, 1rem) !important; line-height: var(--jev-lh, normal) !important; letter-spacing: normal !important; word-spacing: normal !important; cursor: auto !important; }
+:root[data-jevon] [data-jevh="collapse"]::before { all: initial !important; content: attr(data-jevh-label) !important; display: block !important; box-sizing: border-box !important; contain: inline-size !important; flex: 1 1 0% !important; -webkit-box-flex: 1 !important; min-width: 0 !important; grid-column: 1 / -1 !important; padding: 6px 10px !important; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif !important; color: rgb(113, 118, 123) !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; cursor: pointer !important; }
+:root[data-jevon] [data-jevh="collapse"]:hover::before { color: rgb(29, 155, 240) !important; }
+:root[data-jevon] [data-jevh="collapse"]:focus-visible::before { color: rgb(29, 155, 240) !important; outline: 2px solid rgb(29, 155, 240) !important; outline-offset: -2px !important; border-radius: 4px !important; }
+:root[data-jevon] [data-jevh="collapse"]::after, :root[data-jevon] [data-jevh="collapse"]::marker { content: none !important; }
+:root[data-jevon] [data-jevh="collapse"]::first-letter, :root[data-jevon] [data-jevh="collapse"]::first-line { all: unset !important; }
+:root[data-jevon] [data-jevh="collapse"][data-jevc]::before { padding: 2px 10px !important; font-size: 11px !important; }
 
 /* サイト別の後始末（跡形なく消すとき、殻や見出しが残らないように） */
 /* カクヨムの本文: かたまりの 2 行目からは、たたんでも札を出さない（札はかたまりの先頭の行だけ。押すとかたまりの行が全部開く） */
-.widget-episodeBody > p[data-jevh="collapse"]:not([data-jevhead]) { display: none !important; }
-shreddit-comment:has(> [slot="comment"][data-jevh="remove"]) > :not(shreddit-comment):not([slot^="children"]) { display: none !important; }
-dt:has(+ dd[data-jevh="remove"]), dd.st-bbs_resbody[data-jevh="remove"] + dd.res_reaction { display: none !important; }
-tr.athing.comtr:has(td.default[data-jevh="remove"]) { display: none !important; }
-ytd-comment-thread-renderer:has(> #comment-container > ytd-comment-view-model[data-jevh="remove"]):not(:has(#replies ytd-comment-view-model)) { display: none !important; }
-#comment-main li:has(> article[data-jevh="remove"]) { display: none !important; }
-div:has(> div > div[data-decoration-video-id][data-jevh="remove"]:only-child) { display: none !important; }
-.status__wrapper:has(> .status[data-jevh="remove"]) { display: none !important; }
+:root[data-jevon] .widget-episodeBody > p[data-jevh="collapse"]:not([data-jevhead]) { display: none !important; }
+:root[data-jevon] shreddit-comment:has(> [slot="comment"][data-jevh="remove"]) > :not(shreddit-comment):not([slot^="children"]) { display: none !important; }
+/* ニコニコ大百科の掲示板（レスの頭 dt ＋ 本文 dd.st-bbs_resbody）。ほかのサイトの定義リストの dt は消さない */
+:root[data-jevon] dt:has(+ dd.st-bbs_resbody[data-jevh="remove"]), :root[data-jevon] dd.st-bbs_resbody[data-jevh="remove"] + dd.res_reaction { display: none !important; }
+:root[data-jevon] tr.athing.comtr:has(td.default[data-jevh="remove"]) { display: none !important; }
+:root[data-jevon] ytd-comment-thread-renderer:has(> #comment-container > ytd-comment-view-model[data-jevh="remove"]):not(:has(#replies ytd-comment-view-model)) { display: none !important; }
+:root[data-jevon] #comment-main li:has(> article[data-jevh="remove"]) { display: none !important; }
+:root[data-jevon] div:has(> div > div[data-decoration-video-id][data-jevh="remove"]:only-child) { display: none !important; }
+:root[data-jevon] .status__wrapper:has(> .status[data-jevh="remove"]) { display: none !important; }
